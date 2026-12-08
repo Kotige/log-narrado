@@ -43,6 +43,9 @@ src/content/**/*.md
 # Capas dos contos: acompanham os textos e também ficam só na máquina do autor.
 public/capas/
 
+# Artes de divulgação (Instagram, capas com título): ficam só na máquina do autor.
+divulgacao/
+
 # Vercel CLI
 .vercel
 .env*
