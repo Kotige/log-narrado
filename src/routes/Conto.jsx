@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import GenreBadge from "../components/GenreBadge";
 import ReadingProgressBar from "../components/ReadingProgressBar";
 import ReadingControls from "../components/ReadingControls";
-import { getContoBySlug, getRelatedContos } from "../lib/contos";
+import { findContoBySlug, getConto, getRelatedContos } from "../lib/contos";
 import { formatDate } from "../lib/date";
 import {
   getReadingProgress,
@@ -23,13 +23,15 @@ const MIN_PROGRESS_TO_RESUME = 0.05;
 const FINISHED_PROGRESS = 0.97;
 const SAVE_INTERVAL_MS = 500;
 
-function progressKey(slug) {
-  return `fabulario:progresso:${slug}`;
+// `id` é o slug do conto (avulso) ou "série/conto"; para contos avulsos a
+// chave continua a mesma de antes das séries.
+function progressKey(id) {
+  return `fabulario:progresso:${id}`;
 }
 
-function loadSavedProgress(slug) {
+function loadSavedProgress(id) {
   try {
-    const saved = Number(localStorage.getItem(progressKey(slug)));
+    const saved = Number(localStorage.getItem(progressKey(id)));
     if (saved >= MIN_PROGRESS_TO_RESUME && saved < FINISHED_PROGRESS) {
       return saved;
     }
@@ -40,10 +42,15 @@ function loadSavedProgress(slug) {
 }
 
 export default function Conto() {
-  const { slug } = useParams();
-  const conto = getContoBySlug(slug);
+  const { serie = "", slug } = useParams();
+  const conto = getConto(serie, slug);
 
   if (!conto) {
+    // Endereço antigo ou com a série errada (ex.: um conto avulso que passou
+    // a fazer parte de uma série): leva ao endereço certo, se houver.
+    const moved = findContoBySlug(slug);
+    if (moved) return <Navigate to={moved.path} replace />;
+
     return (
       <NotFound
         title="Conto não encontrado"
@@ -57,7 +64,7 @@ export default function Conto() {
   // `key` faz o estado (banner, progresso) recomeçar ao ir de um conto para
   // outro pelo "Mais como esse" — a rota é a mesma, então sem isso o
   // componente seria reaproveitado.
-  return <ContoContent key={conto.slug} conto={conto} />;
+  return <ContoContent key={conto.id} conto={conto} />;
 }
 
 function ContoContent({ conto }) {
@@ -71,7 +78,7 @@ function ContoContent({ conto }) {
   // Progresso salvo e visibilidade do banner calculados juntos, uma única
   // vez, na primeira renderização — nada de useEffect + setState aqui.
   const [resumeState, setResumeState] = useState(() => {
-    const savedProgress = loadSavedProgress(conto.slug);
+    const savedProgress = loadSavedProgress(conto.id);
     return { savedProgress, showResumeBanner: savedProgress !== null };
   });
   const { savedProgress, showResumeBanner } = resumeState;
@@ -97,9 +104,9 @@ function ContoContent({ conto }) {
       const progress = getReadingProgress(element);
       try {
         if (progress >= FINISHED_PROGRESS) {
-          localStorage.removeItem(progressKey(conto.slug));
+          localStorage.removeItem(progressKey(conto.id));
         } else if (progress >= MIN_PROGRESS_TO_RESUME) {
-          localStorage.setItem(progressKey(conto.slug), progress.toFixed(4));
+          localStorage.setItem(progressKey(conto.id), progress.toFixed(4));
         }
       } catch {
         // ignora
@@ -119,7 +126,7 @@ function ContoContent({ conto }) {
       window.removeEventListener("pagehide", saveProgress);
       if (timeout !== null) clearTimeout(timeout);
     };
-  }, [conto.slug]);
+  }, [conto.id]);
 
   function resumeReading() {
     if (articleRef.current) {
@@ -180,9 +187,14 @@ function ContoContent({ conto }) {
             {conto.title}
           </h1>
 
-          {conto.series && (
+          {conto.seriesSlug && (
             <p className="font-mono text-[12px] uppercase tracking-[0.06em] opacity-70">
-              {conto.series}
+              <Link
+                to={`/fabulario/${conto.seriesSlug}`}
+                className="underline underline-offset-4"
+              >
+                {conto.series}
+              </Link>
               {conto.part && ` — Parte ${conto.part}`}
             </p>
           )}
@@ -280,8 +292,8 @@ function ContoContent({ conto }) {
             <div className="flex flex-col gap-4">
               {related.map((item) => (
                 <Link
-                  key={item.slug}
-                  to={`/fabulario/${item.slug}`}
+                  key={item.id}
+                  to={item.path}
                   className="flex flex-col gap-1 no-underline"
                 >
                   <span className="font-display text-lg">{item.title}</span>

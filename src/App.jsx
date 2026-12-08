@@ -11,6 +11,7 @@ const Projects = lazy(() => import("./routes/Projects"));
 const ProjectCategory = lazy(() => import("./routes/ProjectCategory"));
 const FabularioIndex = lazy(() => import("./routes/FabularioIndex"));
 const Conto = lazy(() => import("./routes/Conto"));
+const FabularioEntry = lazy(() => import("./routes/FabularioEntry"));
 const Changelog = lazy(() => import("./routes/Changelog"));
 const Autor = lazy(() => import("./routes/Autor"));
 const NotFound = lazy(() => import("./routes/NotFound"));
@@ -24,7 +25,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/posts" element={<Posts />} />
           <Route path="/posts/:slug" element={<Post />} />
-          <Route path="/fabulario/:slug" element={<Conto />} />
+          <Route path="/fabulario/:slug" element={<FabularioEntry />} />
+          <Route path="/fabulario/:serie/:slug" element={<Conto />} />
           <Route path="/projetos" element={<Projects />} />
           <Route path="/projetos/fabulario" element={<FabularioIndex />} />
           <Route path="/projetos/:slug" element={<ProjectCategory />} />

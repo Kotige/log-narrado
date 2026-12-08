@@ -1,9 +1,8 @@
-import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
-import GenreBadge from "../components/GenreBadge";
+import FabularioCard from "../components/FabularioCard";
 import ProjectIcon from "../components/ProjectIcon";
 import useDocumentMeta from "../hooks/useDocumentMeta";
-import { contos } from "../lib/contos";
+import { contosCount, fabularioEntries } from "../lib/contos";
 import { getProjectCategory } from "../data/projects";
 
 const fabulario = getProjectCategory("fabulario");
@@ -22,7 +21,7 @@ export default function FabularioIndex() {
         <p className="md:px-60">{fabulario.longDescription}</p>
       </div>
 
-      {contos.length === 0 ? (
+      {fabularioEntries.length === 0 ? (
         <p className="text-sm text-muted">
           O Log Narrado é um projeto vivo — ele não nasce pronto, e sim cresce e
           se aprimora aos poucos, um pedaço de cada vez. Essa categoria ainda
@@ -31,41 +30,30 @@ export default function FabularioIndex() {
         </p>
       ) : (
         <div className="grid w-full grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-4">
-          {contos.map((conto) => (
-            <Link
-              key={conto.slug}
-              to={`/fabulario/${conto.slug}`}
-              className="group flex flex-col gap-3 no-underline"
-            >
-              <div className="aspect-2/3 w-full overflow-hidden border border-sand-line bg-sand">
-                {conto.cover && (
-                  <img
-                    src={conto.cover}
-                    alt={`Capa de ${conto.title}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-200 motion-safe:group-hover:scale-105"
-                  />
-                )}
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <GenreBadge genre={conto.genre} />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted">
-                    ~{conto.readingTime} min
-                  </span>
-                </div>
-
-                <h2 className="font-display text-lg leading-snug text-ink transition-colors duration-150 group-hover:text-moss-dark">
-                  {conto.title}
-                </h2>
-
-                <p className="line-clamp-3 text-sm leading-relaxed text-muted">
-                  {conto.excerpt}
-                </p>
-              </div>
-            </Link>
-          ))}
+          {fabularioEntries.map((entry) =>
+            entry.kind === "series" ? (
+              <FabularioCard
+                key={`serie-${entry.slug}`}
+                to={entry.path}
+                title={entry.title}
+                cover={entry.cover}
+                genre={entry.genre}
+                eyebrow="Série"
+                meta={contosCount(entry.contos.length)}
+                excerpt={entry.excerpt}
+              />
+            ) : (
+              <FabularioCard
+                key={entry.slug}
+                to={entry.path}
+                title={entry.title}
+                cover={entry.cover}
+                genre={entry.genre}
+                meta={`~${entry.readingTime} min`}
+                excerpt={entry.excerpt}
+              />
+            ),
+          )}
         </div>
       )}
     </Layout>

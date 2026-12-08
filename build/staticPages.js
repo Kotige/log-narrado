@@ -13,7 +13,11 @@
 // normalmente, e o React mostra a página "não encontrada".
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { buildChangelog, buildContos, buildPosts } from "../src/lib/content.js";
+import {
+  buildChangelog,
+  buildFabulario,
+  buildPosts,
+} from "../src/lib/content.js";
 import { PROJECT_CATEGORIES } from "../src/data/projects.js";
 import {
   AUTHOR,
@@ -38,8 +42,20 @@ function absoluteUrl(urlPath) {
   return /^https?:\/\//.test(urlPath) ? urlPath : `${SITE_URL}${urlPath}`;
 }
 
-async function readCollection(dir) {
-  const files = (await readdir(dir)).filter((file) => file.endsWith(".md"));
+// Com `recursive`, inclui as subpastas (as séries do Fabulário) e devolve
+// caminhos relativos, como "minha-serie/conto.md".
+async function readCollection(dir, { recursive = false } = {}) {
+  let files;
+  try {
+    files = (await readdir(dir, { recursive })).filter((file) =>
+      file.endsWith(".md"),
+    );
+  } catch (error) {
+    // Pasta ainda não criada.
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
+
   return Promise.all(
     files.map(async (file) => [
       file,
@@ -103,7 +119,7 @@ function articleJsonLd({ title, description, date, path: urlPath }) {
   };
 }
 
-function buildPages({ posts, contos, changelog }) {
+function buildPages({ posts, contos, series, changelog }) {
   const pages = [
     { path: "/" },
     {
@@ -154,7 +170,7 @@ function buildPages({ posts, contos, changelog }) {
 
   for (const conto of contos) {
     const page = {
-      path: `/fabulario/${conto.slug}`,
+      path: conto.path,
       title: conto.title,
       description: conto.excerpt,
       date: conto.date,
@@ -162,6 +178,16 @@ function buildPages({ posts, contos, changelog }) {
       type: "article",
     };
     pages.push({ ...page, jsonLd: articleJsonLd(page) });
+  }
+
+  for (const serie of series) {
+    pages.push({
+      path: serie.path,
+      title: serie.title,
+      description: serie.excerpt,
+      date: serie.date,
+      image: serie.cover,
+    });
   }
 
   return pages;
@@ -185,7 +211,7 @@ ${urls}
 function renderRss({ posts, contos }) {
   const items = [
     ...posts.map((post) => ({ ...post, path: `/posts/${post.slug}` })),
-    ...contos.map((conto) => ({ ...conto, path: `/fabulario/${conto.slug}` })),
+    ...contos,
   ]
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((item) => {
@@ -239,15 +265,24 @@ export default function staticPages() {
 
     async closeBundle() {
       const contentDir = path.join(root, "src/content");
-      const [postFiles, contoFiles, changelogFiles] = await Promise.all([
+      const [postFiles, fabularioFiles, changelogFiles] = await Promise.all([
         readCollection(path.join(contentDir, "posts")),
-        readCollection(path.join(contentDir, "fabulario")),
+        readCollection(path.join(contentDir, "fabulario"), { recursive: true }),
         readCollection(path.join(contentDir, "changelog")),
       ]);
 
+      const { contos, series, conflicts } = buildFabulario(fabularioFiles);
+      if (conflicts.length > 0) {
+        throw new Error(
+          `Série e conto avulso com o mesmo endereço: ${conflicts
+            .map((slug) => `/fabulario/${slug}`)
+            .join(", ")}. Renomeie o arquivo do conto ou mude o nome da série.`,
+        );
+      }
       const content = {
         posts: buildPosts(postFiles),
-        contos: buildContos(contoFiles),
+        contos,
+        series,
         changelog: buildChangelog(changelogFiles),
       };
 
