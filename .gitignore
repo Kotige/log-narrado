@@ -28,6 +28,7 @@ dist-ssr
 guia-commits-semanticos.md
 REVISAO.md
 paletas.html
+modelo-capas-fabulario.md
 
 # Env
 .env
@@ -38,6 +39,9 @@ paletas.html
 # apenas os modelos (_modelo.md) de cada coleção.
 src/content/**/*.md
 !src/content/**/_modelo.md
+
+# Capas dos contos: acompanham os textos e também ficam só na máquina do autor.
+public/capas/
 
 # Vercel CLI
 .vercel
