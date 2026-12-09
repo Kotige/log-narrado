@@ -268,8 +268,8 @@ function ContoContent({ conto }) {
               ),
               blockquote: (props) => (
                 <blockquote
-                  className="border-l-2 pl-4 italic opacity-85"
-                  style={{ borderColor: readingTheme.accent }}
+                  className="torn-paper flex flex-col gap-5 py-5 pr-5 pl-7 sm:pr-7 sm:pl-9"
+                  style={{ backgroundColor: readingTheme.paper }}
                   {...props}
                 />
               ),

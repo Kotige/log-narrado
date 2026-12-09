@@ -39,3 +39,16 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Folha com a margem esquerda rasgada, para trechos citados nos contos. A
+   máscara mostra a folha inteira menos uma faixa à esquerda, onde entra um
+   recorte irregular que se repete na vertical. */
+.torn-paper {
+  --torn-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='60'%3E%3Cpath d='M14 0H5L8 5 2 11 7 15 3 22 9 27 2 33 6 38 3 44 8 49 2 55 5 60H14Z'/%3E%3C/svg%3E");
+  -webkit-mask:
+    linear-gradient(#000 0 0) right / calc(100% - 13px) 100% no-repeat,
+    var(--torn-edge) left top / 14px 60px repeat-y;
+  mask:
+    linear-gradient(#000 0 0) right / calc(100% - 13px) 100% no-repeat,
+    var(--torn-edge) left top / 14px 60px repeat-y;
+}

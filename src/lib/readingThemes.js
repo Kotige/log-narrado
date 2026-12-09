@@ -2,7 +2,9 @@
 // os tokens do index.css; o escuro tem versões mais claras das mesmas cores,
 // porque as do tema claro somem no fundo escuro.
 // `strong` é a cor do negrito, `link` a dos links e `accent` a do destaque
-// (categoria, barra de progresso, bordas de citação).
+// (categoria, barra de progresso, bordas de citação). `paper` é o fundo dos
+// trechos citados (as folhas lidas pelos personagens): um tom um pouco mais
+// quente e escuro que o fundo, para destacar sem perder contraste.
 export const READING_THEMES = {
   light: {
     label: "Claro",
@@ -11,6 +13,7 @@ export const READING_THEMES = {
     strong: "#414a6c",
     link: "#58628a",
     accent: "#6f8a6b",
+    paper: "#efebe2",
   },
   sepia: {
     label: "Sépia",
@@ -19,6 +22,7 @@ export const READING_THEMES = {
     strong: "#414a6c",
     link: "#58628a",
     accent: "#6f8a6b",
+    paper: "#eadfc3",
   },
   dark: {
     label: "Escuro",
@@ -27,6 +31,7 @@ export const READING_THEMES = {
     strong: "#c5cbec",
     link: "#a3abd6",
     accent: "#9fbd9a",
+    paper: "#29272f",
   },
 };
 
