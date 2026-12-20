@@ -49,3 +49,7 @@ divulgacao/
 # Vercel CLI
 .vercel
 .env*
+
+# Documentos de trabalho e saídas do Claude: ficam só na máquina do autor.
+/docs/
+/Claude outputs/
