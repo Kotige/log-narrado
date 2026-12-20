@@ -1,8 +1,8 @@
 // Dados gerais do site. Também é lido no build (vite.config.js) para gerar
-// sitemap, RSS e meta tags, então não importe componentes ou ícones aqui.
+// sitemap e meta tags, então não importe componentes ou ícones aqui.
 
 // Endereço público do blog, sem barra no final. Usado em links canônicos,
-// Open Graph, sitemap e RSS — ajuste se o domínio mudar.
+// Open Graph e sitemap — ajuste se o domínio mudar.
 export const SITE_URL = "https://lognarrado.vercel.app";
 
 export const SITE_NAME = "log narrado";

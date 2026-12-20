@@ -5,7 +5,7 @@
 //   continua sendo montado pelo React no navegador, mas buscadores e prévias
 //   de links (WhatsApp, LinkedIn etc.), que não executam JavaScript, passam a
 //   ver as informações certas de cada página;
-// - gera sitemap.xml, robots.txt e o feed rss.xml.
+// - gera sitemap.xml e robots.txt.
 //
 // Na Vercel, `cleanUrls` (vercel.json) serve dist/posts/meu-post.html em
 // /posts/meu-post. Como toda página válida tem seu HTML, endereços
@@ -208,40 +208,6 @@ ${urls}
 `;
 }
 
-function renderRss({ posts, contos }) {
-  const items = [
-    ...posts.map((post) => ({ ...post, path: `/posts/${post.slug}` })),
-    ...contos,
-  ]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .map((item) => {
-      // Meio-dia UTC: a data cai no mesmo dia em qualquer fuso do Brasil.
-      const pubDate = new Date(`${item.date}T12:00:00Z`).toUTCString();
-      const url = escapeHtml(absoluteUrl(item.path));
-      return `    <item>
-      <title>${escapeHtml(item.title)}</title>
-      <link>${url}</link>
-      <guid isPermaLink="true">${url}</guid>
-      <pubDate>${pubDate}</pubDate>
-      <description>${escapeHtml(item.excerpt)}</description>
-    </item>`;
-    })
-    .join("\n");
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>${escapeHtml(SITE_NAME)}</title>
-    <link>${SITE_URL}/</link>
-    <description>${escapeHtml(SITE_DESCRIPTION)}</description>
-    <language>pt-BR</language>
-    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-${items}
-  </channel>
-</rss>
-`;
-}
-
 function renderRobots() {
   return `User-agent: *
 Allow: /
@@ -314,7 +280,6 @@ export default function staticPages() {
       );
 
       await writeFile(path.join(outDir, "sitemap.xml"), renderSitemap(pages));
-      await writeFile(path.join(outDir, "rss.xml"), renderRss(content));
       await writeFile(path.join(outDir, "robots.txt"), renderRobots());
     },
   };

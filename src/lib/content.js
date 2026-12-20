@@ -1,7 +1,7 @@
 // Monta as coleções de conteúdo (posts, contos e changelog) a partir dos
 // arquivos .md. Recebe pares [caminho, texto bruto], então funciona tanto com
 // o import.meta.glob do Vite (no navegador) quanto com arquivos lidos do disco
-// (no build, para gerar sitemap, RSS e as meta tags de cada página).
+// (no build, para gerar o sitemap e as meta tags de cada página).
 import { parseFrontmatter } from "./markdown.js";
 
 const WORDS_PER_MINUTE = 200;

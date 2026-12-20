@@ -58,7 +58,7 @@ Texto do post em Markdown…
 | `date`     | sim         | Data de publicação, no formato `AAAA-MM-DD`                       |
 | `category` | sim         | Categoria, em minúsculas (`crônicas`, `ciência`…)                 |
 | `tags`     | não         | Lista em uma linha: `[tag1, tag2]`                                |
-| `excerpt`  | sim         | Resumo curto — aparece nas listagens, no RSS e nas prévias de link |
+| `excerpt`  | sim         | Resumo curto — aparece nas listagens e nas prévias de link        |
 | `quote`    | não         | Trecho do texto exibido em destaque na Home quando o post é o mais recente |
 | `draft`    | não         | `true` esconde o texto do site publicado (continua visível no dev) |
 
@@ -92,7 +92,7 @@ src/
   data/         dados do site, do autor e das categorias de projetos
   content/      textos em Markdown
 build/
-  staticPages.js  gera HTML por página, sitemap.xml, rss.xml e robots.txt
+  staticPages.js  gera HTML por página, sitemap.xml e robots.txt
 ```
 
 ## Publicação
