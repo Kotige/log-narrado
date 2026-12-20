@@ -1,10 +1,14 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import PageSkeleton from "./components/PageSkeleton";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./routes/Home";
 
 // A Home vem no pacote principal; as outras páginas são baixadas só quando
 // visitadas. Assim, quem chega pela Home não baixa o react-markdown.
+// Enquanto uma delas carrega, o Header continua no lugar e o conteúdo vira um
+// esqueleto, em vez de a tela ficar em branco.
 const Post = lazy(() => import("./routes/Post"));
 const Posts = lazy(() => import("./routes/Posts"));
 const Projects = lazy(() => import("./routes/Projects"));
@@ -20,7 +24,13 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
+      <Suspense
+        fallback={
+          <Layout>
+            <PageSkeleton />
+          </Layout>
+        }
+      >
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/posts" element={<Posts />} />
