@@ -1,4 +1,4 @@
-import { FaBookOpen, FaCompress } from "react-icons/fa";
+import { FiBookOpen, FiMinimize2 } from "react-icons/fi";
 import { FONT_SIZE, READING_THEMES } from "../../lib/readingThemes";
 
 const THEMES = Object.entries(READING_THEMES).map(([id, theme]) => ({
@@ -88,9 +88,9 @@ export default function ReadingControls({
         style={{ borderColor: "currentColor", backgroundColor: accentColor }}
       >
         {focusMode ? (
-          <FaCompress size={16} className="text-bg" aria-hidden="true" />
+          <FiMinimize2 size={16} className="text-bg" aria-hidden="true" />
         ) : (
-          <FaBookOpen size={18} className="text-bg" aria-hidden="true" />
+          <FiBookOpen size={18} className="text-bg" aria-hidden="true" />
         )}
       </button>
     </div>

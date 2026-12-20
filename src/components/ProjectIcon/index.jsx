@@ -1,9 +1,9 @@
-import { FaChartBar, FaFeatherAlt, FaLaptopCode } from "react-icons/fa";
+import { FiBarChart2, FiCode, FiFeather } from "react-icons/fi";
 
 const ICONS = {
-  "web-dev": FaLaptopCode,
-  "data-science": FaChartBar,
-  fabulario: FaFeatherAlt,
+  "web-dev": FiCode,
+  "data-science": FiBarChart2,
+  fabulario: FiFeather,
 };
 
 export default function ProjectIcon({ slug, size = 26, className = "" }) {
