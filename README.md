@@ -25,6 +25,7 @@ npm run dev       # servidor de desenvolvimento em http://localhost:5173
 | `npm test`             | Testes (Vitest)                                        |
 | `npm run check`        | Lint, formatação, testes e build — o mesmo que o CI    |
 | `npm run deploy`       | Publica na Vercel a partir do seu computador           |
+| `npm run capas`        | Converte as capas de `divulgacao/capas-originais/` em WebP para `public/capas/` (precisa do `cwebp`) |
 
 ## Publicando um texto
 
@@ -69,7 +70,7 @@ Mesmos campos `title`, `date`, `excerpt` e `draft`, mais:
 | Campo            | Descrição                                                     |
 | ---------------- | ------------------------------------------------------------- |
 | `genre`          | `fantasia`, `terror` ou `ficcao-cientifica`                   |
-| `cover`          | Caminho da capa (de preferência uma imagem em `public/`)      |
+| `cover`          | Capa em WebP gerada pelo `npm run capas` (ex.: `/capas/meu-conto.webp`) |
 | `contentWarning` | Aviso de conteúdo exibido antes do texto                      |
 | `series`, `part` | Nome da série e número da parte, se o conto fizer parte de uma |
 
