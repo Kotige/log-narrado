@@ -20,7 +20,7 @@ export default function PostCard({
         <span className="text-sand-line" aria-hidden="true">
           ·
         </span>
-        <span className="text-terracota">{post.category}</span>
+        <span className="text-terracota-dark">{post.category}</span>
       </div>
 
       <Heading className="font-display text-2xl leading-snug text-ink transition-colors duration-150 group-hover:text-moss-dark">

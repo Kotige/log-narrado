@@ -30,7 +30,7 @@ export default function Hero() {
     >
       {/* Título em destaque */}
       <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
-        <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-terracota">
+        <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-terracota-dark">
           Destaque
         </span>
 
@@ -76,7 +76,7 @@ export default function Hero() {
           <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
             Entrada
           </span>
-          <span className="font-display text-3xl leading-none text-terracota">
+          <span className="font-display text-3xl leading-none text-terracota-dark">
             <span className="sr-only">número </span>
             {formatEntryNumber(post.entryNumber)}
           </span>
@@ -92,7 +92,7 @@ export default function Hero() {
           <dd className="text-ink">~{post.readingTime} min</dd>
 
           <dt className="text-muted">Categoria</dt>
-          <dd className="text-terracota">{post.category}</dd>
+          <dd className="text-terracota-dark">{post.category}</dd>
         </dl>
 
         {post.tags.length > 0 && (

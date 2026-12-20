@@ -1,6 +1,6 @@
 const TYPE_STYLES = {
   novo: "border-moss text-moss-dark",
-  corrigido: "border-terracota text-terracota",
+  corrigido: "border-terracota text-terracota-dark",
   alterado: "border-sand-line text-muted",
 };
 

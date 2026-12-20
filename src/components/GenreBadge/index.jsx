@@ -7,7 +7,7 @@ const GENRE_LABELS = {
 const GENRE_STYLES = {
   fantasia: "border-moss text-moss-dark",
   terror: "border-ink text-ink",
-  "ficcao-cientifica": "border-terracota text-terracota",
+  "ficcao-cientifica": "border-terracota text-terracota-dark",
 };
 
 export default function GenreBadge({ genre }) {
