@@ -25,7 +25,13 @@ export default function FabularioCard({
           <img
             src={cover}
             alt={`Capa de ${title}`}
+            // Tamanho das capas geradas pelo `npm run capas` (2:3). Com largura
+            // e altura no HTML, o navegador reserva o espaço antes da imagem
+            // chegar e o card não pula ao carregar.
+            width={600}
+            height={900}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-200 motion-safe:group-hover:scale-105"
           />
         )}
