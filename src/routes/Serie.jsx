@@ -16,7 +16,7 @@ export default function Serie() {
       <NotFound
         title="Série não encontrada"
         message="Essa série não existe ou mudou de endereço."
-        backTo="/projetos/fabulario"
+        backTo="/fabulario"
         backLabel="← Voltar pro Fabulário"
       />
     );
@@ -35,7 +35,7 @@ function SerieContent({ serie }) {
   return (
     <Layout className="mx-auto flex w-full max-w-300 flex-col gap-10 px-8 py-20">
       <Link
-        to="/projetos/fabulario"
+        to="/fabulario"
         className="font-mono text-[12px] uppercase tracking-[0.06em] text-moss-dark no-underline hover:text-moss"
       >
         ← Fabulário

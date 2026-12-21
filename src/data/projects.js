@@ -31,6 +31,12 @@ export const PROJECT_CATEGORIES = [
   },
 ];
 
+// O Fabulário tem endereço próprio (/fabulario), fora de /projetos, porque
+// também está no menu principal. As outras categorias ficam em /projetos/<slug>.
+export function projectPath(slug) {
+  return slug === "fabulario" ? "/fabulario" : `/projetos/${slug}`;
+}
+
 export function getProjectCategory(slug) {
   return PROJECT_CATEGORIES.find((category) => category.slug === slug) ?? null;
 }

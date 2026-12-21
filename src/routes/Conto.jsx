@@ -55,7 +55,7 @@ export default function Conto() {
       <NotFound
         title="Conto não encontrado"
         message="Esse conto não existe ou mudou de endereço."
-        backTo="/projetos/fabulario"
+        backTo="/fabulario"
         backLabel="← Voltar pro Fabulário"
       />
     );

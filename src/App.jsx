@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import PageSkeleton from "./components/PageSkeleton";
 import ScrollToTop from "./components/ScrollToTop";
@@ -35,10 +35,16 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/posts" element={<Posts />} />
           <Route path="/posts/:slug" element={<Post />} />
+          <Route path="/fabulario" element={<FabularioIndex />} />
           <Route path="/fabulario/:slug" element={<FabularioEntry />} />
           <Route path="/fabulario/:serie/:slug" element={<Conto />} />
           <Route path="/projetos" element={<Projects />} />
-          <Route path="/projetos/fabulario" element={<FabularioIndex />} />
+          {/* Endereço antigo do Fabulário. Na Vercel, o vercel.json já
+              redireciona com 301; aqui cobre a navegação dentro do app. */}
+          <Route
+            path="/projetos/fabulario"
+            element={<Navigate to="/fabulario" replace />}
+          />
           <Route path="/projetos/:slug" element={<ProjectCategory />} />
           <Route path="/changelog" element={<Changelog />} />
           <Route path="/autor" element={<Autor />} />

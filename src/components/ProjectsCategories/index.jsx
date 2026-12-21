@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import ProjectIcon from "../ProjectIcon";
-import { PROJECT_CATEGORIES } from "../../data/projects";
+import { PROJECT_CATEGORIES, projectPath } from "../../data/projects";
 
 export default function ProjectsCategories() {
   return (
@@ -13,7 +13,7 @@ export default function ProjectsCategories() {
         {PROJECT_CATEGORIES.map(({ slug, label, summary }) => (
           <Link
             key={slug}
-            to={`/projetos/${slug}`}
+            to={projectPath(slug)}
             className="group flex flex-col items-start gap-3 border border-sand-line p-6 no-underline transition-colors duration-150 hover:border-moss"
           >
             <ProjectIcon slug={slug} className="text-moss-dark" />

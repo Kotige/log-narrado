@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
 import ProjectIcon from "../components/ProjectIcon";
 import useDocumentMeta from "../hooks/useDocumentMeta";
-import { PROJECT_CATEGORIES } from "../data/projects";
+import { PROJECT_CATEGORIES, projectPath } from "../data/projects";
 
 export default function Projects() {
   useDocumentMeta({
@@ -17,7 +17,7 @@ export default function Projects() {
       {PROJECT_CATEGORIES.map(({ slug, label, description }, i) => (
         <Link
           key={slug}
-          to={`/projetos/${slug}`}
+          to={projectPath(slug)}
           className={`group flex flex-col items-center justify-center gap-4 border-sand-line px-10 py-16 no-underline transition-colors duration-150 hover:bg-sand ${
             i !== PROJECT_CATEGORIES.length - 1
               ? "border-b md:border-b-0 md:border-r"

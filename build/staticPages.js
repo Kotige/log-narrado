@@ -18,7 +18,7 @@ import {
   buildFabulario,
   buildPosts,
 } from "../src/lib/content.js";
-import { PROJECT_CATEGORIES } from "../src/data/projects.js";
+import { PROJECT_CATEGORIES, projectPath } from "../src/data/projects.js";
 import {
   AUTHOR,
   DEFAULT_IMAGE,
@@ -149,9 +149,11 @@ function buildPages({ posts, contos, series, changelog }) {
     },
   ];
 
+  // O Fabulário entra pelo endereço próprio (/fabulario); o antigo,
+  // /projetos/fabulario, é só um redirecionamento no vercel.json.
   for (const category of PROJECT_CATEGORIES) {
     pages.push({
-      path: `/projetos/${category.slug}`,
+      path: projectPath(category.slug),
       title: category.label,
       description: category.description,
     });

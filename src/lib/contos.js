@@ -13,7 +13,7 @@ const fabulario = buildFabulario(Object.entries(files), {
 export const contos = fabulario.contos;
 export const series = fabulario.series;
 
-// O que aparece em /projetos/fabulario: contos avulsos e séries.
+// O que aparece em /fabulario: contos avulsos e séries.
 export const fabularioEntries = fabulario.entries;
 
 // `seriesSlug` vazio para contos avulsos.
