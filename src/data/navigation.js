@@ -20,3 +20,25 @@ export const MORE_LINKS = [
 ];
 
 export const MORE_SOCIAL_IDS = ["instagram", "github"];
+
+// Colunas de links do rodapé. A Estante entra em "Ler" na fase 7.
+export const FOOTER_COLUMNS = [
+  {
+    title: "Ler",
+    links: [
+      { label: "Crônicas", to: "/posts" },
+      { label: "Fabulário", to: "/fabulario" },
+    ],
+  },
+  {
+    title: "O site",
+    links: [
+      { label: "Sobre", to: "/autor" },
+      { label: "Projetos", to: "/projetos" },
+      { label: "Changelog", to: "/changelog" },
+    ],
+  },
+];
+
+// Redes na coluna "Acompanhar" do rodapé, nesta ordem.
+export const FOOTER_SOCIAL_IDS = ["instagram", "github", "linkedin"];

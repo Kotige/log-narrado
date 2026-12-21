@@ -1,78 +1,80 @@
 import { Link } from "react-router-dom";
-import SocialIcon from "../SocialIcon";
+import { FOOTER_COLUMNS, FOOTER_SOCIAL_IDS } from "../../data/navigation";
 import { SITE_DESCRIPTION, SITE_NAME, SOCIAL_LINKS } from "../../data/site";
 
-const NAV_LINKS = [
-  { label: "Home", to: "/" },
-  { label: "Crônicas", to: "/posts" },
-  { label: "Projetos", to: "/projetos" },
-  { label: "Changelog", to: "/changelog" },
-  { label: "Autor", to: "/autor" },
-];
+const SOCIAL = FOOTER_SOCIAL_IDS.map((id) =>
+  SOCIAL_LINKS.find((link) => link.id === id),
+).filter(Boolean);
 
+// No celular, cada link ocupa 44 px de altura para o toque; a partir de md:,
+// com mouse, a lista fica mais compacta.
+const LINK_CLASS =
+  "flex min-h-11 w-fit items-center text-[15px] text-ink no-underline transition-colors duration-150 hover:text-moss md:min-h-0 md:py-0.75";
+
+function Column({ title, children }) {
+  return (
+    <div>
+      <h2 className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted">
+        {title}
+      </h2>
+      <ul className="flex flex-col md:gap-0.5">{children}</ul>
+    </div>
+  );
+}
+
+// Rodapé em quatro colunas: marca e descrição · Ler · O site · Acompanhar.
+// No celular, a marca fica em cima e as colunas de links em duas por linha.
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-sand-line bg-bg">
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr] gap-10 md:gap-6">
-          {/* Logo */}
-          <div>
+      <div className="mx-auto max-w-6xl px-5 pb-6 pt-7 md:px-8 md:pb-7 md:pt-10">
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-[2fr_1fr_1fr_1fr] md:gap-8">
+          <div className="col-span-2 md:col-span-1">
             <Link
               to="/"
-              className="inline-flex items-baseline gap-1 font-display text-2xl text-ink hover:text-moss-dark transition-colors"
+              className="font-display text-[23px] text-ink no-underline transition-colors duration-150 hover:text-moss-dark md:text-[25px]"
             >
-              <span>{SITE_NAME}</span>
+              {SITE_NAME}
             </Link>
-            <p className="mt-3 text-sm text-muted max-w-xs leading-relaxed">
+            <p className="mt-1.5 max-w-[36ch] text-[14.5px] leading-relaxed text-muted">
               {SITE_DESCRIPTION}
             </p>
           </div>
 
-          {/* Navegação */}
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-muted mb-4">
-              Navegação
-            </p>
-            <nav aria-label="Rodapé" className="flex flex-col gap-2.5">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="text-sm text-ink hover:text-moss-dark transition-colors w-fit"
-                >
-                  {link.label}
-                </Link>
+          {FOOTER_COLUMNS.map(({ title, links }) => (
+            <Column key={title} title={title}>
+              {links.map(({ label, to }) => (
+                <li key={to}>
+                  <Link to={to} className={LINK_CLASS}>
+                    {label}
+                  </Link>
+                </li>
               ))}
-            </nav>
-          </div>
+            </Column>
+          ))}
 
-          {/* Redes */}
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-muted mb-4">
-              Conecte-se
-            </p>
-            <div className="flex gap-4">
-              {SOCIAL_LINKS.map(({ id, label, href }) => (
+          <Column title="Acompanhar">
+            {SOCIAL.map(({ id, label, href }) => (
+              <li key={id}>
                 <a
-                  key={id}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={label}
-                  className="w-9 h-9 flex items-center justify-center rounded-full border border-sand-line text-muted hover:text-moss-dark hover:border-moss transition-colors"
+                  className={LINK_CLASS}
                 >
-                  <SocialIcon id={id} />
+                  {label}
+                  <span className="sr-only"> (abre em nova aba)</span>
                 </a>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </Column>
         </div>
-        {/* Linha inferior */}
-        <div className="mt-10 pt-6 border-t border-sand-line flex flex-col-reverse md:flex-row items-center justify-center gap-3">
-          <p className="font-mono text-xs text-muted">
-            © {year} {SITE_NAME}. Todos os direitos reservados.
+
+        <div className="mt-6 border-t border-sand-line pt-4 text-[13px] text-muted md:flex md:justify-between">
+          <p>
+            © {year} {SITE_NAME}
           </p>
         </div>
       </div>
