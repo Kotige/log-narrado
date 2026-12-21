@@ -1,7 +1,9 @@
 import Header from "../Header";
 import Footer from "../Footer";
+import BottomTabBar from "../BottomTabBar";
 
-// Estrutura comum das páginas: Header, conteúdo principal e Footer.
+// Estrutura comum das páginas: Header, conteúdo principal, Footer e, no
+// celular, a barra de abas.
 // As páginas de leitura (Post e Conto) montam a própria estrutura, porque
 // escondem Header e Footer no modo leitura e aplicam o tema escolhido.
 export default function Layout({ children, className = "" }) {
@@ -12,6 +14,7 @@ export default function Layout({ children, className = "" }) {
         {children}
       </main>
       <Footer />
+      <BottomTabBar />
     </div>
   );
 }

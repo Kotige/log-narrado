@@ -9,6 +9,7 @@ import useFocusMode from "../hooks/useFocusMode";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import BottomTabBar from "../components/BottomTabBar";
 import ReadingProgressBar from "../components/ReadingProgressBar";
 import ReadingControls from "../components/ReadingControls";
 import NotFound from "./NotFound";
@@ -204,6 +205,7 @@ function PostContent({ post }) {
       </main>
 
       {!focusMode && <Footer />}
+      {!focusMode && <BottomTabBar />}
 
       <ReadingControls
         focusMode={focusMode}

@@ -20,7 +20,15 @@ export default function ReadingControls({
   const canIncrease = fontSize < FONT_SIZE.max;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    // No celular, fora do modo leitura, a barra de abas ocupa o pé da tela;
+    // os controles sobem para ficar acima dela.
+    <div
+      className={`fixed right-6 z-50 flex flex-col items-end gap-3 ${
+        focusMode
+          ? "bottom-6"
+          : "bottom-[calc(var(--spacing-tab-bar)+env(safe-area-inset-bottom)+1.5rem)] md:bottom-6"
+      }`}
+    >
       {focusMode && (
         <div
           className="flex items-center gap-3 rounded-full border bg-neutral-300/90 px-4 py-2 shadow-sm backdrop-blur-sm"

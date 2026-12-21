@@ -18,6 +18,25 @@
   --font-display: "Instrument Serif", serif;
   --font-sans: "Manrope Variable", Manrope, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", monospace;
+
+  /* Altura da barra de abas do celular, sem contar a área do indicador de
+     início do iPhone (env(safe-area-inset-bottom)), que é somada à parte. */
+  --spacing-tab-bar: 4rem;
+
+  --animate-sheet-up: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 0.2s ease-out;
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {

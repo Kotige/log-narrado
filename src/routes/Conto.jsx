@@ -3,6 +3,7 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import BottomTabBar from "../components/BottomTabBar";
 import GenreBadge from "../components/GenreBadge";
 import ReadingProgressBar from "../components/ReadingProgressBar";
 import ReadingControls from "../components/ReadingControls";
@@ -306,6 +307,7 @@ function ContoContent({ conto }) {
       </main>
 
       {!focusMode && <Footer />}
+      {!focusMode && <BottomTabBar />}
 
       <ReadingControls
         focusMode={focusMode}
