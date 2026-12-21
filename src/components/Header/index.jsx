@@ -5,7 +5,7 @@ import { BiMenu, BiX } from "react-icons/bi";
 // `match` lista os prefixos de rota em que o item fica marcado como ativo.
 const NAV_LINKS = [
   { label: "Home", href: "/", match: [] },
-  { label: "Posts", href: "/posts", match: ["/posts"] },
+  { label: "Crônicas", href: "/posts", match: ["/posts"] },
   { label: "Projetos", href: "/projetos", match: ["/projetos", "/fabulario"] },
   { label: "Changelog", href: "/changelog", match: ["/changelog"] },
   { label: "Autor", href: "/autor", match: ["/autor"] },

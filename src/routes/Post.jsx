@@ -27,7 +27,7 @@ export default function Post() {
         title="Post não encontrado"
         message="Esse post não existe ou mudou de endereço."
         backTo="/posts"
-        backLabel="← Ver todos os posts"
+        backLabel="← Ver todas as crônicas"
       />
     );
   }
@@ -71,7 +71,7 @@ function PostContent({ post }) {
             to="/posts"
             className="font-mono text-sm opacity-70 transition-opacity hover:opacity-100"
           >
-            ← todos os posts
+            ← todas as crônicas
           </Link>
 
           <div className="flex flex-wrap items-center gap-2 mt-10 font-mono text-sm opacity-80">

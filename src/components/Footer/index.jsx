@@ -4,7 +4,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SOCIAL_LINKS } from "../../data/site";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
-  { label: "Posts", to: "/posts" },
+  { label: "Crônicas", to: "/posts" },
   { label: "Projetos", to: "/projetos" },
   { label: "Changelog", to: "/changelog" },
   { label: "Autor", to: "/autor" },

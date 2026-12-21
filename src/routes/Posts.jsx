@@ -8,7 +8,7 @@ const PAGE_SIZE = 6;
 
 export default function Posts() {
   useDocumentMeta({
-    title: "Posts",
+    title: "Crônicas",
     description:
       "Todos os textos publicados no Log Narrado, do mais recente pro mais antigo.",
   });
@@ -20,7 +20,7 @@ export default function Posts() {
   return (
     <Layout className="mx-auto flex w-full max-w-250 flex-col gap-12 px-8 py-20">
       <div className="flex flex-col gap-2">
-        <h1 className="font-display text-4xl text-ink">Posts</h1>
+        <h1 className="font-display text-4xl text-ink">Crônicas</h1>
         <p className="text-sm leading-relaxed text-muted">
           Todos os textos publicados no Log Narrado, do mais recente pro mais
           antigo.

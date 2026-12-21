@@ -124,7 +124,7 @@ function buildPages({ posts, contos, series, changelog }) {
     { path: "/" },
     {
       path: "/posts",
-      title: "Posts",
+      title: "Crônicas",
       description:
         "Todos os textos publicados no Log Narrado, do mais recente pro mais antigo.",
     },
