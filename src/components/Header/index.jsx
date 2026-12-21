@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { FiChevronLeft, FiSearch } from "react-icons/fi";
+import useHideOnScroll from "../../hooks/useHideOnScroll";
 import useSearch from "../../hooks/useSearch";
 import { MAIN_NAV } from "../../data/navigation";
 import { isActivePath } from "../../lib/navigation";
@@ -10,9 +11,13 @@ import { isActivePath } from "../../lib/navigation";
 //   mais provável (a aba Início continua a um toque).
 // - A partir de md:: menu em pílulas e botão "Buscar"; o atalho "/" aparece
 //   no botão a partir de lg:.
+// - No celular, o Header some ao rolar para baixo e volta ao rolar para cima,
+//   para o texto ganhar a tela; a partir de md: fica sempre visível. Também
+//   volta sempre que algo dentro dele recebe o foco (navegação por teclado).
 export default function Header() {
   const { pathname } = useLocation();
   const { openSearch } = useSearch();
+  const { hidden, scrolled } = useHideOnScroll();
   const inPost = pathname.startsWith("/posts/");
 
   return (
@@ -24,7 +29,11 @@ export default function Header() {
         Pular para o conteúdo
       </a>
 
-      <header className="sticky top-0 z-50 w-full bg-bg/90 backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-50 w-full border-b bg-bg/90 backdrop-blur-md transition-[transform,border-color] duration-250 ease-out focus-within:translate-y-0 md:translate-y-0 ${
+          hidden ? "-translate-y-full" : ""
+        } ${scrolled ? "border-sand-line" : "border-transparent"}`}
+      >
         <div className="flex h-14 w-full items-center gap-2 px-5 md:h-16 md:px-8">
           {inPost && (
             <Link
