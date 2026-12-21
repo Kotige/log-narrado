@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import PageSkeleton from "./components/PageSkeleton";
 import ScrollToTop from "./components/ScrollToTop";
+import SearchProvider from "./components/SearchProvider";
 import Home from "./routes/Home";
 
 // A Home vem no pacote principal; as outras páginas são baixadas só quando
@@ -24,33 +25,36 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <Suspense
-        fallback={
-          <Layout>
-            <PageSkeleton />
-          </Layout>
-        }
-      >
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/posts" element={<Posts />} />
-          <Route path="/posts/:slug" element={<Post />} />
-          <Route path="/fabulario" element={<FabularioIndex />} />
-          <Route path="/fabulario/:slug" element={<FabularioEntry />} />
-          <Route path="/fabulario/:serie/:slug" element={<Conto />} />
-          <Route path="/projetos" element={<Projects />} />
-          {/* Endereço antigo do Fabulário. Na Vercel, o vercel.json já
+      {/* A busca abre de qualquer página (atalhos / e Ctrl+K). */}
+      <SearchProvider>
+        <Suspense
+          fallback={
+            <Layout>
+              <PageSkeleton />
+            </Layout>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/posts" element={<Posts />} />
+            <Route path="/posts/:slug" element={<Post />} />
+            <Route path="/fabulario" element={<FabularioIndex />} />
+            <Route path="/fabulario/:slug" element={<FabularioEntry />} />
+            <Route path="/fabulario/:serie/:slug" element={<Conto />} />
+            <Route path="/projetos" element={<Projects />} />
+            {/* Endereço antigo do Fabulário. Na Vercel, o vercel.json já
               redireciona com 301; aqui cobre a navegação dentro do app. */}
-          <Route
-            path="/projetos/fabulario"
-            element={<Navigate to="/fabulario" replace />}
-          />
-          <Route path="/projetos/:slug" element={<ProjectCategory />} />
-          <Route path="/changelog" element={<Changelog />} />
-          <Route path="/autor" element={<Autor />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
+            <Route
+              path="/projetos/fabulario"
+              element={<Navigate to="/fabulario" replace />}
+            />
+            <Route path="/projetos/:slug" element={<ProjectCategory />} />
+            <Route path="/changelog" element={<Changelog />} />
+            <Route path="/autor" element={<Autor />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </SearchProvider>
     </BrowserRouter>
   );
 }
