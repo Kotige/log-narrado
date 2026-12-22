@@ -11,7 +11,7 @@
 // /posts/meu-post. Como toda página válida tem seu HTML, endereços
 // desconhecidos recebem o 404.html com status 404 — que carrega o app
 // normalmente, e o React mostra a página "não encontrada".
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
   buildChangelog,
@@ -27,6 +27,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "../src/data/site.js";
+import { readCollection } from "./readCollection.js";
 
 const SEO_BLOCK = /<!-- seo:start[\s\S]*?<!-- seo:end -->/;
 
@@ -40,28 +41,6 @@ function escapeHtml(value) {
 
 function absoluteUrl(urlPath) {
   return /^https?:\/\//.test(urlPath) ? urlPath : `${SITE_URL}${urlPath}`;
-}
-
-// Com `recursive`, inclui as subpastas (as séries do Fabulário) e devolve
-// caminhos relativos, como "minha-serie/conto.md".
-async function readCollection(dir, { recursive = false } = {}) {
-  let files;
-  try {
-    files = (await readdir(dir, { recursive })).filter((file) =>
-      file.endsWith(".md"),
-    );
-  } catch (error) {
-    // Pasta ainda não criada.
-    if (error.code === "ENOENT") return [];
-    throw error;
-  }
-
-  return Promise.all(
-    files.map(async (file) => [
-      file,
-      await readFile(path.join(dir, file), "utf8"),
-    ]),
-  );
 }
 
 function renderHead(page) {
