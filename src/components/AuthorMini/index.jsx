@@ -23,7 +23,7 @@ export default function AuthorMini() {
       <Link
         to="/autor"
         aria-label="Sobre o autor"
-        className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sand-line text-ink transition-colors duration-150 hover:border-moss"
+        className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sand-line text-ink transition-soft hover:border-moss"
       >
         <FiArrowRight size={18} aria-hidden="true" />
       </Link>

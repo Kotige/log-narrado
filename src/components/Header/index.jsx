@@ -62,7 +62,7 @@ export default function Header() {
                   key={to}
                   to={to}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-full px-3 py-1.5 text-[14.5px] font-medium no-underline transition-colors duration-150 hover:bg-sand hover:text-ink ${
+                  className={`rounded-full px-3 py-1.5 text-[14.5px] font-medium no-underline transition-soft hover:bg-sand hover:text-ink ${
                     active ? "bg-sand text-ink" : "text-muted"
                   }`}
                 >
@@ -77,7 +77,7 @@ export default function Header() {
             onClick={openSearch}
             aria-label="Buscar"
             aria-keyshortcuts="/ Control+K"
-            className="-mr-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-150 active:bg-sand md:mr-0 md:h-9.5 md:w-auto md:gap-2.5 md:border md:border-sand-line md:pl-3.5 md:pr-3.5 md:text-sm lg:pr-2 md:text-muted md:hover:border-moss"
+            className="-mr-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition-soft active:bg-sand md:mr-0 md:h-9.5 md:w-auto md:gap-2.5 md:border md:border-sand-line md:pl-3.5 md:pr-3.5 md:text-sm lg:pr-2 md:text-muted md:hover:border-moss"
           >
             <FiSearch size={19} aria-hidden="true" />
             <span className="hidden md:inline" aria-hidden="true">

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-full px-5.5 font-semibold no-underline transition-colors duration-150";
+  "inline-flex items-center justify-center gap-2 rounded-full px-5.5 font-semibold no-underline transition-soft";
 
 const SIZES = {
   // 50 px: chamadas principais (destaque da Home). 44 px: blocos secundários.

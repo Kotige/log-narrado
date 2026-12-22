@@ -32,7 +32,7 @@ const TAB_CLASS =
 function TabIcon({ Icon, active }) {
   return (
     <span
-      className={`flex h-7.5 w-13 items-center justify-center rounded-full transition-colors duration-200 ${
+      className={`flex h-7.5 w-13 items-center justify-center rounded-full transition-soft ${
         active ? "bg-sand" : ""
       }`}
     >

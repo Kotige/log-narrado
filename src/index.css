@@ -51,6 +51,16 @@
   }
 }
 
+/* Transição dos botões: cor do texto, fundo e borda mudam devagar, com uma
+   curva que desacelera no fim, para o hover não piscar. Uma classe só, para
+   todos os botões terem o mesmo ritmo. */
+@utility transition-soft {
+  transition-property:
+    color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 300ms;
+}
+
 /* Quem pede menos movimento no sistema não vê transições nem animações. */
 @media (prefers-reduced-motion: reduce) {
   *,
