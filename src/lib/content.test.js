@@ -163,6 +163,20 @@ describe("buildFabulario", () => {
     });
   });
 
+  // getLatestConto (lib/contos.js) pega o primeiro desta lista: o conto mais
+  // novo, seja avulso ou parte de uma série.
+  it("lista contos avulsos e de série juntos, do mais novo ao mais antigo", () => {
+    const { contos } = buildFabulario([
+      ...files,
+      conto(
+        "cidadelas/p4",
+        "title: P4\ndate: 2026-07-01\nseries: Cidadelas\npart: 4",
+      ),
+    ]);
+    // P3 é rascunho e fica de fora; P4, de série, é mais novo que o avulso.
+    expect(contos.map((c) => c.slug)).toEqual(["p4", "avulso", "p2", "p1"]);
+  });
+
   it("monta os endereços de séries, contos de série e contos avulsos", () => {
     const { contos, series } = buildFabulario(files);
     expect(series[0].path).toBe("/fabulario/cidadelas");
