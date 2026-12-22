@@ -25,6 +25,10 @@
 
   --animate-sheet-up: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-fade-in: fade-in 0.2s ease-out;
+  /* Saídas: um pouco mais rápidas que as entradas, acelerando no fim.
+     `forwards` mantém a folha fora da tela até ela sair da página. */
+  --animate-sheet-down: sheet-down 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-fade-out: fade-out 0.22s ease-in forwards;
 
   @keyframes sheet-up {
     from {
@@ -34,6 +38,18 @@
 
   @keyframes fade-in {
     from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sheet-down {
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes fade-out {
+    to {
       opacity: 0;
     }
   }
