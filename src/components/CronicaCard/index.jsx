@@ -5,12 +5,13 @@ import { formatDate } from "../../lib/date";
 // Celular: item de lista de ponta a ponta, entre filetes, com o toque
 // escurecendo o fundo. md:: card em grade, com filete escuro em cima e até
 // três temas. Os temas ainda são texto; viram links na fase 4, junto com o
-// filtro de /posts.
-export default function CronicaCard({ post }) {
+// filtro de /posts. `className` permite à Home esconder um card em certas
+// larguras.
+export default function CronicaCard({ post, className = "" }) {
   return (
     <Link
       to={`/posts/${post.slug}`}
-      className="group block border-t border-sand-line px-5 py-4 no-underline last:border-b active:bg-sand/60 md:border-t-ink md:px-0 md:pb-0 md:pt-4.5 md:last:border-b-0 md:active:bg-transparent"
+      className={`group block border-t border-sand-line px-5 py-4 no-underline active:bg-sand/60 md:border-t-ink md:px-0 md:pb-0 md:pt-4.5 md:active:bg-transparent ${className}`}
     >
       <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
         <time dateTime={post.date}>{formatDate(post.date)}</time> · ~

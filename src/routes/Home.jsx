@@ -13,8 +13,9 @@ import { getRecentPosts } from "../lib/posts";
 export default function Home() {
   useDocumentMeta();
   const latestConto = getLatestConto();
-  // As crônicas seguintes à do destaque: duas linhas de três no lg:.
-  const recentPosts = getRecentPosts(6);
+  // As crônicas seguintes à do destaque: 3 no celular (lista), 4 no md:
+  // (grade 2 × 2) e 3 no lg: (uma linha). A quarta só aparece no md:.
+  const recentPosts = getRecentPosts(4);
 
   return (
     <Layout className="flex flex-col">
@@ -61,9 +62,15 @@ export default function Home() {
               linkLabel="Todas"
               linkHint="as crônicas"
             />
-            <div className="-mx-5 md:mx-0 md:grid md:grid-cols-2 md:gap-7 lg:grid-cols-3">
-              {recentPosts.map((post) => (
-                <CronicaCard key={post.slug} post={post} />
+            {/* O filete de baixo fica na lista (e não no último card) porque,
+                no celular, o último card da lista pode estar escondido. */}
+            <div className="-mx-5 border-b border-sand-line md:mx-0 md:grid md:grid-cols-2 md:gap-7 md:border-b-0 lg:grid-cols-3">
+              {recentPosts.map((post, index) => (
+                <CronicaCard
+                  key={post.slug}
+                  post={post}
+                  className={index === 3 ? "hidden md:block lg:hidden" : ""}
+                />
               ))}
             </div>
           </section>
