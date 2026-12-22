@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { formatDate } from "../../lib/date";
 
-// Card de post usado na Home (RecentPosts) e na listagem /posts.
+// Card de post usado na listagem /posts (a Home usa o CronicaCard).
 // `headingLevel` mantém a hierarquia de títulos certa em cada página.
 export default function PostCard({
   post,
