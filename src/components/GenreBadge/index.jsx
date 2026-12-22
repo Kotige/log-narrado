@@ -1,8 +1,4 @@
-const GENRE_LABELS = {
-  fantasia: "Fantasia",
-  terror: "Terror",
-  "ficcao-cientifica": "Ficção Científica",
-};
+import { genreLabel } from "../../data/genres";
 
 const GENRE_STYLES = {
   fantasia: "border-moss text-moss-dark",
@@ -14,7 +10,7 @@ export default function GenreBadge({ genre }) {
   if (!genre) return null;
 
   const style = GENRE_STYLES[genre] ?? "border-sand-line text-muted";
-  const label = GENRE_LABELS[genre] ?? genre;
+  const label = genreLabel(genre);
 
   return (
     <span
