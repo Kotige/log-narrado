@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
 import useModal from "../../hooks/useModal";
+import usePresence from "../../hooks/usePresence";
 import { contos, series } from "../../lib/contos";
 import { posts } from "../../lib/posts";
 import { buildSearchIndex, searchContent } from "../../lib/search";
@@ -20,9 +21,26 @@ function Kbd({ children }) {
 }
 
 // Janela de busca. No celular ocupa a tela inteira (o teclado já toma metade
-// dela); a partir de `md:` vira uma caixa no alto da página, com o fundo
-// escurecido, e dá para navegar pelos resultados com ↑ ↓ e abrir com Enter.
-export default function SearchDialog({ onClose }) {
+// dela): sobe de baixo ao abrir e desce ao fechar. A partir de `md:` vira uma
+// caixa no alto da página, com o fundo escurecido, sem deslizar, e dá para
+// navegar pelos resultados com ↑ ↓ e abrir com Enter.
+// O usePresence mantém a janela na página enquanto ela desce; o conteúdo
+// (SearchPanel) só existe nesse intervalo, então o campo volta vazio a cada
+// abertura.
+export default function SearchDialog({ open, onClose }) {
+  const { mounted, closing, onAnimationEnd } = usePresence(open);
+  if (!mounted) return null;
+  return (
+    <SearchPanel
+      open={open}
+      closing={closing}
+      onClose={onClose}
+      onAnimationEnd={onAnimationEnd}
+    />
+  );
+}
+
+function SearchPanel({ open, closing, onClose, onAnimationEnd }) {
   const navigate = useNavigate();
   const panelRef = useRef(null);
   const inputRef = useRef(null);
@@ -35,7 +53,7 @@ export default function SearchDialog({ onClose }) {
   const activeItem = items[Math.min(active, items.length - 1)];
 
   useModal({
-    open: true,
+    open,
     onClose,
     containerRef: panelRef,
     initialFocusRef: inputRef,
@@ -64,7 +82,14 @@ export default function SearchDialog({ onClose }) {
   const trimmed = query.trim();
 
   return (
-    <div className="fixed inset-0 z-60">
+    // Enquanto desce, a janela fica `inert` (sem toques nem foco). No desktop
+    // e para quem pede menos movimento, ela some na hora.
+    <div
+      inert={closing}
+      className={`fixed inset-0 z-60 ${
+        closing ? "motion-reduce:hidden md:hidden" : ""
+      }`}
+    >
       {/* Fundo escurecido: só aparece a partir de md:, quando a busca não
           ocupa a tela toda. Tocar nele fecha. */}
       <div
@@ -78,7 +103,10 @@ export default function SearchDialog({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Buscar"
-        className="absolute inset-0 flex flex-col bg-bg pt-[env(safe-area-inset-top)] md:inset-x-auto md:bottom-auto md:left-1/2 md:top-[12vh] md:max-h-[70vh] md:w-[min(620px,calc(100vw-32px))] md:-translate-x-1/2 md:rounded-2xl md:border md:border-sand-line md:pt-0 md:shadow-2xl"
+        onAnimationEnd={onAnimationEnd}
+        className={`absolute inset-0 flex flex-col bg-bg pt-[env(safe-area-inset-top)] md:inset-x-auto md:bottom-auto md:left-1/2 md:top-[12vh] md:max-h-[70vh] md:w-[min(620px,calc(100vw-32px))] md:-translate-x-1/2 md:animate-none md:rounded-2xl md:border md:border-sand-line md:pt-0 md:shadow-2xl ${
+          closing ? "animate-sheet-down" : "motion-safe:animate-sheet-up"
+        }`}
       >
         <div className="flex items-center gap-2 border-b border-sand-line py-2 pl-5 pr-3 md:p-3">
           <label className="flex h-11 flex-1 items-center gap-3 text-muted">

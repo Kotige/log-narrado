@@ -13,6 +13,9 @@ const SearchDialog = lazy(() => import("../SearchDialog"));
 export default function SearchProvider({ children }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  // Vira `true` na primeira abertura e não volta: daí em diante a janela fica
+  // montada para poder animar a saída, e o código dela já foi baixado.
+  const [requested, setRequested] = useState(false);
 
   // Fecha ao trocar de página. Ajustar o estado durante a renderização (em vez
   // de num efeito) evita um quadro com a busca ainda aberta na página nova.
@@ -39,6 +42,7 @@ export default function SearchProvider({ children }) {
         // Sem isso, o "/" iria parar no campo recém-aberto e o Ctrl+K abriria
         // a barra de busca do navegador.
         event.preventDefault();
+        setRequested(true);
         setOpen(true);
       }
     }
@@ -47,14 +51,22 @@ export default function SearchProvider({ children }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const value = useMemo(() => ({ openSearch: () => setOpen(true) }), []);
+  const value = useMemo(
+    () => ({
+      openSearch: () => {
+        setRequested(true);
+        setOpen(true);
+      },
+    }),
+    [],
+  );
 
   return (
     <SearchContext.Provider value={value}>
       {children}
-      {open && (
+      {requested && (
         <Suspense fallback={null}>
-          <SearchDialog onClose={() => setOpen(false)} />
+          <SearchDialog open={open} onClose={() => setOpen(false)} />
         </Suspense>
       )}
     </SearchContext.Provider>
