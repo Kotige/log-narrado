@@ -2,15 +2,20 @@ import Layout from "../components/Layout";
 import Hero from "../components/Hero";
 import FabularioMini from "../components/FabularioMini";
 import AuthorMini from "../components/AuthorMini";
+import CronicaCard from "../components/CronicaCard";
+import SectionHeading from "../components/SectionHeading";
 import RecentPosts from "../components/RecentPosts";
 import ProjectsCategories from "../components/ProjectsCategories";
 import Sidebar from "../components/Sidebar";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import { getLatestConto } from "../lib/contos";
+import { getRecentPosts } from "../lib/posts";
 
 export default function Home() {
   useDocumentMeta();
   const latestConto = getLatestConto();
+  // As crônicas seguintes à do destaque: duas linhas de três no lg:.
+  const recentPosts = getRecentPosts(6);
 
   return (
     <Layout className="flex flex-col">
@@ -43,6 +48,27 @@ export default function Home() {
             <AuthorMini />
           </aside>
         </div>
+
+        {recentPosts.length > 0 && (
+          <section
+            aria-labelledby="cronicas-recentes"
+            className="mt-10 md:mt-14"
+          >
+            <SectionHeading
+              id="cronicas-recentes"
+              number="01"
+              title="Crônicas recentes"
+              linkTo="/posts"
+              linkLabel="Todas"
+              linkHint="as crônicas"
+            />
+            <div className="-mx-5 md:mx-0 md:grid md:grid-cols-2 md:gap-7 lg:grid-cols-3">
+              {recentPosts.map((post) => (
+                <CronicaCard key={post.slug} post={post} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       <section className="flex w-full flex-col px-8 py-16 md:flex-row md:gap-12">

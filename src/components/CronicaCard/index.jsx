@@ -1,0 +1,43 @@
+import { Link } from "react-router-dom";
+import { formatDate } from "../../lib/date";
+
+// Card das "Crônicas recentes" da Home.
+// Celular: item de lista de ponta a ponta, entre filetes, com o toque
+// escurecendo o fundo. md:: card em grade, com filete escuro em cima e até
+// três temas. Os temas ainda são texto; viram links na fase 4, junto com o
+// filtro de /posts.
+export default function CronicaCard({ post }) {
+  return (
+    <Link
+      to={`/posts/${post.slug}`}
+      className="group block border-t border-sand-line px-5 py-4 no-underline last:border-b active:bg-sand/60 md:border-t-ink md:px-0 md:pb-0 md:pt-4.5 md:last:border-b-0 md:active:bg-transparent"
+    >
+      <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+        <time dateTime={post.date}>{formatDate(post.date)}</time> · ~
+        {post.readingTime} min
+      </span>
+
+      <h3 className="my-1.25 font-display text-[25px] leading-[1.1] text-ink transition-colors duration-150 group-hover:text-moss-dark">
+        {post.title}
+      </h3>
+
+      <p className="text-[14.5px] leading-[1.45] text-muted">{post.excerpt}</p>
+
+      {post.tags.length > 0 && (
+        <ul
+          aria-label="Temas"
+          className="mt-2.5 hidden flex-wrap gap-x-2.5 gap-y-1 md:flex"
+        >
+          {post.tags.slice(0, 3).map((tag) => (
+            <li
+              key={tag}
+              className="font-mono text-[11px] uppercase tracking-[0.06em] text-terracota-dark"
+            >
+              #{tag}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Link>
+  );
+}
