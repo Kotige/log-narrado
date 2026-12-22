@@ -10,7 +10,11 @@ export default function Home() {
 
   return (
     <Layout className="flex flex-col">
-      <Hero />
+      {/* Largura de leitura da Home (1120 px). Faixas de ponta a ponta, como a
+          do Fabulário, ficam fora deste contêiner. */}
+      <div className="mx-auto w-full max-w-280 px-5 md:px-8 lg:px-6">
+        <Hero />
+      </div>
 
       <section className="flex w-full flex-col px-8 py-16 md:flex-row md:gap-12">
         <div className="w-full md:w-2/3 flex flex-col gap-20">
