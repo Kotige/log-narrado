@@ -7,7 +7,7 @@ import SectionHeading from "../components/SectionHeading";
 import FabularioBand from "../components/FabularioBand";
 import FollowBlock from "../components/FollowBlock";
 import useDocumentMeta from "../hooks/useDocumentMeta";
-import { getLatestConto } from "../lib/contos";
+import { getLatestConto } from "../lib/fabularioSummary";
 import { getRecentPosts } from "../lib/posts";
 
 export default function Home() {

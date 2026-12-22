@@ -163,7 +163,7 @@ describe("buildFabulario", () => {
     });
   });
 
-  // getLatestConto (lib/contos.js) pega o primeiro desta lista: o conto mais
+  // getLatestConto (lib/fabularioSummary.js) pega o primeiro desta lista: o conto mais
   // novo, seja avulso ou parte de uma série.
   it("lista contos avulsos e de série juntos, do mais novo ao mais antigo", () => {
     const { contos } = buildFabulario([

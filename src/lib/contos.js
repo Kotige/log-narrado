@@ -16,12 +16,6 @@ export const series = fabulario.series;
 // O que aparece em /fabulario: contos avulsos e séries.
 export const fabularioEntries = fabulario.entries;
 
-// O conto publicado mais recentemente, avulso ou de série — o "Novo no
-// Fabulário" da Home. `contos` já vem do mais novo ao mais antigo.
-export function getLatestConto() {
-  return contos[0] ?? null;
-}
-
 // `seriesSlug` vazio para contos avulsos.
 export function getConto(seriesSlug, slug) {
   return (
@@ -51,6 +45,6 @@ export function getRelatedContos(conto, limit = 2) {
     .slice(0, limit);
 }
 
-export function contosCount(count) {
-  return count === 1 ? "1 conto" : `${count} contos`;
-}
+// Mora no módulo leve, que a Home também usa; reexportado aqui para as
+// páginas do Fabulário.
+export { contosCount } from "./fabularioSummary";

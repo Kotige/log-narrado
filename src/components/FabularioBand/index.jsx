@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import ButtonLink from "../ButtonLink";
 import { genreLabel } from "../../data/genres";
-import { contosCount, fabularioEntries } from "../../lib/contos";
+import { contosCount, getLatestEntries } from "../../lib/fabularioSummary";
 
 // Duas capas: o layout (duas colunas, a segunda desencontrada no lg:) foi
 // pensado para elas. São as entradas mais recentes do índice do Fabulário.
@@ -65,7 +65,7 @@ function Cover({ entry, staggered }) {
 // Celular: texto em cima e capas numa linha com rolagem lateral.
 // md:: texto e capas lado a lado. lg:: a segunda capa desce um pouco.
 export default function FabularioBand({ number }) {
-  const covers = fabularioEntries.slice(0, COVERS);
+  const covers = getLatestEntries(COVERS);
 
   return (
     <section
