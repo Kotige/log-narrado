@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 // opcionalmente, um link à direita (ex.: "Todas"). `linkHint` completa o
 // texto do link só para leitores de tela ("Todas" → "Todas as crônicas").
 // A partir de md:, um filete embaixo separa o título do conteúdo.
+// No hover (ou no foco pelo teclado), o sublinhado do link nasce no centro do
+// texto e se abre para as pontas; quem pede menos movimento o vê já inteiro.
 export default function SectionHeading({
   id,
   number,
@@ -32,9 +34,15 @@ export default function SectionHeading({
       {linkTo && (
         <Link
           to={linkTo}
-          className="-my-3 shrink-0 py-3 text-sm font-semibold text-moss no-underline hover:text-moss-dark hover:underline hover:underline-offset-4"
+          className="group -my-3 shrink-0 py-3 text-sm font-semibold text-moss no-underline transition-soft hover:text-moss-dark focus-visible:text-moss-dark"
         >
-          {linkLabel}
+          <span className="relative">
+            {linkLabel}
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 -bottom-1 h-px origin-center scale-x-0 bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+            />
+          </span>
           {linkHint && <span className="sr-only"> {linkHint}</span>}
         </Link>
       )}
