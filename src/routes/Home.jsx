@@ -4,6 +4,7 @@ import FabularioMini from "../components/FabularioMini";
 import AuthorMini from "../components/AuthorMini";
 import CronicaCard from "../components/CronicaCard";
 import SectionHeading from "../components/SectionHeading";
+import FabularioBand from "../components/FabularioBand";
 import RecentPosts from "../components/RecentPosts";
 import ProjectsCategories from "../components/ProjectsCategories";
 import Sidebar from "../components/Sidebar";
@@ -70,6 +71,8 @@ export default function Home() {
           </section>
         )}
       </div>
+
+      <FabularioBand number="02" />
 
       <section className="flex w-full flex-col px-8 py-16 md:flex-row md:gap-12">
         <div className="w-full md:w-2/3 flex flex-col gap-20">

@@ -12,11 +12,13 @@ const SIZES = {
 const VARIANTS = {
   solid: "bg-moss-dark text-bg hover:bg-ink",
   outline: "border border-sand-line text-ink hover:border-ink",
+  // Sem cor: quem usa passa as cores em `className` (ex.: a faixa escura).
+  none: "",
 };
 
 // Link com cara de botão, em pílula. `to` para páginas do site (React Router);
 // `href` para endereços externos, que abrem em nova aba. `className` serve
-// para cor ou largura de um caso específico (ex.: o botão da faixa escura).
+// para largura ou outros ajustes; com `variant="none"`, também para as cores.
 export default function ButtonLink({
   to,
   href,

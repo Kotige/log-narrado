@@ -75,3 +75,38 @@
     linear-gradient(#000 0 0) right / calc(100% - 13px) 100% no-repeat,
     var(--torn-edge) left top / 14px 60px repeat-y;
 }
+
+/* Faixa escura do Fabulário na Home: o azul escuro da paleta (#414a6c)
+   descendo para a ardósia do tema escuro de leitura (#1c1b23), com um brilho
+   lavanda no canto de cima, um toque de sálvia no de baixo e uma textura de
+   pontos que some na metade. As cores fora dos tokens ficam só aqui e no
+   FabularioBand. */
+.fabulario-band {
+  background:
+    radial-gradient(
+      110% 80% at 100% 0%,
+      rgb(163 171 214 / 0.22),
+      transparent 55%
+    ),
+    radial-gradient(
+      80% 60% at 0% 100%,
+      rgb(111 138 107 / 0.18),
+      transparent 60%
+    ),
+    linear-gradient(160deg, #414a6c 0%, #2a2f47 45%, #1c1b23 100%);
+}
+
+.fabulario-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: radial-gradient(
+    rgb(231 229 238 / 0.55) 0.6px,
+    transparent 0.7px
+  );
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+  mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
