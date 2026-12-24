@@ -1,15 +1,19 @@
 import { useDeferredValue, useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { FiSearch, FiX } from "react-icons/fi";
 import Layout from "../components/Layout";
-import PostCard from "../components/PostCard";
+import CronicaCard from "../components/CronicaCard";
 import TopicChips from "../components/TopicChips";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import useHideOnScroll from "../hooks/useHideOnScroll";
-import { countTags, filterPosts, findTagLabel } from "../lib/postFilters";
+import {
+  countTags,
+  filterPosts,
+  findTagLabel,
+  groupPostsByYear,
+} from "../lib/postFilters";
 import { posts } from "../lib/postsSummary";
 
-const PAGE_SIZE = 6;
 const TOPICS = countTags(posts);
 
 // O endereço da lista com estes filtros. Sem filtro, só "/posts".
@@ -32,6 +36,8 @@ function countLabel(count) {
 //   escolher um tema cria (é um link), e o texto digitado continua valendo.
 // - A barra de filtros fica presa embaixo do Header. No celular, quando o
 //   Header some ao rolar, ela sobe junto para o topo da tela.
+// - A lista vem agrupada por ano, com o ano em letras grandes no tom `sand`
+//   (decorativo, como no protótipo), e os termos digitados destacados.
 export default function Posts() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tagParam = searchParams.get("tag") ?? "";
@@ -68,10 +74,6 @@ export default function Posts() {
   const deferredQuery = useDeferredValue(query);
   const results = filterPosts(posts, { tag: activeTag, query: deferredQuery });
   const filtering = Boolean(activeTag || deferredQuery.trim());
-
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const visiblePosts = results.slice(0, visibleCount);
-  const hasMore = visibleCount < results.length;
 
   const { hidden } = useHideOnScroll();
 
@@ -160,31 +162,49 @@ export default function Posts() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-280 px-5 pb-14 pt-8 md:px-8 md:pb-18 lg:px-6">
+      <div className="mx-auto w-full max-w-280 px-5 pb-14 md:px-8 md:pb-18 lg:px-6">
         {results.length === 0 ? (
-          <p className="text-[15px] text-muted">
-            {filtering
-              ? "Nenhum texto encontrado com esses filtros."
-              : "Ainda não há posts publicados."}
-          </p>
-        ) : (
-          <div className="flex flex-col gap-12">
-            <div className="grid w-full grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2">
-              {visiblePosts.map((post) => (
-                <PostCard key={post.slug} post={post} showExcerpt />
-              ))}
+          filtering ? (
+            <div className="py-12 text-center">
+              <p className="font-display text-[28px] text-ink">
+                Nada por aqui… ainda.
+              </p>
+              <p className="mt-1.5 text-[15px] text-muted">
+                Tente outro termo ou{" "}
+                <Link
+                  to="/posts"
+                  className="text-moss-dark underline underline-offset-3 hover:text-moss"
+                >
+                  limpe os filtros
+                </Link>
+                .
+              </p>
             </div>
-
-            {hasMore && (
-              <button
-                type="button"
-                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
-                className="mx-auto border border-sand-line px-6 py-2.5 font-mono text-[12px] uppercase tracking-[0.06em] text-moss-dark transition-colors duration-150 hover:bg-sand"
+          ) : (
+            <p className="pt-8 text-[15px] text-muted">
+              Ainda não há crônicas publicadas.
+            </p>
+          )
+        ) : (
+          groupPostsByYear(results).map(({ year, posts: yearPosts }) => (
+            <section key={year} aria-labelledby={`ano-${year}`}>
+              <h2
+                id={`ano-${year}`}
+                className="pb-1.5 pt-6 font-display text-[44px] leading-none text-sand md:pt-9 md:text-[56px]"
               >
-                Carregar mais
-              </button>
-            )}
-          </div>
+                {year}
+              </h2>
+              <div className="-mx-5 border-b border-sand-line md:mx-0 md:grid md:grid-cols-2 md:gap-7 md:border-b-0 lg:grid-cols-3">
+                {yearPosts.map((post) => (
+                  <CronicaCard
+                    key={post.slug}
+                    post={post}
+                    highlight={deferredQuery}
+                  />
+                ))}
+              </div>
+            </section>
+          ))
         )}
       </div>
     </Layout>

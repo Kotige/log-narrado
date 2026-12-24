@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { formatDate } from "../../lib/date";
-import { tagPath } from "../../lib/postFilters";
+import { highlightParts, tagPath } from "../../lib/postFilters";
 
 // Card de crônica (Home e /posts).
 // Celular: item de lista de ponta a ponta, entre filetes, com o toque
@@ -12,7 +12,10 @@ import { tagPath } from "../../lib/postFilters";
 // próprios — um link dentro de outro não é permitido — e ficam por cima
 // dessa área (`relative z-10`). De quebra, o leitor de tela ouve só o título
 // como nome do link, em vez do card inteiro.
-export default function CronicaCard({ post, className = "" }) {
+//
+// `highlight`: o texto filtrado em /posts, destacado no título, no resumo e
+// nos temas — os três lugares onde o filtro procura.
+export default function CronicaCard({ post, highlight = "", className = "" }) {
   return (
     <article
       className={`group relative border-t border-sand-line px-5 py-4 active:bg-sand/60 md:border-t-ink md:px-0 md:pb-0 md:pt-4.5 md:active:bg-transparent ${className}`}
@@ -27,11 +30,13 @@ export default function CronicaCard({ post, className = "" }) {
           to={`/posts/${post.slug}`}
           className="no-underline after:absolute after:inset-0"
         >
-          {post.title}
+          <Highlighted text={post.title} query={highlight} />
         </Link>
       </h3>
 
-      <p className="text-[14.5px] leading-[1.45] text-muted">{post.excerpt}</p>
+      <p className="text-[14.5px] leading-[1.45] text-muted">
+        <Highlighted text={post.excerpt} query={highlight} />
+      </p>
 
       {post.tags.length > 0 && (
         <ul
@@ -44,12 +49,27 @@ export default function CronicaCard({ post, className = "" }) {
                 to={tagPath(tag)}
                 className="inline-block py-1 pr-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-terracota-dark no-underline underline-offset-3 hover:underline"
               >
-                #{tag}
+                #<Highlighted text={tag} query={highlight} />
               </Link>
             </li>
           ))}
         </ul>
       )}
     </article>
+  );
+}
+
+// O texto com os trechos encontrados marcados em <mark>, no tom de sálvia
+// claro do protótipo (a cor do texto não muda).
+function Highlighted({ text, query }) {
+  if (!query.trim()) return text;
+  return highlightParts(text, query).map((part, index) =>
+    part.match ? (
+      <mark key={index} className="rounded-[3px] bg-terracota/20 text-inherit">
+        {part.text}
+      </mark>
+    ) : (
+      part.text
+    ),
   );
 }
