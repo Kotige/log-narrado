@@ -3,7 +3,7 @@
 // build/contentSummary.js; só a página de cada post usa lib/posts.js, que tem
 // o texto completo. A ordem é do mais recente para o mais antigo.
 import { posts } from "virtual:posts-summary";
-import { countTags } from "./postFilters";
+import { countTags, relatedPosts } from "./postFilters";
 
 export { posts };
 
@@ -36,4 +36,9 @@ export function getAdjacentPosts(slug) {
 // que cada uma aparece — da mais usada para a menos usada.
 export function getAllTags() {
   return countTags(posts);
+}
+
+// Até `limit` crônicas com temas em comum com `post` ("Se você gostou deste").
+export function getRelatedPosts(post, limit = 3) {
+  return relatedPosts(posts, post, limit);
 }

@@ -5,6 +5,7 @@ import {
   findTagLabel,
   groupPostsByYear,
   highlightParts,
+  relatedPosts,
   tagPath,
 } from "./postFilters";
 
@@ -135,5 +136,33 @@ describe("highlightParts", () => {
 describe("tagPath", () => {
   it("monta o endereço da lista filtrada, com o tema codificado", () => {
     expect(tagPath("raios cósmicos")).toBe("/posts?tag=raios%20c%C3%B3smicos");
+  });
+});
+
+describe("relatedPosts", () => {
+  const base = post("base", { tags: ["física", "memória", "luz"] });
+  const others = [
+    post("um-tema", { tags: ["Física"] }),
+    post("nenhum", { tags: ["culinária"] }),
+    post("dois-temas", { tags: ["memória", "luz"] }),
+    post("outro-um", { tags: ["luz", "cinema"] }),
+  ];
+
+  it("ordena por temas em comum e mantém a ordem da lista nos empates", () => {
+    expect(slugs(relatedPosts([base, ...others], base))).toEqual([
+      "dois-temas",
+      "um-tema",
+      "outro-um",
+    ]);
+  });
+
+  it("não inclui o próprio post nem os sem tema em comum", () => {
+    const related = slugs(relatedPosts([base, ...others], base, 10));
+    expect(related).not.toContain("base");
+    expect(related).not.toContain("nenhum");
+  });
+
+  it("respeita o limite", () => {
+    expect(relatedPosts([base, ...others], base, 1)).toHaveLength(1);
   });
 });

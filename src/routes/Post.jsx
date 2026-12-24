@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getPostBySlug } from "../lib/posts";
-import { getAdjacentPosts } from "../lib/postsSummary";
+import { getAdjacentPosts, getRelatedPosts } from "../lib/postsSummary";
 import { formatDate } from "../lib/date";
 import { tagPath } from "../lib/postFilters";
 import { readingTokenStyle } from "../lib/readingThemes";
@@ -17,6 +17,8 @@ import BottomTabBar from "../components/BottomTabBar";
 import ReadingProgressBar from "../components/ReadingProgressBar";
 import ReadingBar from "../components/ReadingBar";
 import TopicChips from "../components/TopicChips";
+import CronicaCard from "../components/CronicaCard";
+import SectionHeading from "../components/SectionHeading";
 import InstagramComments from "../components/InstagramComments";
 import NotFound from "./NotFound";
 
@@ -61,6 +63,7 @@ function PostContent({ post }) {
   });
 
   const { olderPost, newerPost } = getAdjacentPosts(post.slug);
+  const related = getRelatedPosts(post);
   const entry = formatEntryNumber(post.entryNumber);
 
   return (
@@ -82,7 +85,7 @@ function PostContent({ post }) {
 
       <main id="conteudo" className="flex-1">
         <article
-          className="mx-auto max-w-3xl px-6 pb-24 pt-10 md:pt-14"
+          className="mx-auto max-w-3xl px-6 pb-12 pt-10 md:pb-16 md:pt-14"
           style={{ fontSize: `${fontSize}px` }}
         >
           {/* Trilha só a partir de md:; no celular o Header já mostra
@@ -195,6 +198,22 @@ function PostContent({ post }) {
             </nav>
           )}
         </article>
+
+        {related.length > 0 && (
+          <section
+            aria-labelledby="relacionados"
+            className="mt-4 bg-sand/45 pb-2 pt-8 md:mt-10 md:pb-6 md:pt-12"
+          >
+            <div className="mx-auto w-full max-w-280 px-5 md:px-8 lg:px-6">
+              <SectionHeading id="relacionados" title="Se você gostou deste" />
+              <div className="-mx-5 border-b border-sand-line md:mx-0 md:grid md:grid-cols-2 md:gap-7 md:border-b-0 lg:grid-cols-3">
+                {related.map((item) => (
+                  <CronicaCard key={item.slug} post={item} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </main>
 
       {!focusMode && <Footer />}

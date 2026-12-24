@@ -121,3 +121,21 @@ export function highlightParts(text, query) {
 export function tagPath(tag) {
   return `/posts?tag=${encodeURIComponent(tag)}`;
 }
+
+// Os posts mais parecidos com `post`: os que têm mais temas em comum com ele,
+// no máximo `limit`. Empates ficam na ordem da lista (do mais recente para o
+// mais antigo). Posts sem nenhum tema em comum não entram.
+export function relatedPosts(posts, post, limit = 3) {
+  return posts
+    .filter((other) => other.slug !== post.slug)
+    .map((other) => ({
+      other,
+      shared: other.tags.filter((tag) =>
+        post.tags.some((postTag) => sameTag(postTag, tag)),
+      ).length,
+    }))
+    .filter(({ shared }) => shared > 0)
+    .sort((a, b) => b.shared - a.shared)
+    .slice(0, limit)
+    .map(({ other }) => other);
+}
