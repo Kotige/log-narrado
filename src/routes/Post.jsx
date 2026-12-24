@@ -7,12 +7,13 @@ import { getAdjacentPosts } from "../lib/postsSummary";
 import { formatDate } from "../lib/date";
 import useReadingPreferences from "../hooks/useReadingPreferences";
 import useFocusMode from "../hooks/useFocusMode";
+import useReadingProgress from "../hooks/useReadingProgress";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BottomTabBar from "../components/BottomTabBar";
 import ReadingProgressBar from "../components/ReadingProgressBar";
-import ReadingControls from "../components/ReadingControls";
+import ReadingBar from "../components/ReadingBar";
 import NotFound from "./NotFound";
 
 function formatEntryNumber(number) {
@@ -38,8 +39,14 @@ export default function Post() {
 }
 
 function PostContent({ post }) {
-  const articleRef = useRef(null);
+  // O progresso e a barra de leitura seguem só o corpo do texto: os blocos do
+  // fim (temas, anterior/próximo) não contam como leitura.
+  const textRef = useRef(null);
   const [focusMode, setFocusMode] = useFocusMode();
+  const { progress, barVisible } = useReadingProgress({
+    progressRef: textRef,
+    textRef,
+  });
   const { fontSize, setFontSize, theme, setTheme, readingTheme } =
     useReadingPreferences();
 
@@ -57,7 +64,7 @@ function PostContent({ post }) {
       style={{ backgroundColor: readingTheme.bg, color: readingTheme.text }}
     >
       <ReadingProgressBar
-        articleRef={articleRef}
+        progress={progress}
         accentColor={readingTheme.accent}
       />
 
@@ -65,7 +72,6 @@ function PostContent({ post }) {
 
       <main id="conteudo" className="flex-1">
         <article
-          ref={articleRef}
           className="max-w-3xl mx-auto px-6 py-14 pb-24"
           style={{ fontSize: `${fontSize}px` }}
         >
@@ -121,6 +127,7 @@ function PostContent({ post }) {
           />
 
           <div
+            ref={textRef}
             className="prose prose-neutral md:prose-lg max-w-none prose-headings:font-display prose-headings:font-normal prose-p:leading-[1.9] prose-p:mb-7 prose-p:text-justify prose-p:hyphens-auto prose-p:indent-8 prose-a:text-(--reading-link) hover:prose-a:opacity-80 prose-blockquote:border-terracota prose-blockquote:not-italic"
             style={{
               "--tw-prose-body": readingTheme.text,
@@ -208,14 +215,16 @@ function PostContent({ post }) {
       {!focusMode && <Footer />}
       {!focusMode && <BottomTabBar />}
 
-      <ReadingControls
-        focusMode={focusMode}
-        onToggleFocusMode={() => setFocusMode((current) => !current)}
+      <ReadingBar
+        visible={barVisible}
+        progress={progress}
         fontSize={fontSize}
         onFontSizeChange={setFontSize}
         theme={theme}
         onThemeChange={setTheme}
-        accentColor={readingTheme.accent}
+        readingTheme={readingTheme}
+        focusMode={focusMode}
+        onToggleFocusMode={() => setFocusMode((current) => !current)}
       />
     </div>
   );

@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 import BottomTabBar from "../components/BottomTabBar";
 import GenreBadge from "../components/GenreBadge";
 import ReadingProgressBar from "../components/ReadingProgressBar";
-import ReadingControls from "../components/ReadingControls";
+import ReadingBar from "../components/ReadingBar";
 import { findContoBySlug, getConto, getRelatedContos } from "../lib/contos";
 import { formatDate } from "../lib/date";
 import {
@@ -15,6 +15,7 @@ import {
 } from "../lib/readingProgress";
 import useReadingPreferences from "../hooks/useReadingPreferences";
 import useFocusMode from "../hooks/useFocusMode";
+import useReadingProgress from "../hooks/useReadingProgress";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import NotFound from "./NotFound";
 
@@ -71,8 +72,16 @@ export default function Conto() {
 function ContoContent({ conto }) {
   const related = getRelatedContos(conto);
   const articleRef = useRef(null);
+  // O percentual continua medido sobre o conto inteiro (articleRef), como o
+  // progresso salvo e o aviso de "continuar de onde parei"; a barra de
+  // leitura segue o corpo do texto, para sumir antes do "Mais como esse".
+  const textRef = useRef(null);
 
   const [focusMode, setFocusMode] = useFocusMode();
+  const { progress, barVisible } = useReadingProgress({
+    progressRef: articleRef,
+    textRef,
+  });
   const { fontSize, setFontSize, theme, setTheme, readingTheme } =
     useReadingPreferences();
 
@@ -145,7 +154,7 @@ function ContoContent({ conto }) {
       style={{ backgroundColor: readingTheme.bg, color: readingTheme.text }}
     >
       <ReadingProgressBar
-        articleRef={articleRef}
+        progress={progress}
         accentColor={readingTheme.accent}
       />
 
@@ -244,7 +253,11 @@ function ContoContent({ conto }) {
         )}
 
         {/* Corpo do conto */}
-        <div className="flex flex-col gap-5" style={{ lineHeight: 1.8 }}>
+        <div
+          ref={textRef}
+          className="flex flex-col gap-5"
+          style={{ lineHeight: 1.8 }}
+        >
           <ReactMarkdown
             components={{
               p: (props) => (
@@ -309,14 +322,16 @@ function ContoContent({ conto }) {
       {!focusMode && <Footer />}
       {!focusMode && <BottomTabBar />}
 
-      <ReadingControls
-        focusMode={focusMode}
-        onToggleFocusMode={() => setFocusMode((current) => !current)}
+      <ReadingBar
+        visible={barVisible}
+        progress={progress}
         fontSize={fontSize}
         onFontSizeChange={setFontSize}
         theme={theme}
         onThemeChange={setTheme}
-        accentColor={readingTheme.accent}
+        readingTheme={readingTheme}
+        focusMode={focusMode}
+        onToggleFocusMode={() => setFocusMode((current) => !current)}
       />
     </div>
   );

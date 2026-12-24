@@ -36,3 +36,11 @@ export const READING_THEMES = {
 };
 
 export const FONT_SIZE = { min: 16, max: 26, step: 2, default: 18 };
+
+// Ordem do botão de tema da barra de leitura: claro → sépia → escuro → claro.
+const THEME_ORDER = Object.keys(READING_THEMES);
+
+export function nextTheme(theme) {
+  const index = THEME_ORDER.indexOf(theme);
+  return THEME_ORDER[(index + 1) % THEME_ORDER.length];
+}
