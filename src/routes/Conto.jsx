@@ -266,12 +266,7 @@ function ContoContent({ conto }) {
         >
           <ReactMarkdown
             components={{
-              p: (props) => (
-                <p
-                  className="leading-relaxed text-justify hyphens-auto"
-                  {...props}
-                />
-              ),
+              p: (props) => <p className="leading-relaxed" {...props} />,
               h2: (props) => (
                 <h2
                   className="font-display pt-4"
