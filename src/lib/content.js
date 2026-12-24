@@ -41,6 +41,11 @@ function loadEntries(files, { includeDrafts }) {
     .filter(({ data }) => includeDrafts || data.draft !== true);
 }
 
+function asHttpUrl(value) {
+  const url = asString(value).trim();
+  return /^https?:\/\//i.test(url) ? url : "";
+}
+
 export function buildPosts(files, { includeDrafts = false } = {}) {
   const posts = loadEntries(files, { includeDrafts })
     .map(({ slug, data, content }) => ({
@@ -52,6 +57,10 @@ export function buildPosts(files, { includeDrafts = false } = {}) {
       excerpt: asString(data.excerpt),
       // Trecho opcional do próprio texto, exibido no destaque da Home.
       quote: asString(data.quote),
+      // Link opcional da publicação sobre o texto no Instagram, para o bloco
+      // "Comentar no Instagram". Só endereços http(s) valem: o valor vira um
+      // link na página.
+      instagram: asHttpUrl(data.instagram),
       draft: data.draft === true,
       content,
       readingTime: estimateReadingTime(content),
