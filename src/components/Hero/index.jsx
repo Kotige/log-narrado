@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import ButtonLink from "../ButtonLink";
-import { getLatestPost } from "../../lib/posts";
+import { getLatestPost } from "../../lib/postsSummary";
 import { formatDate } from "../../lib/date";
 
 // Destaque da Home: o texto mais recente, em versão compacta — rótulo, título,

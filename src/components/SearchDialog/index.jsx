@@ -3,8 +3,10 @@ import { Link, useNavigate } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
 import useModal from "../../hooks/useModal";
 import usePresence from "../../hooks/usePresence";
-import { contos, series } from "../../lib/contos";
-import { posts } from "../../lib/posts";
+// Os resumos, sem os textos: a busca só procura em título, resumo, temas e
+// gênero, então abrir a busca não baixa o texto de nenhum post ou conto.
+import { contos, series } from "../../lib/fabularioSummary";
+import { posts } from "../../lib/postsSummary";
 import { buildSearchIndex, searchContent } from "../../lib/search";
 
 // O índice é montado uma vez, quando este pedaço do código é baixado.

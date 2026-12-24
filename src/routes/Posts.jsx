@@ -2,7 +2,7 @@ import { useState } from "react";
 import Layout from "../components/Layout";
 import PostCard from "../components/PostCard";
 import useDocumentMeta from "../hooks/useDocumentMeta";
-import { posts } from "../lib/posts";
+import { posts } from "../lib/postsSummary";
 
 const PAGE_SIZE = 6;
 

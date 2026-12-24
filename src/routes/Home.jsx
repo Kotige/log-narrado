@@ -8,7 +8,7 @@ import FabularioBand from "../components/FabularioBand";
 import FollowBlock from "../components/FollowBlock";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import { getLatestConto } from "../lib/fabularioSummary";
-import { getRecentPosts } from "../lib/posts";
+import { getRecentPosts } from "../lib/postsSummary";
 
 export default function Home() {
   useDocumentMeta();
