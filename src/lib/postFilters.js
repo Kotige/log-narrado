@@ -1,7 +1,7 @@
 // Filtros da página de crônicas (/posts): tema e texto digitado, agrupamento
 // por ano e os trechos a destacar. Tudo puro, sem React, para testar à parte.
 // A comparação ignora acentos e maiúsculas, como a busca do site.
-import { normalizeText } from "./search";
+import { normalizeText } from "./text";
 
 // As palavras do que foi digitado, já normalizadas. Vazio = sem filtro.
 function queryWords(query) {

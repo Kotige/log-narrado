@@ -64,6 +64,11 @@ const index = buildSearchIndex({
       date: "2026-03-10",
     },
   ],
+  topics: [
+    { tag: "física quântica", count: 1 },
+    { tag: "física", count: 3 },
+    { tag: "educação", count: 2 },
+  ],
 });
 
 const titles = (groups, id) =>
@@ -144,6 +149,35 @@ describe("searchContent", () => {
         title: "24 de agosto de 1954",
         meta: "~12 min",
       },
+    ]);
+  });
+
+  it("acha temas pelo nome, do mais usado ao menos usado", () => {
+    const temas = searchContent(index, "fisica").find(
+      (group) => group.id === "temas",
+    );
+
+    expect(temas.label).toBe("Temas");
+    expect(temas.items).toEqual([
+      {
+        id: "tema:física",
+        to: "/posts?tag=f%C3%ADsica",
+        title: "#física",
+        meta: "3 textos",
+      },
+      {
+        id: "tema:física quântica",
+        to: "/posts?tag=f%C3%ADsica%20qu%C3%A2ntica",
+        title: "#física quântica",
+        meta: "1 texto",
+      },
+    ]);
+  });
+
+  it("põe os temas depois de Crônicas e Fabulário", () => {
+    expect(searchContent(index, "educacao").map((group) => group.id)).toEqual([
+      "cronicas",
+      "temas",
     ]);
   });
 

@@ -1,32 +1,33 @@
 // Busca do site (SearchDialog). Tudo aqui é puro: recebe as coleções já
 // montadas e devolve os resultados em grupos, prontos para exibir.
-// Os temas (tags) entram na fase 4, junto com o filtro de /posts?tag=…, para
-// os links de tema já levarem a uma lista filtrada.
+// Os temas (tags) levam à lista de crônicas filtrada (/posts?tag=…).
+
+import { tagPath } from "./postFilters";
+import { normalizeText } from "./text";
+
+export { normalizeText };
 
 const MAX_PER_GROUP = 6;
 const RECENT_LIMIT = 3;
-
-// Minúsculas, sem acentos e com espaços simples: "Ficção  Científica" e
-// "ficcao cientifica" viram o mesmo texto. Hífens contam como espaço, para
-// slugs como "ficcao-cientifica" casarem com o que o leitor digita.
-export function normalizeText(value) {
-  return String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[-_]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 function minutes(readingTime) {
   return `~${readingTime} min`;
 }
 
-// Junta posts, contos e séries numa lista só, com o texto em que se procura
-// (`haystack`) já normalizado. Contos de série também entram sozinhos, para
-// quem lembra o título de uma parte encontrá-la direto.
-export function buildSearchIndex({ posts = [], contos = [], series = [] }) {
+function textCount(count) {
+  return count === 1 ? "1 texto" : `${count} textos`;
+}
+
+// Junta posts, contos, séries e temas numa lista só, com o texto em que se
+// procura (`haystack`) já normalizado. Contos de série também entram
+// sozinhos, para quem lembra o título de uma parte encontrá-la direto.
+// `topics`: [{ tag, count }], como em countTags (lib/postFilters.js).
+export function buildSearchIndex({
+  posts = [],
+  contos = [],
+  series = [],
+  topics = [],
+}) {
   const items = [
     ...posts.map((post) => ({
       id: `post:${post.slug}`,
@@ -58,6 +59,17 @@ export function buildSearchIndex({ posts = [], contos = [], series = [] }) {
       date: item.date,
       fields: [item.title, item.excerpt, item.genre],
     })),
+    ...topics.map(({ tag, count }) => ({
+      id: `tema:${tag}`,
+      kind: "tema",
+      group: "temas",
+      to: tagPath(tag),
+      title: `#${tag}`,
+      meta: textCount(count),
+      date: "",
+      count,
+      fields: [tag],
+    })),
   ];
 
   return items.map(({ fields, ...item }) => ({
@@ -70,6 +82,7 @@ export function buildSearchIndex({ posts = [], contos = [], series = [] }) {
 const GROUPS = [
   { id: "cronicas", label: "Crônicas" },
   { id: "fabulario", label: "Fabulário" },
+  { id: "temas", label: "Temas" },
 ];
 
 function byNewest(a, b) {
@@ -82,16 +95,18 @@ function publicItem({ id, to, title, meta }) {
 
 // Devolve [{ id, label, items: [{ id, to, title, meta }] }], sem grupos vazios.
 // - Sem termo: um grupo "Mais recentes" com os textos mais novos (posts e
-//   contos; a série já aparece pelo conto mais novo dela).
+//   contos; a série já aparece pelo conto mais novo dela). Os temas mais
+//   usados aparecem à parte, como chips (veja SearchDialog).
 // - Com termo: cada palavra precisa aparecer (em qualquer ordem) no título,
 //   resumo, categoria, temas, gênero ou série. Quem tem tudo no título vem
-//   primeiro; o resto segue do mais recente ao mais antigo.
+//   primeiro; o resto segue do mais recente ao mais antigo. Nos temas, o
+//   mais usado vem primeiro.
 export function searchContent(index, term) {
   const words = normalizeText(term).split(" ").filter(Boolean);
 
   if (words.length === 0) {
     const recent = index
-      .filter((item) => item.kind !== "serie")
+      .filter((item) => item.kind === "post" || item.kind === "conto")
       .sort(byNewest)
       .slice(0, RECENT_LIMIT)
       .map(publicItem);
@@ -114,6 +129,7 @@ export function searchContent(index, term) {
     label,
     items: matches
       .filter((item) => item.group === id)
+      .sort((a, b) => (id === "temas" ? b.count - a.count : 0))
       .slice(0, MAX_PER_GROUP)
       .map(publicItem),
   })).filter((group) => group.items.length > 0);

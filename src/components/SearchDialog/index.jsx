@@ -3,14 +3,19 @@ import { Link, useNavigate } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
 import useModal from "../../hooks/useModal";
 import usePresence from "../../hooks/usePresence";
+import TopicChips from "../TopicChips";
 // Os resumos, sem os textos: a busca só procura em título, resumo, temas e
 // gênero, então abrir a busca não baixa o texto de nenhum post ou conto.
 import { contos, series } from "../../lib/fabularioSummary";
-import { posts } from "../../lib/postsSummary";
+import { getAllTags, posts } from "../../lib/postsSummary";
+import { tagPath } from "../../lib/postFilters";
 import { buildSearchIndex, searchContent } from "../../lib/search";
 
+const TOPICS = getAllTags();
+const TOP_TOPICS = TOPICS.slice(0, 6);
+
 // O índice é montado uma vez, quando este pedaço do código é baixado.
-const INDEX = buildSearchIndex({ posts, contos, series });
+const INDEX = buildSearchIndex({ posts, contos, series, topics: TOPICS });
 
 const optionId = (id) => `busca-${id.replace(/[^a-z0-9-]/gi, "-")}`;
 
@@ -127,7 +132,7 @@ function SearchPanel({ open, closing, onClose, onAnimationEnd }) {
               enterKeyHint="search"
               autoComplete="off"
               spellCheck={false}
-              placeholder="Crônicas, contos…"
+              placeholder="Crônicas, contos, temas…"
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
@@ -151,45 +156,66 @@ function SearchPanel({ open, closing, onClose, onAnimationEnd }) {
               Nenhum resultado para “{trimmed}”.
             </p>
           ) : (
-            <div id="busca-resultados" role="listbox" ref={listRef}>
-              {groups.map((group) => (
-                <div
-                  key={group.id}
-                  role="group"
-                  aria-labelledby={`busca-grupo-${group.id}`}
-                >
+            <>
+              {/* Sem termo, os temas mais usados aparecem como chips, antes dos
+                textos recentes. Ficam fora da lista de opções (↑ ↓), mas
+                são alcançáveis com Tab. */}
+              {!trimmed && TOP_TOPICS.length > 0 && (
+                <div onClick={onClose}>
                   <p
-                    id={`busca-grupo-${group.id}`}
-                    className="px-5 pb-1.5 pt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted"
+                    id="busca-temas"
+                    className="px-5 pb-2 pt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted"
                   >
-                    {group.label}
+                    Temas mais usados
                   </p>
-                  {group.items.map((item) => {
-                    const isActive = item === activeItem;
-                    return (
-                      <Link
-                        key={item.id}
-                        id={optionId(item.id)}
-                        to={item.to}
-                        role="option"
-                        aria-selected={isActive}
-                        tabIndex={-1}
-                        onClick={onClose}
-                        onMouseMove={() => setActive(items.indexOf(item))}
-                        className={`flex min-h-11 items-center justify-between gap-3 px-5 py-2.5 text-base text-ink no-underline active:bg-sand md:mx-2 md:rounded-[10px] md:px-3 md:text-[15.5px] ${
-                          isActive ? "md:bg-sand" : ""
-                        }`}
-                      >
-                        <span>{item.title}</span>
-                        <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
-                          {item.meta}
-                        </span>
-                      </Link>
-                    );
-                  })}
+                  <TopicChips
+                    topics={TOP_TOPICS}
+                    linkFor={tagPath}
+                    label="Temas mais usados"
+                    className="flex-wrap px-5 md:px-3"
+                  />
                 </div>
-              ))}
-            </div>
+              )}
+              <div id="busca-resultados" role="listbox" ref={listRef}>
+                {groups.map((group) => (
+                  <div
+                    key={group.id}
+                    role="group"
+                    aria-labelledby={`busca-grupo-${group.id}`}
+                  >
+                    <p
+                      id={`busca-grupo-${group.id}`}
+                      className="px-5 pb-1.5 pt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted"
+                    >
+                      {group.label}
+                    </p>
+                    {group.items.map((item) => {
+                      const isActive = item === activeItem;
+                      return (
+                        <Link
+                          key={item.id}
+                          id={optionId(item.id)}
+                          to={item.to}
+                          role="option"
+                          aria-selected={isActive}
+                          tabIndex={-1}
+                          onClick={onClose}
+                          onMouseMove={() => setActive(items.indexOf(item))}
+                          className={`flex min-h-11 items-center justify-between gap-3 px-5 py-2.5 text-base text-ink no-underline active:bg-sand md:mx-2 md:rounded-[10px] md:px-3 md:text-[15.5px] ${
+                            isActive ? "md:bg-sand" : ""
+                          }`}
+                        >
+                          <span>{item.title}</span>
+                          <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+                            {item.meta}
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </>
           )}
         </div>
 
