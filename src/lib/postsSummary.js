@@ -3,6 +3,7 @@
 // build/contentSummary.js; só a página de cada post usa lib/posts.js, que tem
 // o texto completo. A ordem é do mais recente para o mais antigo.
 import { posts } from "virtual:posts-summary";
+import { countTags } from "./postFilters";
 
 export { posts };
 
@@ -34,15 +35,5 @@ export function getAdjacentPosts(slug) {
 // Todas as tags usadas nos posts, sem repetição, com a contagem de posts em
 // que cada uma aparece — da mais usada para a menos usada.
 export function getAllTags() {
-  const counts = new Map();
-
-  posts.forEach((post) => {
-    post.tags.forEach((tag) => {
-      counts.set(tag, (counts.get(tag) ?? 0) + 1);
-    });
-  });
-
-  return [...counts.entries()]
-    .map(([tag, count]) => ({ tag, count }))
-    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+  return countTags(posts);
 }
