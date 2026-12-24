@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import { getPostBySlug } from "../lib/posts";
 import { getAdjacentPosts } from "../lib/postsSummary";
 import { formatDate } from "../lib/date";
+import { readingTokenStyle } from "../lib/readingThemes";
 import useReadingPreferences from "../hooks/useReadingPreferences";
 import useFocusMode from "../hooks/useFocusMode";
 import useReadingProgress from "../hooks/useReadingProgress";
@@ -61,7 +62,12 @@ function PostContent({ post }) {
   return (
     <div
       className="flex min-h-dvh flex-col transition-colors duration-200"
-      style={{ backgroundColor: readingTheme.bg, color: readingTheme.text }}
+      style={{
+        backgroundColor: readingTheme.bg,
+        color: readingTheme.text,
+        // Header, abas, rodapé e cards seguem as cores do tema escolhido.
+        ...readingTokenStyle(readingTheme),
+      }}
     >
       <ReadingProgressBar
         progress={progress}
