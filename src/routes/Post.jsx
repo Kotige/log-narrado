@@ -171,56 +171,26 @@ function PostContent({ post }) {
 
           <InstagramComments postUrl={post.instagram} />
 
+          {/* Celular: empilhados, o próximo primeiro. md:: duas colunas, com o
+              próximo sempre à direita, mesmo sozinho. */}
           {(olderPost || newerPost) && (
             <nav
-              aria-label="Navegação entre posts"
-              className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-16 pt-8"
-              style={{ borderTop: `1px solid ${readingTheme.text}22` }}
+              aria-label="Navegação entre crônicas"
+              className="mt-7 flex flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-4"
             >
-              {olderPost ? (
-                <Link
-                  to={`/posts/${olderPost.slug}`}
-                  className="flex flex-col gap-2 rounded p-5 transition-opacity hover:opacity-80"
-                  style={{ border: `1px solid ${readingTheme.text}33` }}
-                >
-                  <span
-                    style={{ color: readingTheme.accent }}
-                    className="font-mono text-[11px] uppercase tracking-wide"
-                  >
-                    ← post anterior
-                  </span>
-                  <span className="font-display text-xl leading-snug">
-                    {olderPost.title}
-                  </span>
-                  <span className="font-mono text-xs opacity-70">
-                    {olderPost.category}
-                  </span>
-                </Link>
-              ) : (
-                <div />
+              {newerPost && (
+                <AdjacentLink
+                  post={newerPost}
+                  label="próximo →"
+                  className="md:col-start-2 md:row-start-1 md:text-right"
+                />
               )}
-
-              {newerPost ? (
-                <Link
-                  to={`/posts/${newerPost.slug}`}
-                  className="flex flex-col items-end gap-2 rounded p-5 text-right transition-opacity hover:opacity-80"
-                  style={{ border: `1px solid ${readingTheme.text}33` }}
-                >
-                  <span
-                    style={{ color: readingTheme.accent }}
-                    className="font-mono text-[11px] uppercase tracking-wide"
-                  >
-                    próximo post →
-                  </span>
-                  <span className="font-display text-xl leading-snug">
-                    {newerPost.title}
-                  </span>
-                  <span className="font-mono text-xs opacity-70">
-                    {newerPost.category}
-                  </span>
-                </Link>
-              ) : (
-                <div />
+              {olderPost && (
+                <AdjacentLink
+                  post={olderPost}
+                  label="← anterior"
+                  className="md:col-start-1 md:row-start-1"
+                />
               )}
             </nav>
           )}
@@ -244,5 +214,21 @@ function PostContent({ post }) {
         shareText={post.excerpt}
       />
     </div>
+  );
+}
+
+function AdjacentLink({ post, label, className = "" }) {
+  return (
+    <Link
+      to={`/posts/${post.slug}`}
+      className={`block rounded-[14px] border border-sand-line px-4 py-3.5 no-underline transition-soft hover:border-moss ${className}`}
+    >
+      <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+        {label}
+      </span>
+      <span className="mt-1 block font-display text-[21px] leading-[1.12] text-ink">
+        {post.title}
+      </span>
+    </Link>
   );
 }
