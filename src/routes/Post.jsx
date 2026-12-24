@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import { getPostBySlug } from "../lib/posts";
 import { getAdjacentPosts } from "../lib/postsSummary";
 import { formatDate } from "../lib/date";
+import { tagPath } from "../lib/postFilters";
 import { readingTokenStyle } from "../lib/readingThemes";
 import useReadingPreferences from "../hooks/useReadingPreferences";
 import useFocusMode from "../hooks/useFocusMode";
@@ -15,6 +16,7 @@ import Footer from "../components/Footer";
 import BottomTabBar from "../components/BottomTabBar";
 import ReadingProgressBar from "../components/ReadingProgressBar";
 import ReadingBar from "../components/ReadingBar";
+import TopicChips from "../components/TopicChips";
 import NotFound from "./NotFound";
 
 function formatEntryNumber(number) {
@@ -58,6 +60,7 @@ function PostContent({ post }) {
   });
 
   const { olderPost, newerPost } = getAdjacentPosts(post.slug);
+  const entry = formatEntryNumber(post.entryNumber);
 
   return (
     <div
@@ -78,41 +81,41 @@ function PostContent({ post }) {
 
       <main id="conteudo" className="flex-1">
         <article
-          className="max-w-3xl mx-auto px-6 py-14 pb-24"
+          className="mx-auto max-w-3xl px-6 pb-24 pt-10 md:pt-14"
           style={{ fontSize: `${fontSize}px` }}
         >
-          <Link
-            to="/posts"
-            className="font-mono text-sm opacity-70 transition-opacity hover:opacity-100"
-          >
-            ← todas as crônicas
-          </Link>
+          {/* Trilha só a partir de md:; no celular o Header já mostra
+              "‹ Crônicas". */}
+          <nav aria-label="Trilha" className="hidden md:block">
+            <ol className="flex gap-2 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
+              <li>
+                <Link
+                  to="/"
+                  className="no-underline transition-soft hover:text-moss"
+                >
+                  Início
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link
+                  to="/posts"
+                  className="no-underline transition-soft hover:text-moss"
+                >
+                  Crônicas
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">{entry}</li>
+            </ol>
+          </nav>
 
-          <div className="flex flex-wrap items-center gap-2 mt-10 font-mono text-sm opacity-80">
-            <span
-              style={{ color: readingTheme.accent }}
-              className="font-medium"
-            >
-              {formatEntryNumber(post.entryNumber)}
-            </span>
-            <span className="opacity-50" aria-hidden="true">
-              ·
-            </span>
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            <span className="opacity-50" aria-hidden="true">
-              ·
-            </span>
-            <span className="text-moss font-medium">{post.category}</span>
-            <span
-              className="ml-auto inline-flex items-center rounded-full px-3 py-0.5 text-xs"
-              style={{ border: `1px solid ${readingTheme.text}33` }}
-            >
-              {post.readingTime} min de leitura
-            </span>
-          </div>
+          <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-terracota-dark md:mt-5">
+            {post.category} · entrada {entry}
+          </p>
 
           <h1
-            className="font-display leading-tight mt-4"
+            className="mt-3 font-display leading-tight"
             style={{ fontSize: `${fontSize * 2.2}px` }}
           >
             {post.title}
@@ -126,6 +129,12 @@ function PostContent({ post }) {
               {post.excerpt}
             </p>
           )}
+
+          <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span aria-hidden="true"> · </span>~{post.readingTime} min de
+            leitura
+          </p>
 
           <hr
             className="my-9"
@@ -149,17 +158,14 @@ function PostContent({ post }) {
           </div>
 
           {post.tags.length > 0 && (
-            <ul aria-label="Tags" className="mt-12 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.04em] opacity-80"
-                  style={{ border: `1px solid ${readingTheme.text}33` }}
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-12 border-t border-sand-line pt-5">
+              <TopicChips
+                topics={post.tags.map((tag) => ({ tag }))}
+                linkFor={tagPath}
+                label="Temas deste texto"
+                className="flex-wrap"
+              />
+            </div>
           )}
 
           {(olderPost || newerPost) && (
