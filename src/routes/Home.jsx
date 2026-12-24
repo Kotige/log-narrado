@@ -6,9 +6,11 @@ import CronicaCard from "../components/CronicaCard";
 import SectionHeading from "../components/SectionHeading";
 import FabularioBand from "../components/FabularioBand";
 import FollowBlock from "../components/FollowBlock";
+import TopicChips from "../components/TopicChips";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import { getLatestConto } from "../lib/fabularioSummary";
-import { getRecentPosts } from "../lib/postsSummary";
+import { tagPath } from "../lib/postFilters";
+import { getAllTags, getRecentPosts } from "../lib/postsSummary";
 
 export default function Home() {
   useDocumentMeta();
@@ -16,6 +18,7 @@ export default function Home() {
   // As crônicas seguintes à do destaque: 3 no celular (lista), 4 no md:
   // (grade 2 × 2) e 3 no lg: (uma linha). A quarta só aparece no md:.
   const recentPosts = getRecentPosts(4);
+  const topics = getAllTags();
 
   return (
     <Layout className="flex flex-col">
@@ -75,9 +78,30 @@ export default function Home() {
             </div>
           </section>
         )}
+
+        {/* Todos os temas, do mais usado ao menos usado. No celular, uma
+            linha que rola para o lado (encaixando em cada chip); a partir de
+            md:, os chips quebram linha. */}
+        {topics.length > 0 && (
+          <section
+            aria-labelledby="explorar-por-tema"
+            className="mt-12 md:mt-16"
+          >
+            <SectionHeading
+              id="explorar-por-tema"
+              number="02"
+              title="Explorar por tema"
+            />
+            <TopicChips
+              topics={topics}
+              linkFor={tagPath}
+              className="-mx-5 snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 py-0.5 [scrollbar-width:none] *:snap-start md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+            />
+          </section>
+        )}
       </div>
 
-      <FabularioBand number="02" />
+      <FabularioBand number="03" />
 
       <div className="mx-auto w-full max-w-280 px-5 pb-14 pt-10 md:px-8 md:pb-18 md:pt-14 lg:px-6">
         <FollowBlock />
