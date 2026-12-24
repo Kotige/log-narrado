@@ -17,6 +17,7 @@ import BottomTabBar from "../components/BottomTabBar";
 import ReadingProgressBar from "../components/ReadingProgressBar";
 import ReadingBar from "../components/ReadingBar";
 import TopicChips from "../components/TopicChips";
+import InstagramComments from "../components/InstagramComments";
 import NotFound from "./NotFound";
 
 function formatEntryNumber(number) {
@@ -167,6 +168,8 @@ function PostContent({ post }) {
               />
             </div>
           )}
+
+          <InstagramComments postUrl={post.instagram} />
 
           {(olderPost || newerPost) && (
             <nav
