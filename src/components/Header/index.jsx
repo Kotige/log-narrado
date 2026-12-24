@@ -7,18 +7,21 @@ import { isActivePath } from "../../lib/navigation";
 
 // Topo do site.
 // - Celular: só o logo e a lupa; a navegação fica na barra de abas embaixo.
-//   Dentro de um post, o logo dá lugar a "‹ Crônicas", o caminho de volta
-//   mais provável (a aba Início continua a um toque).
+//   Dentro de um post ou na lista filtrada por tema, o logo dá lugar a
+//   "‹ Crônicas", o caminho de volta mais provável (a aba Início continua a
+//   um toque).
 // - A partir de md:: menu em pílulas e botão "Buscar"; o atalho "/" aparece
 //   no botão a partir de lg:.
 // - No celular, o Header some ao rolar para baixo e volta ao rolar para cima,
 //   para o texto ganhar a tela; a partir de md: fica sempre visível. Também
 //   volta sempre que algo dentro dele recebe o foco (navegação por teclado).
 export default function Header() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const { openSearch } = useSearch();
   const { hidden, scrolled } = useHideOnScroll();
-  const inPost = pathname.startsWith("/posts/");
+  const showBack =
+    pathname.startsWith("/posts/") ||
+    (pathname === "/posts" && new URLSearchParams(search).has("tag"));
 
   return (
     <>
@@ -35,7 +38,7 @@ export default function Header() {
         } ${scrolled ? "border-sand-line" : "border-transparent"}`}
       >
         <div className="flex h-14 w-full items-center gap-2 px-5 md:h-16 md:px-8">
-          {inPost && (
+          {showBack && (
             <Link
               to="/posts"
               className="-ml-1.5 mr-auto flex h-11 items-center gap-1 text-[15px] font-medium text-ink no-underline md:hidden"
@@ -48,7 +51,7 @@ export default function Header() {
           <Link
             to="/"
             className={`mr-auto font-display text-[23px] leading-none text-moss-dark no-underline transition-colors duration-150 hover:text-moss md:text-[25px] ${
-              inPost ? "hidden md:block" : ""
+              showBack ? "hidden md:block" : ""
             }`}
           >
             log narrado
