@@ -332,6 +332,8 @@ function ContoContent({ conto }) {
         readingTheme={readingTheme}
         focusMode={focusMode}
         onToggleFocusMode={() => setFocusMode((current) => !current)}
+        shareTitle={conto.title}
+        shareText={conto.excerpt}
       />
     </div>
   );

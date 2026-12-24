@@ -225,6 +225,8 @@ function PostContent({ post }) {
         readingTheme={readingTheme}
         focusMode={focusMode}
         onToggleFocusMode={() => setFocusMode((current) => !current)}
+        shareTitle={post.title}
+        shareText={post.excerpt}
       />
     </div>
   );
