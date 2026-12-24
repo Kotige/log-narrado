@@ -5,6 +5,7 @@ import {
   findTagLabel,
   groupPostsByYear,
   highlightParts,
+  tagPath,
 } from "./postFilters";
 
 function post(slug, extra = {}) {
@@ -128,5 +129,11 @@ describe("highlightParts", () => {
       ["luz", "luz", "sol"],
     );
     expect(parts.map((part) => part.text).join("")).toBe("luz e mais luz, sol");
+  });
+});
+
+describe("tagPath", () => {
+  it("monta o endereço da lista filtrada, com o tema codificado", () => {
+    expect(tagPath("raios cósmicos")).toBe("/posts?tag=raios%20c%C3%B3smicos");
   });
 });

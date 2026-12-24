@@ -1,17 +1,21 @@
 import { Link } from "react-router-dom";
 import { formatDate } from "../../lib/date";
+import { tagPath } from "../../lib/postFilters";
 
-// Card das "Crônicas recentes" da Home.
+// Card de crônica (Home e /posts).
 // Celular: item de lista de ponta a ponta, entre filetes, com o toque
 // escurecendo o fundo. md:: card em grade, com filete escuro em cima e até
-// três temas. Os temas ainda são texto; viram links na fase 4, junto com o
-// filtro de /posts. `className` permite à Home esconder um card em certas
-// larguras.
+// três temas. `className` permite à Home esconder um card em certas larguras.
+//
+// O card inteiro continua clicável, mas o link é só o título: a área dele
+// (`after:inset-0`) se estende sobre o card. Assim os temas podem ser links
+// próprios — um link dentro de outro não é permitido — e ficam por cima
+// dessa área (`relative z-10`). De quebra, o leitor de tela ouve só o título
+// como nome do link, em vez do card inteiro.
 export default function CronicaCard({ post, className = "" }) {
   return (
-    <Link
-      to={`/posts/${post.slug}`}
-      className={`group block border-t border-sand-line px-5 py-4 no-underline active:bg-sand/60 md:border-t-ink md:px-0 md:pb-0 md:pt-4.5 md:active:bg-transparent ${className}`}
+    <article
+      className={`group relative border-t border-sand-line px-5 py-4 active:bg-sand/60 md:border-t-ink md:px-0 md:pb-0 md:pt-4.5 md:active:bg-transparent ${className}`}
     >
       <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
         <time dateTime={post.date}>{formatDate(post.date)}</time> · ~
@@ -19,7 +23,12 @@ export default function CronicaCard({ post, className = "" }) {
       </span>
 
       <h3 className="my-1.25 font-display text-[25px] leading-[1.1] text-ink transition-colors duration-150 group-hover:text-moss-dark">
-        {post.title}
+        <Link
+          to={`/posts/${post.slug}`}
+          className="no-underline after:absolute after:inset-0"
+        >
+          {post.title}
+        </Link>
       </h3>
 
       <p className="text-[14.5px] leading-[1.45] text-muted">{post.excerpt}</p>
@@ -27,18 +36,20 @@ export default function CronicaCard({ post, className = "" }) {
       {post.tags.length > 0 && (
         <ul
           aria-label="Temas"
-          className="mt-2.5 hidden flex-wrap gap-x-2.5 gap-y-1 md:flex"
+          className="relative z-10 mt-2.5 hidden w-fit flex-wrap gap-x-1 md:flex"
         >
           {post.tags.slice(0, 3).map((tag) => (
-            <li
-              key={tag}
-              className="font-mono text-[11px] uppercase tracking-[0.06em] text-terracota-dark"
-            >
-              #{tag}
+            <li key={tag}>
+              <Link
+                to={tagPath(tag)}
+                className="inline-block py-1 pr-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-terracota-dark no-underline underline-offset-3 hover:underline"
+              >
+                #{tag}
+              </Link>
             </li>
           ))}
         </ul>
       )}
-    </Link>
+    </article>
   );
 }

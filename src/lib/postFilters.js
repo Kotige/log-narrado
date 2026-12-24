@@ -116,3 +116,8 @@ export function highlightParts(text, query) {
   });
   return parts;
 }
+
+// Endereço da lista de crônicas filtrada por um tema.
+export function tagPath(tag) {
+  return `/posts?tag=${encodeURIComponent(tag)}`;
+}
