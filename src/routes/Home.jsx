@@ -6,6 +6,8 @@ import CronicaCard from "../components/CronicaCard";
 import SectionHeading from "../components/SectionHeading";
 import FabularioBand from "../components/FabularioBand";
 import FollowBlock from "../components/FollowBlock";
+import EstanteSection from "../components/EstanteSection";
+import { estante } from "../lib/estante";
 import TopicChips from "../components/TopicChips";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import { getLatestConto } from "../lib/fabularioSummary";
@@ -104,6 +106,15 @@ export default function Home() {
       <FabularioBand number="03" />
 
       <div className="mx-auto w-full max-w-280 px-5 pb-14 pt-10 md:px-8 md:pb-18 md:pt-14 lg:px-6">
+        {/* O mês mais recente da Estante; se ainda não houver nenhum, a
+          seção não aparece. */}
+        {estante.length > 0 && (
+          <EstanteSection
+            month={estante[0]}
+            number="04"
+            hasPrevious={estante.length > 1}
+          />
+        )}
         <FollowBlock />
       </div>
     </Layout>
