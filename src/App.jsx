@@ -19,6 +19,7 @@ const Conto = lazy(() => import("./routes/Conto"));
 const FabularioEntry = lazy(() => import("./routes/FabularioEntry"));
 const Changelog = lazy(() => import("./routes/Changelog"));
 const Autor = lazy(() => import("./routes/Autor"));
+const Estante = lazy(() => import("./routes/Estante"));
 const NotFound = lazy(() => import("./routes/NotFound"));
 
 function App() {
@@ -51,6 +52,7 @@ function App() {
             <Route path="/projetos/:slug" element={<ProjectCategory />} />
             <Route path="/changelog" element={<Changelog />} />
             <Route path="/autor" element={<Autor />} />
+            <Route path="/estante" element={<Estante />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

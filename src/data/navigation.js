@@ -11,9 +11,10 @@ export const MAIN_NAV = [
   { label: "Sobre", to: "/autor" },
 ];
 
-// Páginas da folha "Mais" (celular), na ordem em que aparecem. A Estante
-// entra aqui na fase 7. As redes (Instagram e GitHub) vêm de SOCIAL_LINKS.
+// Páginas da folha "Mais" (celular), na ordem em que aparecem. As redes
+// (Instagram e GitHub) vêm de SOCIAL_LINKS.
 export const MORE_LINKS = [
+  { label: "Estante", to: "/estante" },
   { label: "Projetos", to: "/projetos" },
   { label: "Sobre o autor", to: "/autor" },
   { label: "Changelog", to: "/changelog" },
@@ -21,13 +22,14 @@ export const MORE_LINKS = [
 
 export const MORE_SOCIAL_IDS = ["instagram", "github"];
 
-// Colunas de links do rodapé. A Estante entra em "Ler" na fase 7.
+// Colunas de links do rodapé.
 export const FOOTER_COLUMNS = [
   {
     title: "Ler",
     links: [
       { label: "Crônicas", to: "/posts" },
       { label: "Fabulário", to: "/fabulario" },
+      { label: "Estante", to: "/estante" },
     ],
   },
   {

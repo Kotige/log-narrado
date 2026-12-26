@@ -121,6 +121,12 @@ function buildPages({ posts, contos, series, changelog }) {
       date: changelog[0]?.date,
     },
     {
+      path: "/estante",
+      title: "Estante",
+      description:
+        "Uma vez por mês: o que estou lendo, estudando, assistindo e jogando.",
+    },
+    {
       path: "/autor",
       title: "Autor",
       description:
