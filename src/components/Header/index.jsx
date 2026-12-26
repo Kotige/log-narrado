@@ -3,13 +3,14 @@ import { FiChevronLeft, FiSearch } from "react-icons/fi";
 import useHideOnScroll from "../../hooks/useHideOnScroll";
 import useSearch from "../../hooks/useSearch";
 import { MAIN_NAV } from "../../data/navigation";
-import { isActivePath } from "../../lib/navigation";
+import { backLink, isActivePath } from "../../lib/navigation";
 
 // Topo do site.
 // - Celular: só o logo e a lupa; a navegação fica na barra de abas embaixo.
-//   Dentro de um post ou na lista filtrada por tema, o logo dá lugar a
-//   "‹ Crônicas", o caminho de volta mais provável (a aba Início continua a
-//   um toque).
+//   Nas páginas "de dentro" (post, lista filtrada, série, conto), o logo dá
+//   lugar ao caminho de volta mais provável — "‹ Crônicas", "‹ Fabulário"
+//   ou "‹ Série" (regra em lib/navigation.js); a aba Início continua a um
+//   toque.
 // - A partir de md:: menu em pílulas e botão "Buscar"; o atalho "/" aparece
 //   no botão a partir de lg:.
 // - No celular, o Header some ao rolar para baixo e volta ao rolar para cima,
@@ -19,9 +20,7 @@ export default function Header() {
   const { pathname, search } = useLocation();
   const { openSearch } = useSearch();
   const { hidden, scrolled } = useHideOnScroll();
-  const showBack =
-    pathname.startsWith("/posts/") ||
-    (pathname === "/posts" && new URLSearchParams(search).has("tag"));
+  const back = backLink(pathname, search);
 
   return (
     <>
@@ -38,20 +37,20 @@ export default function Header() {
         } ${scrolled ? "border-sand-line" : "border-transparent"}`}
       >
         <div className="flex h-14 w-full items-center gap-2 px-5 md:h-16 md:px-8">
-          {showBack && (
+          {back && (
             <Link
-              to="/posts"
+              to={back.to}
               className="-ml-1.5 mr-auto flex h-11 items-center gap-1 text-[15px] font-medium text-ink no-underline md:hidden"
             >
               <FiChevronLeft size={22} aria-hidden="true" />
-              Crônicas
+              {back.label}
             </Link>
           )}
 
           <Link
             to="/"
             className={`mr-auto font-display text-[23px] leading-none text-moss-dark no-underline transition-colors duration-150 hover:text-moss md:text-[25px] ${
-              showBack ? "hidden md:block" : ""
+              back ? "hidden md:block" : ""
             }`}
           >
             log narrado

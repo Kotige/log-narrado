@@ -1,6 +1,7 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Layout from "../components/Layout";
+import Breadcrumbs from "../components/Breadcrumbs";
 import FabularioCard from "../components/FabularioCard";
 import GenreBadge from "../components/GenreBadge";
 import useDocumentMeta from "../hooks/useDocumentMeta";
@@ -34,12 +35,13 @@ function SerieContent({ serie }) {
 
   return (
     <Layout className="mx-auto flex w-full max-w-300 flex-col gap-10 px-8 py-20">
-      <Link
-        to="/fabulario"
-        className="font-mono text-[12px] uppercase tracking-[0.06em] text-moss-dark no-underline hover:text-moss"
-      >
-        ← Fabulário
-      </Link>
+      <Breadcrumbs
+        items={[
+          { label: "Início", to: "/" },
+          { label: "Fabulário", to: "/fabulario" },
+          { label: serie.title },
+        ]}
+      />
 
       <div className="flex max-w-170 flex-col gap-4">
         <div className="flex flex-wrap items-center gap-3">

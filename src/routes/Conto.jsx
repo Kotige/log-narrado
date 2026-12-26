@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BottomTabBar from "../components/BottomTabBar";
+import Breadcrumbs from "../components/Breadcrumbs";
 import GenreBadge from "../components/GenreBadge";
 import ReadingProgressBar from "../components/ReadingProgressBar";
 import ReadingBar from "../components/ReadingBar";
@@ -174,6 +175,22 @@ function ContoContent({ conto }) {
       >
         {/* Cabeçalho do conto */}
         <div className="flex flex-col gap-5">
+          <Breadcrumbs
+            items={[
+              { label: "Início", to: "/" },
+              { label: "Fabulário", to: "/fabulario" },
+              ...(conto.seriesSlug
+                ? [
+                    {
+                      label: conto.series,
+                      to: `/fabulario/${conto.seriesSlug}`,
+                    },
+                    { label: conto.part ? `Parte ${conto.part}` : conto.title },
+                  ]
+                : [{ label: conto.title }]),
+            ]}
+          />
+
           {conto.cover && (
             <img
               src={conto.cover}
