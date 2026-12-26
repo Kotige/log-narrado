@@ -10,12 +10,19 @@ import { contos, series } from "../../lib/fabularioSummary";
 import { getAllTags, posts } from "../../lib/postsSummary";
 import { tagPath } from "../../lib/postFilters";
 import { buildSearchIndex, searchContent } from "../../lib/search";
+import { estante } from "../../lib/estante";
 
 const TOPICS = getAllTags();
 const TOP_TOPICS = TOPICS.slice(0, 6);
 
 // O índice é montado uma vez, quando este pedaço do código é baixado.
-const INDEX = buildSearchIndex({ posts, contos, series, topics: TOPICS });
+const INDEX = buildSearchIndex({
+  posts,
+  contos,
+  series,
+  estante,
+  topics: TOPICS,
+});
 
 const optionId = (id) => `busca-${id.replace(/[^a-z0-9-]/gi, "-")}`;
 

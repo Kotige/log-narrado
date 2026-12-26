@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import Layout from "../components/Layout";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { EstanteList } from "../components/EstanteItem";
@@ -17,6 +19,21 @@ const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 // tem o id "AAAA-MM", que a busca usa como âncora.
 export default function Estante() {
   useDocumentMeta({ title: "Estante", description: DESCRIPTION });
+  const { hash } = useLocation();
+
+  // Vindo da busca (/estante#2026-11): abre o mês, se estiver recolhido, e
+  // rola até ele. Espera um quadro para não brigar com o ScrollToTop nem com
+  // a busca que acabou de fechar.
+  useEffect(() => {
+    if (!hash) return;
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!target) return;
+      if (target.tagName === "DETAILS") target.open = true;
+      target.scrollIntoView({ block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
 
   const [current, ...previous] = estante;
 

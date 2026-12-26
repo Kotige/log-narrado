@@ -181,6 +181,47 @@ describe("searchContent", () => {
     ]);
   });
 
+  it("acha itens da Estante pelo título, detalhe ou tipo, com âncora do mês", () => {
+    const withEstante = buildSearchIndex({
+      posts: [post("cosmos", "Notas sobre Cosmos", { date: "2026-03-01" })],
+      estante: [
+        {
+          mes: "2026-12",
+          name: "dezembro",
+          itens: [
+            { tipo: "assisti", titulo: "Cosmos", detalhe: "série, 1980" },
+            {
+              tipo: "lendo",
+              titulo: "Pálido ponto azul",
+              detalhe: "Carl Sagan",
+            },
+          ],
+        },
+        {
+          mes: "2026-11",
+          name: "novembro",
+          itens: [{ tipo: "jogando", titulo: "Outer Wilds", detalhe: "PC" }],
+        },
+      ],
+    });
+
+    expect(searchContent(withEstante, "cosmos").map((g) => g.id)).toEqual([
+      "cronicas",
+      "estante",
+    ]);
+    expect(searchContent(withEstante, "sagan")[0].items).toEqual([
+      {
+        id: "estante:2026-12:lendo:Pálido ponto azul",
+        to: "/estante#2026-12",
+        title: "Pálido ponto azul",
+        meta: "lendo · dezembro",
+      },
+    ]);
+    expect(searchContent(withEstante, "jogando")[0].items[0].to).toBe(
+      "/estante#2026-11",
+    );
+  });
+
   it("devolve só os grupos com resultado", () => {
     expect(searchContent(index, "entropia").map((group) => group.id)).toEqual([
       "cronicas",
