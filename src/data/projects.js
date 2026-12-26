@@ -28,6 +28,9 @@ export const PROJECT_CATEGORIES = [
       "Contos de fantasia, terror e ficção científica — narrativas curtas publicadas aqui.",
     longDescription:
       "Um espaço para contos de fantasia, terror e ficção científica — histórias curtas que nascem da mesma curiosidade que move o resto do Log Narrado, só que contadas de um jeito diferente: não como registro, mas como narrativa.",
+    // Frase do topo da página do Fabulário, na voz do autor.
+    intro:
+      "Quando a curiosidade não cabe nos fatos, ela vira história. Aqui guardo meus contos de fantasia, terror e ficção científica.",
   },
 ];
 

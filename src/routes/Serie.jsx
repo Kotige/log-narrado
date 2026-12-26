@@ -79,16 +79,14 @@ function SerieContent({ serie }) {
           Ordem de leitura
         </h2>
 
-        <ol className="grid w-full grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-4">
+        <ol className="grid w-full grid-cols-2 gap-x-3.5 gap-y-6 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {serie.contos.map((conto, index) => (
             <li key={conto.id}>
               <FabularioCard
                 to={conto.path}
                 title={conto.title}
                 cover={conto.cover}
-                genre={conto.genre}
-                eyebrow={`Parte ${conto.part || index + 1}`}
-                meta={`~${conto.readingTime} min`}
+                meta={`Parte ${conto.part || index + 1} · ~${conto.readingTime} min`}
                 excerpt={conto.excerpt}
                 headingLevel={3}
               />

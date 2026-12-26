@@ -1,23 +1,13 @@
 import { Link } from "react-router-dom";
 import ButtonLink from "../ButtonLink";
-import { genreLabel } from "../../data/genres";
-import { contosCount, getLatestEntries } from "../../lib/fabularioSummary";
+import FabularioCover from "../FabularioCover";
+import { entryMeta, getLatestEntries } from "../../lib/fabularioSummary";
 
 // Duas capas: o layout (duas colunas, a segunda desencontrada no lg:) foi
 // pensado para elas. São as entradas mais recentes do índice do Fabulário.
 const COVERS = 2;
 
-function entryMeta(entry) {
-  const detail =
-    entry.kind === "series"
-      ? `Série · ${contosCount(entry.contos.length)}`
-      : `~${entry.readingTime} min`;
-  return `${genreLabel(entry.genre)} · ${detail}`;
-}
-
-// As capas já trazem o título desenhado na arte (ver modelo-capas-fabulario),
-// então ele não é repetido por cima: fica só para leitores de tela. Embaixo,
-// numa sombra, vão o gênero e a duração (ou o número de contos da série).
+// Cada capa leva à página da entrada; a segunda desce um pouco no lg:.
 function Cover({ entry, staggered }) {
   return (
     <li
@@ -27,34 +17,13 @@ function Cover({ entry, staggered }) {
     >
       <Link
         to={entry.path}
-        className="relative flex aspect-2/3 flex-col justify-end overflow-hidden rounded-[14px] bg-[#2a2f47] no-underline shadow-[0_14px_30px_rgb(10_10_20/0.45)] transition-transform duration-200 hover:-translate-y-1"
+        className="block rounded-[14px] no-underline shadow-[0_14px_30px_rgb(10_10_20/0.45)] transition-transform duration-200 hover:-translate-y-1"
       >
-        {entry.cover && (
-          <img
-            src={entry.cover}
-            alt=""
-            width={600}
-            height={900}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        )}
-        <span className="relative bg-linear-to-b from-transparent to-black/70 px-3.5 pb-3.5 pt-10">
-          <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-sand">
-            {entryMeta(entry)}
-          </span>
-          {/* Sem capa, o título aparece; com capa, ele já está na arte. */}
-          <span
-            className={
-              entry.cover
-                ? "sr-only"
-                : "mt-1 block font-display text-[21px] leading-[1.1] text-bg"
-            }
-          >
-            {entry.title}
-          </span>
-        </span>
+        <FabularioCover
+          cover={entry.cover}
+          title={entry.title}
+          meta={entryMeta(entry)}
+        />
       </Link>
     </li>
   );
