@@ -17,6 +17,7 @@ import BottomTabBar from "../components/BottomTabBar";
 import ReadingProgressBar from "../components/ReadingProgressBar";
 import ReadingBar from "../components/ReadingBar";
 import TopicChips from "../components/TopicChips";
+import Breadcrumbs from "../components/Breadcrumbs";
 import CronicaCard from "../components/CronicaCard";
 import SectionHeading from "../components/SectionHeading";
 import InstagramComments from "../components/InstagramComments";
@@ -88,31 +89,13 @@ function PostContent({ post }) {
           className="mx-auto max-w-3xl px-6 pb-12 pt-10 md:pb-16 md:pt-14"
           style={{ fontSize: `${fontSize}px` }}
         >
-          {/* Trilha só a partir de md:; no celular o Header já mostra
-              "‹ Crônicas". */}
-          <nav aria-label="Trilha" className="hidden md:block">
-            <ol className="flex gap-2 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
-              <li>
-                <Link
-                  to="/"
-                  className="no-underline transition-soft hover:text-moss"
-                >
-                  Início
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link
-                  to="/posts"
-                  className="no-underline transition-soft hover:text-moss"
-                >
-                  Crônicas
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page">{entry}</li>
-            </ol>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: "Início", to: "/" },
+              { label: "Crônicas", to: "/posts" },
+              { label: entry },
+            ]}
+          />
 
           <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-terracota-dark md:mt-5">
             {post.category} · entrada {entry}
