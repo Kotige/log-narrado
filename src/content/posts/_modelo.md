@@ -4,7 +4,6 @@ date: 2026-01-31
 category: crônicas
 tags: [tag1, tag2]
 excerpt: Uma frase curta que resume o texto — aparece nas listagens e nas prévias de link.
-quote: Opcional. Um trecho do texto para o destaque da Home.
 instagram: "https://instagram.com/p/codigo-da-publicacao/"
 draft: true
 ---
