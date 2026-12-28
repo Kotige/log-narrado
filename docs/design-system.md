@@ -142,7 +142,7 @@ hifenização forçada.
 | `Breadcrumbs` | Trilha "Início / … / atual", só a partir de `md:`. No celular, o Header mostra "‹ Crônicas", "‹ Fabulário" ou "‹ Série" (`backLink` em `lib/navigation.js`) |
 | `TopicChips` | Chips de tema com contagem, que levam a `/posts?tag=…`. Chip ativo em `moss-dark` |
 | `CronicaCard` | Card de crônica: data · minutos, título (o link cobre o card todo), resumo e `#temas` clicáveis. Lista no celular, grade em `md:` |
-| `FabularioCover` | Capa 2:3 com faixa escura de gênero e duração. O título fica só para leitor de tela quando a capa já traz o título na arte |
+| `FabularioCover` | Capa 2:3 com faixa escura embaixo: o título em serifa clara e, abaixo dele, gênero, série ou parte e duração. As artes não trazem o título; ele vem sempre escrito |
 | `FabularioCard` | `FabularioCover` mais a sinopse, para o índice e as séries |
 | `FabularioMini` | Card horizontal "Novo no Fabulário" da Home |
 | `FabularioBand` | Faixa escura de ponta a ponta na Home |

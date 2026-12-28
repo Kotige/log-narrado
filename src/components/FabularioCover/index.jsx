@@ -1,8 +1,8 @@
 // Capa de conto ou série (2:3, cantos arredondados), com uma faixa escura em
-// degradê embaixo: o gênero e a duração (ou o número de contos), em `meta`.
-// As capas já trazem o título desenhado na arte (ver modelo-capas-fabulario),
-// então ele não é repetido por cima: fica só para leitores de tela. Sem capa,
-// o título aparece escrito.
+// degradê embaixo: o título e, abaixo dele, o gênero e a duração (ou a série,
+// a parte, o número de contos), em `meta`. As artes não trazem o título, então
+// ele vem sempre escrito; a faixa é alta e escura o bastante para o texto
+// claro ficar legível sobre qualquer arte.
 // `heading` é a tag do título (ex.: "h2" no índice), para a hierarquia da
 // página; `className` acrescenta sombra, efeitos de hover etc.
 export default function FabularioCover({
@@ -30,21 +30,15 @@ export default function FabularioCover({
           className="absolute inset-0 h-full w-full object-cover"
         />
       )}
-      <span className="relative bg-linear-to-b from-transparent to-black/70 px-3.5 pb-3.5 pt-10">
+      <span className="relative bg-linear-to-b from-transparent via-black/45 to-black/80 px-3.5 pb-3.5 pt-16">
+        <Heading className="line-clamp-3 block font-display text-[21px] leading-[1.1] text-[#f8f7fa] md:text-[23px]">
+          {title}
+        </Heading>
         {meta && (
-          <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-[#e5e3ec]">
+          <span className="mt-1.5 block font-mono text-[10px] uppercase tracking-[0.06em] text-[#e5e3ec]">
             {meta}
           </span>
         )}
-        <Heading
-          className={
-            cover
-              ? "sr-only"
-              : "mt-1 block font-display text-[21px] leading-[1.1] text-[#f8f7fa]"
-          }
-        >
-          {title}
-        </Heading>
       </span>
     </div>
   );
