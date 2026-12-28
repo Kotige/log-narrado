@@ -43,6 +43,23 @@ export function parseType(value) {
 // Lê a etiqueta como foi escrita: acentos, maiúsculas e espaços não importam
 // ("Concluído", "em andamento", "EM-ANDAMENTO"). Um valor desconhecido ou
 // vazio vira "" e o item aparece sem etiqueta.
+// Campo "disponivel": onde encontrar o conteúdo fora do blog. Aceita um link
+// no formato do Markdown, [Max](https://…), ou só o endereço, que então
+// aparece com o nome do site (max.com). Só vale http:// ou https://, para um
+// endereço `javascript:` digitado por engano não virar link. Qualquer outro
+// valor, ou o campo vazio, devolve null, e nada aparece na página.
+export function parseAvailability(value) {
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  const markdown = text.match(/^\[([^\]]+)\]\((\S+)\)$/);
+  const url = markdown ? markdown[2] : text;
+  if (!/^https?:\/\/[^\s/]+/i.test(url)) return null;
+  const label = markdown
+    ? markdown[1].trim()
+    : new URL(url).hostname.replace(/^www\./, "");
+  return { label, url };
+}
+
 export function parseStatus(value) {
   const key = toKey(value);
   return key in ESTANTE_STATUS ? key : "";
@@ -123,6 +140,7 @@ export function parseEstanteMonth(raw, path) {
       titulo,
       detalhe: String(fields.detalhe ?? ""),
       etiqueta: parseStatus(fields.etiqueta),
+      disponivel: parseAvailability(fields.disponivel),
       data: /^\d{4}-\d{2}-\d{2}$/.test(String(fields.data))
         ? String(fields.data)
         : "",

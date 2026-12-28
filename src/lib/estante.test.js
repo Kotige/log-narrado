@@ -5,6 +5,7 @@ import {
   latestByCategory,
   monthFromPath,
   monthLabel,
+  parseAvailability,
   parseEstanteMonth,
   parseStatus,
   parseType,
@@ -15,6 +16,43 @@ const item = (tipo, titulo = tipo) => ({
   titulo,
   detalhe: "",
   nota: "",
+});
+
+describe("parseAvailability", () => {
+  it("lê um link no formato do Markdown", () => {
+    expect(parseAvailability("[Max](https://www.max.com/cosmos)")).toEqual({
+      label: "Max",
+      url: "https://www.max.com/cosmos",
+    });
+  });
+
+  it("usa o nome do site quando vem só o endereço", () => {
+    expect(parseAvailability("https://www.max.com/cosmos")).toEqual({
+      label: "max.com",
+      url: "https://www.max.com/cosmos",
+    });
+  });
+
+  it("ignora endereços que não são http ou https", () => {
+    expect(parseAvailability("[Clique](javascript:alert(1))")).toBeNull();
+    expect(parseAvailability("Max")).toBeNull();
+  });
+
+  it("devolve null sem o campo", () => {
+    expect(parseAvailability(undefined)).toBeNull();
+    expect(parseAvailability("")).toBeNull();
+  });
+
+  it("é lido dentro de um item do mês", () => {
+    const month = parseEstanteMonth(
+      "## Cosmos\ntipo: tv-cinema\ndisponivel: [Max](https://max.com/c)\n",
+      "/src/content/estante/2027/01.md",
+    );
+    expect(month.itens[0].disponivel).toEqual({
+      label: "Max",
+      url: "https://max.com/c",
+    });
+  });
 });
 
 describe("parseStatus", () => {
@@ -182,6 +220,7 @@ Também fica de fora.
         titulo: "Outer Wilds",
         detalhe: "",
         etiqueta: "",
+        disponivel: null,
         data: "",
         nota: "",
         ordem: 0,

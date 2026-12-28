@@ -1,11 +1,13 @@
+import { FiExternalLink } from "react-icons/fi";
 import EstanteTypeIcon from "../EstanteTypeIcon";
 import { ESTANTE_TYPES } from "../../lib/estante";
 import EstanteStatus from "../EstanteStatus";
 
 // Um item da Estante. Em cima, o ícone da categoria num quadrado, com o nome
 // dela ao lado (Livros, Estudos…); embaixo, o título, a etiqueta de
-// andamento, o detalhe e a nota. Celular e md: filetes claros entre os itens;
-// lg: filete escuro em cima de cada um, como colunas de jornal.
+// andamento, o detalhe, a nota e, se houver, onde encontrar o conteúdo
+// ("Disponível em", com link para fora do blog). Celular e md: filetes claros
+// entre os itens; lg: filete escuro em cima de cada um, como colunas de jornal.
 // Usado dentro de EstanteList, que é quem define a grade.
 // Na página /estante, os itens já ficam sob o título da categoria: lá o
 // cabeçalho com ícone some (showType={false}) e o título desce um nível (h4).
@@ -50,6 +52,21 @@ export default function EstanteItem({
               {paragraph}
             </p>
           ))}
+        {item.disponivel && (
+          <p className="mt-2 text-[13px] text-muted">
+            Disponível em{" "}
+            <a
+              href={item.disponivel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="-my-1.5 inline-flex items-center gap-1 py-1.5 font-semibold text-moss underline decoration-moss/30 underline-offset-2 transition-soft hover:decoration-moss"
+            >
+              {item.disponivel.label}
+              <FiExternalLink size={12} aria-hidden="true" />
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
+          </p>
+        )}
       </article>
     </li>
   );
