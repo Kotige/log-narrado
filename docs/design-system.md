@@ -147,8 +147,10 @@ hifenização forçada.
 | `FabularioMini` | Card horizontal "Novo no Fabulário" da Home |
 | `FabularioBand` | Faixa escura de ponta a ponta na Home |
 | `AuthorMini` | Foto, frase curta (`AUTHOR.shortBio`) e seta para `/autor` |
-| `EstanteItem` / `EstanteList` | Item da Estante (ícone do tipo, rótulo, título, detalhe, nota) e a grade de um mês |
-| `EstanteSection` | A Estante do mês na Home |
+| `EstanteItem` / `EstanteList` | Item da Estante (ícone e nome da categoria, título, etiqueta, detalhe, nota) e a grade de itens. Em `/estante`, sem o cabeçalho da categoria |
+| `EstanteTypeIcon` | Ícone da categoria num quadrado `sand`: `FiBookOpen` livros, `FiCode` estudos, `FiFilm` TV/cinema, `LuGamepad2` jogos, `FiHeadphones` álbuns/podcasts |
+| `EstanteStatus` | Etiqueta de andamento, sem link: concluído (`FiCheckCircle`, contorno sálvia, texto `terracota-dark`), em andamento (`FiClock`, fundo `sand`, texto `moss-dark`), abandonado (`FiXCircle`, contorno `sand-line`, texto `muted`) |
+| `EstanteSection` | A Estante na Home: o item mais recente de cada categoria no mês atual (até 4 em `md:`) |
 | `FollowBlock` | Bloco "Acompanhe" com o botão do Instagram |
 | `InstagramComments` | Convite para comentar no Instagram, no fim das crônicas |
 | `ReadingBar` | Barra de leitura de posts e contos: letra, tema, modo leitura, compartilhar e percentual |

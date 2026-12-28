@@ -82,31 +82,42 @@ Mesmos campos `title`, `date`, `excerpt` e `draft`, mais:
 Campos `title`, `date`, `description` e `type` (`novo`, `corrigido` ou
 `alterado`). Como nos posts, `draft: true` deixa a entrada só no `npm run dev`.
 
-### Estante — `src/data/estante.js`
+### Estante — `src/content/estante/`
 
-Uma vez por mês: o que você está lendo, estudando, assistindo e jogando. A
-Estante fica num arquivo JavaScript, e não em Markdown, porque cada mês tem
-uma lista de itens (e, ao contrário dos textos, **vai para o GitHub**). Para
-um mês novo, copie o bloco de um mês e troque os textos:
+O que está passando pelas suas mãos, olhos e ouvidos: livros, estudos,
+TV/cinema, jogos e álbuns/podcasts. Cada mês é um arquivo,
+`src/content/estante/AAAA/MM.md` (ex.: `estante/2027/01.md`), e o mês vem do
+caminho. A Estante é atualizada aos poucos: acrescente um item quando começar
+algo e troque a etiqueta quando terminar. Para começar um mês, copie o
+`_modelo.md`, que explica cada campo.
 
-```js
-{
-  mes: "2027-01",
-  intro: "Uma frase sobre o mês.",
-  itens: [
-    { tipo: "lendo", titulo: "…", detalhe: "autor", nota: "…" },
-    { tipo: "estudando", titulo: "…", detalhe: "assunto ou linguagem", nota: "…" },
-    { tipo: "assisti", titulo: "…", detalhe: "filme, série, ano", nota: "…" },
-    { tipo: "jogando", titulo: "…", detalhe: "plataforma", nota: "…" },
-  ],
-},
+```md
+---
+intro:
+resumo:
+---
+
+## O mundo assombrado pelos demônios
+tipo: livros
+etiqueta: em-andamento
+data: 2027-01-05
+detalhe: Carl Sagan
+
+A nota, em texto simples. Pode ter mais de um parágrafo.
 ```
 
-- `tipo` aceita só `lendo`, `estudando`, `assisti` e `jogando`; um item com
-  outro tipo não aparece (e não quebra a página). Não precisa ter os quatro.
-- A ordem da lista não importa: a Home mostra o mês mais recente, e
-  [/estante](https://lognarrado.vercel.app/estante) mostra os anteriores
-  recolhidos.
+- `tipo` aceita `livros`, `estudos`, `tv-cinema`, `jogos` e
+  `albuns-podcasts`. Um item com outro tipo ou sem título não aparece (e não
+  quebra a página). Cada categoria pode ter vários itens no mês.
+- `etiqueta` é opcional: `concluido`, `em-andamento` ou `abandonado`.
+- `data` só ordena os itens (o mais novo primeiro) e não aparece na página.
+- `intro` é opcional; sem ela, aparece a frase padrão da Estante.
+- `resumo` está reservado para o resumo do fim do mês: deixe vazio por ora.
+- A Home mostra o item mais recente de cada categoria no mês atual;
+  [/estante](https://lognarrado.vercel.app/estante) mostra o mês separado por
+  categoria e os anteriores recolhidos.
+- O arquivo do mês vai inteiro para o JavaScript do site, inclusive os
+  comentários `<!-- -->`: não escreva nada privado neles.
 
 > O frontmatter aceita apenas pares `chave: valor` de uma linha, listas em
 > uma linha (`[a, b]`) e `true`/`false`. Valores com `:` podem ficar entre aspas.
@@ -121,9 +132,9 @@ src/
                 Header que some ao rolar, meta tags
   lib/          funções puras com testes: conteúdo, busca, filtros, Estante,
                 temas de leitura, navegação
-  data/         dados do site, do autor, dos projetos, da navegação, dos
-                gêneros e da Estante (também lidos no build)
-  content/      textos em Markdown (fora do Git)
+  data/         dados do site, do autor, dos projetos, da navegação e dos
+                gêneros (também lidos no build)
+  content/      posts, contos, changelog e Estante em Markdown (fora do Git)
 build/
   staticPages.js     gera HTML por página, sitemap.xml e robots.txt
   contentSummary.js  resumos dos posts e contos sem o texto, para as listas
