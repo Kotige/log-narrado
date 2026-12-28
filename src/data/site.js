@@ -13,6 +13,11 @@ export const SITE_LOCALE = "pt_BR";
 // Imagem usada nas prévias de links (Open Graph) quando a página não tem capa.
 export const DEFAULT_IMAGE = "/og-default.png";
 
+// Frase da Estante: topo da página /estante, seção da Home (quando o mês não
+// tem intro própria), título e descrição da página no build.
+export const ESTANTE_DESCRIPTION =
+  "Tudo o que está passando pelas minhas mãos, pelos meus olhos e pelos meus ouvidos.";
+
 export const AUTHOR = {
   name: "Vítor",
   avatar: "/profile.jpg",

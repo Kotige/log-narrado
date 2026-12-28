@@ -16,11 +16,13 @@ const ICONS = {
 // andamento, o detalhe e a nota. Celular e md: filetes claros entre os itens;
 // lg: filete escuro em cima de cada um, como colunas de jornal.
 // Usado dentro de EstanteList, que é quem define a grade.
-export default function EstanteItem({ item }) {
+export default function EstanteItem({ item, className = "" }) {
   const Icon = ICONS[item.tipo];
 
   return (
-    <li className="border-t border-sand-line py-4 last:border-b md:last:border-b-0 lg:border-t-ink lg:pb-0 lg:pt-4.5">
+    <li
+      className={`border-t border-sand-line py-4 last:border-b md:last:border-b-0 lg:border-t-ink lg:pb-0 lg:pt-4.5 ${className}`}
+    >
       <article>
         <div className="flex items-center gap-2.5">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sand text-moss-dark">

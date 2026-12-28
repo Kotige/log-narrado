@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildEstante,
+  latestByCategory,
   monthFromPath,
   monthLabel,
   parseEstanteMonth,
@@ -219,5 +220,30 @@ describe("buildEstante com itens datados", () => {
 
   it("ignora um mês sem data válida", () => {
     expect(buildEstante([{ mes: "", itens: [item("livros")] }])).toEqual([]);
+  });
+});
+
+describe("latestByCategory", () => {
+  it("fica com o item mais novo de cada categoria, na ordem de recência", () => {
+    const [month] = buildEstante([
+      {
+        mes: "2026-12",
+        itens: [
+          { ...item("livros", "Livro antigo"), data: "2026-12-01" },
+          { ...item("jogos", "Jogo"), data: "2026-12-10" },
+          { ...item("livros", "Livro novo"), data: "2026-12-20" },
+          { ...item("estudos", "Curso"), data: "2026-12-05" },
+        ],
+      },
+    ]);
+    expect(latestByCategory(month).map((i) => i.titulo)).toEqual([
+      "Livro novo",
+      "Jogo",
+      "Curso",
+    ]);
+  });
+
+  it("devolve uma lista vazia sem mês", () => {
+    expect(latestByCategory(undefined)).toEqual([]);
   });
 });

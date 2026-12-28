@@ -167,6 +167,19 @@ export function buildEstante(months) {
     .filter((month) => month.itens.length > 0);
 }
 
+// Para a Home: em cada categoria, só o item mais novo do mês. A lista sai do
+// item mais recente para o mais antigo, então as primeiras posições são as
+// categorias que mexeram por último (a Home do tablet mostra só 4). Espera os
+// itens já ordenados por buildEstante.
+export function latestByCategory(month) {
+  const seen = new Set();
+  return (month?.itens ?? []).filter((item) => {
+    if (seen.has(item.tipo)) return false;
+    seen.add(item.tipo);
+    return true;
+  });
+}
+
 export const estante = buildEstante(
   Object.entries(monthFiles)
     .filter(([path]) => !path.split("/").pop().startsWith("_"))
