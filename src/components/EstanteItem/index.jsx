@@ -43,11 +43,15 @@ export default function EstanteItem({ item }) {
             {item.detalhe}
           </span>
         )}
-        {item.nota && (
-          <p className="mt-1.5 text-[14.5px] leading-normal text-ink">
-            {item.nota}
-          </p>
-        )}
+        {item.nota &&
+          item.nota.split("\n\n").map((paragraph, index) => (
+            <p
+              key={index}
+              className="mt-1.5 text-[14.5px] leading-normal text-ink"
+            >
+              {paragraph}
+            </p>
+          ))}
       </article>
     </li>
   );

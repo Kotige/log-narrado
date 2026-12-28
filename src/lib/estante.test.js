@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildEstante, monthLabel, parseStatus } from "./estante.js";
+import {
+  buildEstante,
+  monthFromPath,
+  monthLabel,
+  parseEstanteMonth,
+  parseStatus,
+  parseType,
+} from "./estante.js";
 
 const item = (tipo, titulo = tipo) => ({
   tipo,
@@ -85,5 +92,132 @@ describe("buildEstante", () => {
       { mes: "2026-10" },
     ]);
     expect(result.map((m) => m.mes)).toEqual(["2026-11"]);
+  });
+});
+
+describe("parseType", () => {
+  it("aceita a chave ou o nome da categoria", () => {
+    expect(parseType("tv-cinema")).toBe("tv-cinema");
+    expect(parseType("TV/Cinema")).toBe("tv-cinema");
+    expect(parseType("Álbuns/Podcasts")).toBe("albuns-podcasts");
+    expect(parseType("Livros")).toBe("livros");
+    expect(parseType("lendo")).toBe("");
+  });
+});
+
+describe("monthFromPath", () => {
+  it("tira o mês do caminho AAAA/MM.md", () => {
+    expect(monthFromPath("/src/content/estante/2026/12.md")).toBe("2026-12");
+    expect(monthFromPath("/src/content/estante/2026/dezembro.md")).toBe("");
+  });
+});
+
+describe("parseEstanteMonth", () => {
+  const raw = `---
+intro: Uma frase do mês.
+resumo:
+---
+
+## O mundo assombrado pelos demônios
+tipo: livros
+detalhe: Carl Sagan
+etiqueta: Em andamento
+data: 2026-12-05
+
+Ceticismo e encantamento lado a lado.
+Continua na mesma frase.
+
+Segundo parágrafo.
+
+## Cosmos
+tipo: TV/Cinema
+detalhe: "série documental, 1980"
+etiqueta: concluído
+data: 2026-12-18
+
+Revi alguns episódios.
+
+## Sem categoria
+detalhe: nada
+
+Fica de fora.
+
+## Disco errado
+tipo: discos
+
+Também fica de fora.
+`;
+
+  it("lê o frontmatter, os campos e a nota de cada item", () => {
+    const month = parseEstanteMonth(raw, "/src/content/estante/2026/12.md");
+    expect(month.mes).toBe("2026-12");
+    expect(month.intro).toBe("Uma frase do mês.");
+    expect(month.resumo).toBe("");
+    expect(month.itens).toHaveLength(2);
+    expect(month.itens[0]).toMatchObject({
+      tipo: "livros",
+      titulo: "O mundo assombrado pelos demônios",
+      detalhe: "Carl Sagan",
+      etiqueta: "em-andamento",
+      data: "2026-12-05",
+      nota: "Ceticismo e encantamento lado a lado. Continua na mesma frase.\n\nSegundo parágrafo.",
+    });
+    expect(month.itens[1]).toMatchObject({
+      tipo: "tv-cinema",
+      detalhe: "série documental, 1980",
+      etiqueta: "concluido",
+    });
+  });
+
+  it("aceita um item sem etiqueta, sem data e sem nota", () => {
+    const month = parseEstanteMonth(
+      "## Outer Wilds\ntipo: jogos\n",
+      "/src/content/estante/2027/01.md",
+    );
+    expect(month.itens).toEqual([
+      {
+        tipo: "jogos",
+        titulo: "Outer Wilds",
+        detalhe: "",
+        etiqueta: "",
+        data: "",
+        nota: "",
+        ordem: 0,
+      },
+    ]);
+  });
+
+  it("ignora comentários HTML, dentro ou fora dos itens", () => {
+    const month = parseEstanteMonth(
+      "<!-- topo -->\n## Livro\ntipo: livros\n\nNota.\n\n<!-- fim\ncom linhas -->\n",
+      "/x/2027/01.md",
+    );
+    expect(month.itens[0].nota).toBe("Nota.");
+  });
+
+  it("devolve um mês vazio para um arquivo sem itens", () => {
+    expect(
+      parseEstanteMonth("---\nintro: oi\n---\n", "/x/2027/02.md").itens,
+    ).toEqual([]);
+  });
+});
+
+describe("buildEstante com itens datados", () => {
+  it("ordena os itens do mais novo ao mais antigo, sem data no fim", () => {
+    const [month] = buildEstante([
+      {
+        mes: "2026-12",
+        itens: [
+          { ...item("livros", "A"), data: "2026-12-02", ordem: 0 },
+          { ...item("jogos", "B"), data: "", ordem: 1 },
+          { ...item("livros", "C"), data: "2026-12-20", ordem: 2 },
+        ],
+      },
+    ]);
+    expect(month.itens.map((i) => i.titulo)).toEqual(["C", "A", "B"]);
+  });
+
+  it("ignora um mês sem data válida", () => {
+    expect(buildEstante([{ mes: "", itens: [item("livros")] }])).toEqual([]);
   });
 });

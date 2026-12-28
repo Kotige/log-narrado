@@ -1,5 +1,14 @@
-import { ESTANTE } from "../data/estante.js";
+import { parseFrontmatter } from "./markdown.js";
 import { normalizeText } from "./text.js";
+
+// Um arquivo por mês, em src/content/estante/AAAA/MM.md (fora do Git, como o
+// resto do conteúdo; o formato está no _modelo.md da pasta). Arquivos que
+// começam com "_" ficam de fora.
+const monthFiles = import.meta.glob("/src/content/estante/*/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
 // Categorias aceitas na Estante (o campo `tipo` de cada item) e seus rótulos,
 // na ordem em que aparecem num mês.
@@ -18,11 +27,24 @@ export const ESTANTE_STATUS = {
   abandonado: "Abandonado",
 };
 
+// Transforma o que foi escrito no arquivo numa chave: sem acentos, minúsculas,
+// e espaços ou barras viram hífen ("TV/Cinema" → "tv-cinema").
+function toKey(value) {
+  return normalizeText(value).replace(/[\s/]+/g, "-");
+}
+
+// Lê a categoria como foi escrita: aceita a chave ("tv-cinema") ou o nome
+// ("TV/Cinema", "Álbuns/Podcasts"). Uma categoria desconhecida vira "".
+export function parseType(value) {
+  const key = toKey(value);
+  return key in ESTANTE_TYPES ? key : "";
+}
+
 // Lê a etiqueta como foi escrita: acentos, maiúsculas e espaços não importam
 // ("Concluído", "em andamento", "EM-ANDAMENTO"). Um valor desconhecido ou
 // vazio vira "" e o item aparece sem etiqueta.
 export function parseStatus(value) {
-  const key = normalizeText(value).replaceAll(" ", "-");
+  const key = toKey(value);
   return key in ESTANTE_STATUS ? key : "";
 }
 
@@ -55,20 +77,98 @@ export function monthLabel(mes) {
   return { name, year, label: `${name} de ${year}` };
 }
 
-// Prepara a Estante para as páginas: mais recente primeiro (o formato
-// AAAA-MM ordena como texto), itens de tipo desconhecido descartados, etiqueta
-// já padronizada e meses que ficaram sem itens fora da lista.
+// "/src/content/estante/2026/12.md" → "2026-12". Fora desse formato, "".
+export function monthFromPath(path) {
+  const match = /(\d{4})\/(\d{2})\.md$/.exec(path);
+  return match ? `${match[1]}-${match[2]}` : "";
+}
+
+// Lê o arquivo de um mês. O frontmatter traz `intro` (opcional) e `resumo`
+// (reservado para o resumo do fim do mês, ainda sem uso na página). No corpo,
+// cada item começa num "## Título", seguido das linhas "chave: valor" (tipo,
+// detalhe, etiqueta, data) e, depois de uma linha em branco, da nota, que
+// pode ter mais de um parágrafo. Um item sem título ou com categoria
+// desconhecida é ignorado. Comentários HTML são ignorados.
+export function parseEstanteMonth(raw, path) {
+  const { data, content } = parseFrontmatter(raw);
+  // Comentários HTML (<!-- … -->) são anotações do autor: não entram no site.
+  const blocks = content
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .split(/^## +/m)
+    .slice(1);
+
+  const itens = blocks.map((block, index) => {
+    const lines = block.split(/\r?\n/);
+    const titulo = lines[0].trim();
+    let cursor = 1;
+    const fieldLines = [];
+    while (cursor < lines.length && /^\s*[a-z]+\s*:/i.test(lines[cursor])) {
+      fieldLines.push(lines[cursor]);
+      cursor += 1;
+    }
+    const fields = parseFrontmatter(
+      `---\n${fieldLines.join("\n")}\n---\n`,
+    ).data;
+    const nota = lines
+      .slice(cursor)
+      .join("\n")
+      .trim()
+      .split(/\n\s*\n/)
+      .map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").trim())
+      .filter(Boolean)
+      .join("\n\n");
+
+    return {
+      tipo: parseType(fields.tipo),
+      titulo,
+      detalhe: String(fields.detalhe ?? ""),
+      etiqueta: parseStatus(fields.etiqueta),
+      data: /^\d{4}-\d{2}-\d{2}$/.test(String(fields.data))
+        ? String(fields.data)
+        : "",
+      nota,
+      ordem: index,
+    };
+  });
+
+  return {
+    mes: monthFromPath(path),
+    intro: String(data.intro ?? ""),
+    resumo: String(data.resumo ?? ""),
+    itens: itens.filter((item) => item.titulo && item.tipo),
+  };
+}
+
+// Mais novo primeiro, pela data; sem data, vai para o fim. Empate: a ordem
+// em que o item aparece no arquivo.
+function byNewestItem(a, b) {
+  return (
+    (b.data || "").localeCompare(a.data || "") ||
+    (a.ordem ?? 0) - (b.ordem ?? 0)
+  );
+}
+
+// Prepara a Estante para as páginas: mês mais recente primeiro (o formato
+// AAAA-MM ordena como texto), meses sem data válida ou sem itens fora da
+// lista, itens de tipo desconhecido descartados, etiqueta padronizada e, em
+// cada mês, os itens do mais novo para o mais antigo.
 export function buildEstante(months) {
-  return [...months]
+  return months
+    .filter((month) => /^\d{4}-\d{2}$/.test(String(month.mes)))
     .sort((a, b) => String(b.mes).localeCompare(String(a.mes)))
     .map((month) => ({
       ...month,
       ...monthLabel(month.mes),
       itens: (month.itens ?? [])
         .filter((item) => item.tipo in ESTANTE_TYPES)
-        .map((item) => ({ ...item, etiqueta: parseStatus(item.etiqueta) })),
+        .map((item) => ({ ...item, etiqueta: parseStatus(item.etiqueta) }))
+        .sort(byNewestItem),
     }))
     .filter((month) => month.itens.length > 0);
 }
 
-export const estante = buildEstante(ESTANTE);
+export const estante = buildEstante(
+  Object.entries(monthFiles)
+    .filter(([path]) => !path.split("/").pop().startsWith("_"))
+    .map(([path, raw]) => parseEstanteMonth(raw, path)),
+);
