@@ -1,4 +1,5 @@
 import { ESTANTE } from "../data/estante.js";
+import { normalizeText } from "./text.js";
 
 // Categorias aceitas na Estante (o campo `tipo` de cada item) e seus rótulos,
 // na ordem em que aparecem num mês.
@@ -9,6 +10,21 @@ export const ESTANTE_TYPES = {
   jogos: "Jogos",
   "albuns-podcasts": "Álbuns/Podcasts",
 };
+
+// Etiquetas de andamento de um item (o campo `etiqueta`, opcional).
+export const ESTANTE_STATUS = {
+  concluido: "Concluído",
+  "em-andamento": "Em andamento",
+  abandonado: "Abandonado",
+};
+
+// Lê a etiqueta como foi escrita: acentos, maiúsculas e espaços não importam
+// ("Concluído", "em andamento", "EM-ANDAMENTO"). Um valor desconhecido ou
+// vazio vira "" e o item aparece sem etiqueta.
+export function parseStatus(value) {
+  const key = normalizeText(value).replaceAll(" ", "-");
+  return key in ESTANTE_STATUS ? key : "";
+}
 
 const MONTH_NAMES = [
   "janeiro",
@@ -40,15 +56,17 @@ export function monthLabel(mes) {
 }
 
 // Prepara a Estante para as páginas: mais recente primeiro (o formato
-// AAAA-MM ordena como texto), itens de tipo desconhecido descartados e meses
-// que ficaram sem itens fora da lista.
+// AAAA-MM ordena como texto), itens de tipo desconhecido descartados, etiqueta
+// já padronizada e meses que ficaram sem itens fora da lista.
 export function buildEstante(months) {
   return [...months]
     .sort((a, b) => String(b.mes).localeCompare(String(a.mes)))
     .map((month) => ({
       ...month,
       ...monthLabel(month.mes),
-      itens: (month.itens ?? []).filter((item) => item.tipo in ESTANTE_TYPES),
+      itens: (month.itens ?? [])
+        .filter((item) => item.tipo in ESTANTE_TYPES)
+        .map((item) => ({ ...item, etiqueta: parseStatus(item.etiqueta) })),
     }))
     .filter((month) => month.itens.length > 0);
 }

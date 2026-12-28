@@ -1,11 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { buildEstante, monthLabel } from "./estante.js";
+import { buildEstante, monthLabel, parseStatus } from "./estante.js";
 
 const item = (tipo, titulo = tipo) => ({
   tipo,
   titulo,
   detalhe: "",
   nota: "",
+});
+
+describe("parseStatus", () => {
+  it("aceita a etiqueta com ou sem acento, maiúsculas e hífen", () => {
+    expect(parseStatus("concluido")).toBe("concluido");
+    expect(parseStatus("Concluído")).toBe("concluido");
+    expect(parseStatus("Em andamento")).toBe("em-andamento");
+    expect(parseStatus("EM-ANDAMENTO")).toBe("em-andamento");
+    expect(parseStatus(" abandonado ")).toBe("abandonado");
+  });
+
+  it("deixa vazio um valor desconhecido ou ausente", () => {
+    expect(parseStatus("pausado")).toBe("");
+    expect(parseStatus("")).toBe("");
+    expect(parseStatus(undefined)).toBe("");
+  });
 });
 
 describe("monthLabel", () => {
@@ -47,6 +63,19 @@ describe("buildEstante", () => {
       },
     ]);
     expect(month.itens.map((i) => i.titulo)).toEqual(["Livro", "Jogo"]);
+  });
+
+  it("padroniza a etiqueta de cada item", () => {
+    const [month] = buildEstante([
+      {
+        mes: "2026-12",
+        itens: [
+          { ...item("livros", "Livro"), etiqueta: "Concluído" },
+          { ...item("jogos", "Jogo"), etiqueta: "jogando" },
+        ],
+      },
+    ]);
+    expect(month.itens.map((i) => i.etiqueta)).toEqual(["concluido", ""]);
   });
 
   it("tira da lista um mês que ficou sem itens", () => {
