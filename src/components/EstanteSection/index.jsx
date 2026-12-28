@@ -27,7 +27,7 @@ export default function EstanteSection({ month, number, hasPrevious }) {
         linkTo="/estante"
         linkLabel={hasPrevious ? "Estantes anteriores" : "Abrir a estante"}
       />
-      <p className="mb-4 max-w-[60ch] text-[15px] leading-normal text-muted">
+      <p className="mb-4 max-w-[60ch] text-[15px] leading-normal text-muted lg:max-w-none">
         {month.intro || ESTANTE_DESCRIPTION}
       </p>
       <ul className="flex flex-col gap-3 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-5">
