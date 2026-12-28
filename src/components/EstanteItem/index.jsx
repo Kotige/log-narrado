@@ -13,7 +13,7 @@ import EstanteStatus from "../EstanteStatus";
 // cabeçalho com ícone some (showType={false}) e o título desce um nível (h4).
 // Na Home, cada item vira um card com borda arredondada (card), como o
 // "Novo no Fabulário" da coluna lateral; no desktop, o ícone e o nome da
-// categoria ficam centralizados no topo do card.
+// categoria ficam centralizados no topo do card, o ícone acima do nome.
 const LINES =
   "border-t border-sand-line py-4 last:border-b md:last:border-b-0 lg:border-t-ink lg:pb-0 lg:pt-4.5";
 const CARD = "rounded-2xl border border-sand-line p-4 lg:p-4.5";
@@ -30,7 +30,7 @@ export default function EstanteItem({
       <article>
         {showType && (
           <div
-            className={`mb-3 flex items-center gap-2.5 ${card ? "lg:justify-center" : ""}`}
+            className={`mb-3 flex items-center gap-2.5 ${card ? "lg:flex-col lg:gap-2 lg:text-center" : ""}`}
           >
             <EstanteTypeIcon tipo={item.tipo} />
             <span className="font-mono text-[12.5px] uppercase tracking-[0.12em] text-moss">
