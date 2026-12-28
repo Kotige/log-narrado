@@ -310,6 +310,23 @@ function ContoContent({ conto }) {
                   {...props}
                 />
               ),
+              // Bloco de código (entre três crases) vira uma folha
+              // datilografada: papel como o das folhas citadas, mas sem a
+              // margem rasgada, e letra de máquina um pouco menor que a da
+              // leitura. As quebras e os espaços do texto são mantidos, mas uma
+              // linha que não cabe na tela quebra, em vez de empurrar a página
+              // para o lado no celular.
+              pre: (props) => (
+                <pre
+                  className="whitespace-pre-wrap px-5 py-5 font-mono wrap-anywhere sm:px-7"
+                  style={{
+                    backgroundColor: readingTheme.paper,
+                    fontSize: `${Math.max(13, Math.round(fontSize * 0.8))}px`,
+                    lineHeight: 1.6,
+                  }}
+                  {...props}
+                />
+              ),
             }}
           >
             {conto.content}
