@@ -6,8 +6,8 @@
 // Como preencher um mês novo: copie o bloco de cima e troque os textos.
 // - mes: "AAAA-MM". A ordem da lista não importa; o site mostra o mais
 //   recente primeiro.
-// - tipo: "lendo", "estudando", "assisti" ou "jogando". Um tipo diferente
-//   é ignorado (o item não aparece), sem derrubar a página.
+// - tipo: "livros", "estudos", "tv-cinema", "jogos" ou "albuns-podcasts". Um
+//   tipo diferente é ignorado (o item não aparece), sem derrubar a página.
 // - detalhe: autor, linguagem, ano, plataforma… o que ajudar a situar.
 // - nota: uma ou duas frases sobre o item.
 
@@ -19,25 +19,25 @@ export const ESTANTE = [
       "O que passou pelas minhas mãos, pelos meus olhos e pelo controle neste mês.",
     itens: [
       {
-        tipo: "lendo",
+        tipo: "livros",
         titulo: "O mundo assombrado pelos demônios",
         detalhe: "Carl Sagan",
         nota: "Ceticismo e encantamento lado a lado. Tem me acompanhado na pesquisa para os contos da Elisa Barbosa.",
       },
       {
-        tipo: "estudando",
+        tipo: "estudos",
         titulo: "pandas e visualização de dados",
         detalhe: "Python",
         nota: "Limpando séries históricas de temperatura. O gráfico ainda não diz o que eu queria, e isso já é uma resposta.",
       },
       {
-        tipo: "assisti",
+        tipo: "tv-cinema",
         titulo: "Cosmos",
         detalhe: "série documental, 1980",
         nota: "Revi alguns episódios. A forma de contar ciência envelheceu melhor que os efeitos especiais.",
       },
       {
-        tipo: "jogando",
+        tipo: "jogos",
         titulo: "PokeXGames",
         detalhe: "MMORPG",
         nota: "Subindo de nível devagar, com o progresso anotado num servidor no Discord.",

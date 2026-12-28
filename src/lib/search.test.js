@@ -189,9 +189,9 @@ describe("searchContent", () => {
           mes: "2026-12",
           name: "dezembro",
           itens: [
-            { tipo: "assisti", titulo: "Cosmos", detalhe: "série, 1980" },
+            { tipo: "tv-cinema", titulo: "Cosmos", detalhe: "série, 1980" },
             {
-              tipo: "lendo",
+              tipo: "livros",
               titulo: "Pálido ponto azul",
               detalhe: "Carl Sagan",
             },
@@ -200,7 +200,7 @@ describe("searchContent", () => {
         {
           mes: "2026-11",
           name: "novembro",
-          itens: [{ tipo: "jogando", titulo: "Outer Wilds", detalhe: "PC" }],
+          itens: [{ tipo: "jogos", titulo: "Outer Wilds", detalhe: "PC" }],
         },
       ],
     });
@@ -211,13 +211,13 @@ describe("searchContent", () => {
     ]);
     expect(searchContent(withEstante, "sagan")[0].items).toEqual([
       {
-        id: "estante:2026-12:lendo:Pálido ponto azul",
+        id: "estante:2026-12:livros:Pálido ponto azul",
         to: "/estante#2026-12",
         title: "Pálido ponto azul",
-        meta: "lendo · dezembro",
+        meta: "livros · dezembro",
       },
     ]);
-    expect(searchContent(withEstante, "jogando")[0].items[0].to).toBe(
+    expect(searchContent(withEstante, "jogos")[0].items[0].to).toBe(
       "/estante#2026-11",
     );
   });

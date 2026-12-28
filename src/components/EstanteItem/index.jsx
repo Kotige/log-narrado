@@ -1,15 +1,16 @@
-import { FiBookOpen, FiCode, FiFilm } from "react-icons/fi";
+import { FiBookOpen, FiCode, FiFilm, FiHeadphones } from "react-icons/fi";
 import { LuGamepad2 } from "react-icons/lu";
 import { ESTANTE_TYPES } from "../../lib/estante";
 
 const ICONS = {
-  lendo: FiBookOpen,
-  estudando: FiCode,
-  assisti: FiFilm,
-  jogando: LuGamepad2,
+  livros: FiBookOpen,
+  estudos: FiCode,
+  "tv-cinema": FiFilm,
+  jogos: LuGamepad2,
+  "albuns-podcasts": FiHeadphones,
 };
 
-// Um item da Estante: ícone do tipo num quadrado, rótulo (Lendo, Estudando…),
+// Um item da Estante: ícone do tipo num quadrado, rótulo (Livros, Estudos…),
 // título, detalhe e nota. Celular e md: ícone à esquerda, com filetes claros
 // entre os itens; lg: ícone em cima e filete escuro, como colunas de jornal.
 // Usado dentro de EstanteList, que é quem define a grade.

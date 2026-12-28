@@ -27,9 +27,9 @@ describe("monthLabel", () => {
 describe("buildEstante", () => {
   it("põe o mês mais recente primeiro", () => {
     const result = buildEstante([
-      { mes: "2026-10", itens: [item("lendo")] },
-      { mes: "2026-12", itens: [item("lendo")] },
-      { mes: "2026-11", itens: [item("lendo")] },
+      { mes: "2026-10", itens: [item("livros")] },
+      { mes: "2026-12", itens: [item("livros")] },
+      { mes: "2026-11", itens: [item("livros")] },
     ]);
     expect(result.map((m) => m.mes)).toEqual(["2026-12", "2026-11", "2026-10"]);
     expect(result[0].label).toBe("dezembro de 2026");
@@ -40,9 +40,9 @@ describe("buildEstante", () => {
       {
         mes: "2026-12",
         itens: [
-          item("lendo", "Livro"),
+          item("livros", "Livro"),
           item("ouvindo", "Disco"),
-          item("jogando", "Jogo"),
+          item("jogos", "Jogo"),
         ],
       },
     ]);
@@ -52,7 +52,7 @@ describe("buildEstante", () => {
   it("tira da lista um mês que ficou sem itens", () => {
     const result = buildEstante([
       { mes: "2026-12", itens: [item("ouvindo")] },
-      { mes: "2026-11", itens: [item("assisti")] },
+      { mes: "2026-11", itens: [item("tv-cinema")] },
       { mes: "2026-10" },
     ]);
     expect(result.map((m) => m.mes)).toEqual(["2026-11"]);

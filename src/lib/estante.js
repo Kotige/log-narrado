@@ -1,11 +1,13 @@
 import { ESTANTE } from "../data/estante.js";
 
-// Rótulos dos tipos aceitos na Estante, na ordem em que aparecem num mês.
+// Categorias aceitas na Estante (o campo `tipo` de cada item) e seus rótulos,
+// na ordem em que aparecem num mês.
 export const ESTANTE_TYPES = {
-  lendo: "Lendo",
-  estudando: "Estudando",
-  assisti: "Assisti",
-  jogando: "Jogando",
+  livros: "Livros",
+  estudos: "Estudos",
+  "tv-cinema": "TV/Cinema",
+  jogos: "Jogos",
+  "albuns-podcasts": "Álbuns/Podcasts",
 };
 
 const MONTH_NAMES = [
