@@ -25,6 +25,10 @@ Cada item começa num "## Título" e segue esta ordem:
   maiúsculas não importam). Para mudar o andamento, troque só esta linha.
 - data: AAAA-MM-DD. Só ordena os itens (o mais novo vem primeiro e é o que
   aparece na Home); não aparece na página.
+- disponivel: opcional. Onde encontrar o conteúdo fora do blog, como link do
+  Markdown: [Spotify](https://open.spotify.com/…). Também aceita só o
+  endereço, que aparece com o nome do site. O link abre em nova aba; sem o
+  campo, nada aparece.
 
 Valores com dois-pontos vão entre aspas. Itens de uma mesma categoria podem
 se repetir no mês.
@@ -44,5 +48,6 @@ tipo: albuns-podcasts
 detalhe: artista ou programa
 etiqueta: concluido
 data: 2027-01-12
+disponivel: [Spotify](https://open.spotify.com/)
 
 Nota do segundo item.

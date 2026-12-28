@@ -111,6 +111,10 @@ A nota, em texto simples. Pode ter mais de um parágrafo.
   quebra a página). Cada categoria pode ter vários itens no mês.
 - `etiqueta` é opcional: `concluido`, `em-andamento` ou `abandonado`.
 - `data` só ordena os itens (o mais novo primeiro) e não aparece na página.
+- `disponivel` é opcional: onde encontrar o conteúdo, como link do Markdown
+  (`disponivel: [Spotify](https://open.spotify.com/…)`) ou só o endereço. Na
+  página vira "Disponível em Spotify ↗", que abre em nova aba; endereços que
+  não começam com `http://` ou `https://` são ignorados.
 - `intro` é opcional; sem ela, aparece a frase padrão da Estante.
 - `resumo` está reservado para o resumo do fim do mês: deixe vazio por ora.
 - A Home mostra o item mais recente de cada categoria no mês atual;
