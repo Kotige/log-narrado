@@ -22,6 +22,7 @@ import { PROJECT_CATEGORIES, projectPath } from "../src/data/projects.js";
 import {
   AUTHOR,
   DEFAULT_IMAGE,
+  ESTANTE_DESCRIPTION,
   SITE_DESCRIPTION,
   SITE_LOCALE,
   SITE_NAME,
@@ -123,8 +124,7 @@ function buildPages({ posts, contos, series, changelog }) {
     {
       path: "/estante",
       title: "Estante",
-      description:
-        "Uma vez por mês: o que estou lendo, estudando, assistindo e jogando.",
+      description: ESTANTE_DESCRIPTION,
     },
     {
       path: "/autor",

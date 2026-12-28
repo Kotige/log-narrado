@@ -185,3 +185,17 @@ export const estante = buildEstante(
     .filter(([path]) => !path.split("/").pop().startsWith("_"))
     .map(([path, raw]) => parseEstanteMonth(raw, path)),
 );
+
+// Os itens de um mês separados por categoria, na ordem fixa de ESTANTE_TYPES
+// (Livros, Estudos…), para a página /estante. Dentro de cada categoria, os
+// itens mantêm a ordem que já trazem (do mais novo para o mais antigo).
+// Categorias sem item ficam de fora.
+export function groupByCategory(itens = []) {
+  return Object.keys(ESTANTE_TYPES)
+    .map((tipo) => ({
+      tipo,
+      label: ESTANTE_TYPES[tipo],
+      itens: itens.filter((item) => item.tipo === tipo),
+    }))
+    .filter((group) => group.itens.length > 0);
+}

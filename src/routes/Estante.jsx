@@ -3,20 +3,48 @@ import { useLocation } from "react-router-dom";
 import Layout from "../components/Layout";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { EstanteList } from "../components/EstanteItem";
+import EstanteTypeIcon from "../components/EstanteTypeIcon";
 import useDocumentMeta from "../hooks/useDocumentMeta";
-import { estante } from "../lib/estante";
-
-const DESCRIPTION =
-  "Uma vez por mês: o que estou lendo, estudando, assistindo e jogando.";
+import { estante, groupByCategory } from "../lib/estante";
+import { ESTANTE_DESCRIPTION as DESCRIPTION } from "../data/site";
 
 const itemCount = (month) =>
   `${month.itens.length} ${month.itens.length === 1 ? "item" : "itens"}`;
 
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
-// Página da Estante: o mês mais recente aberto e, embaixo, os anteriores
-// recolhidos em <details>, para a página não virar um rolo comprido. Cada mês
-// tem o id "AAAA-MM", que a busca usa como âncora.
+// Os itens de um mês separados por categoria: o título da categoria com o
+// ícone e a contagem, e embaixo a grade só com os itens dela. O mês é
+// atualizado aos poucos, então cada categoria pode ter vários itens.
+function MonthCategories({ month }) {
+  return groupByCategory(month.itens).map((group) => {
+    return (
+      <section
+        key={group.tipo}
+        aria-labelledby={`${month.mes}-${group.tipo}`}
+        className="mt-8 first:mt-2"
+      >
+        <h3
+          id={`${month.mes}-${group.tipo}`}
+          className="mb-2 flex items-center gap-2.5 md:mb-4"
+        >
+          <EstanteTypeIcon tipo={group.tipo} />
+          <span className="font-mono text-[13px] uppercase tracking-[0.12em] text-moss">
+            {group.label}
+          </span>
+          <span className="font-mono text-[11px] text-muted">
+            {group.itens.length}
+          </span>
+        </h3>
+        <EstanteList itens={group.itens} showType={false} as="h4" />
+      </section>
+    );
+  });
+}
+
+// Página da Estante: o mês mais recente aberto, separado por categoria, e,
+// embaixo, os anteriores recolhidos em <details>, para a página não virar um
+// rolo comprido. Cada mês tem o id "AAAA-MM", que a busca usa como âncora.
 export default function Estante() {
   useDocumentMeta({ title: "Estante", description: DESCRIPTION });
   const { hash } = useLocation();
@@ -80,7 +108,7 @@ export default function Estante() {
                 {current.intro}
               </p>
             )}
-            <EstanteList itens={current.itens} />
+            <MonthCategories month={current} />
           </section>
 
           {previous.length > 0 && (
@@ -116,7 +144,7 @@ export default function Estante() {
                       {month.intro}
                     </p>
                   )}
-                  <EstanteList itens={month.itens} />
+                  <MonthCategories month={month} />
                 </details>
               ))}
             </section>

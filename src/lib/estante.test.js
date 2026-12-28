@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildEstante,
+  groupByCategory,
   latestByCategory,
   monthFromPath,
   monthLabel,
@@ -245,5 +246,23 @@ describe("latestByCategory", () => {
 
   it("devolve uma lista vazia sem mês", () => {
     expect(latestByCategory(undefined)).toEqual([]);
+  });
+});
+
+describe("groupByCategory", () => {
+  it("agrupa na ordem fixa das categorias e mantém a ordem dos itens", () => {
+    const itens = [
+      { tipo: "jogos", titulo: "J" },
+      { tipo: "livros", titulo: "L2" },
+      { tipo: "livros", titulo: "L1" },
+    ];
+    expect(groupByCategory(itens)).toEqual([
+      { tipo: "livros", label: "Livros", itens: [itens[1], itens[2]] },
+      { tipo: "jogos", label: "Jogos", itens: [itens[0]] },
+    ]);
+  });
+
+  it("devolve uma lista vazia sem itens", () => {
+    expect(groupByCategory()).toEqual([]);
   });
 });
