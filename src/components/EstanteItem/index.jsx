@@ -11,16 +11,21 @@ import EstanteStatus from "../EstanteStatus";
 // Usado dentro de EstanteList, que é quem define a grade.
 // Na página /estante, os itens já ficam sob o título da categoria: lá o
 // cabeçalho com ícone some (showType={false}) e o título desce um nível (h4).
+// Na Home, cada item vira um card com borda arredondada (card), como o
+// "Novo no Fabulário" da coluna lateral.
+const LINES =
+  "border-t border-sand-line py-4 last:border-b md:last:border-b-0 lg:border-t-ink lg:pb-0 lg:pt-4.5";
+const CARD = "rounded-2xl border border-sand-line p-4 lg:p-4.5";
+
 export default function EstanteItem({
   item,
   className = "",
   showType = true,
+  card = false,
   as: Heading = "h3",
 }) {
   return (
-    <li
-      className={`border-t border-sand-line py-4 last:border-b md:last:border-b-0 lg:border-t-ink lg:pb-0 lg:pt-4.5 ${className}`}
-    >
+    <li className={`${card ? CARD : LINES} ${className}`}>
       <article>
         {showType && (
           <div className="mb-3 flex items-center gap-2.5">
