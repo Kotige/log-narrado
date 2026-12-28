@@ -122,7 +122,7 @@ function SearchPanel({ open, closing, onClose, onAnimationEnd }) {
           closing ? "animate-sheet-down" : "motion-safe:animate-sheet-up"
         }`}
       >
-        <div className="flex items-center gap-2 border-b border-sand-line py-2 pl-5 pr-3 md:p-3">
+        <div className="flex items-center gap-2 border-b border-sand-line py-2 pl-5 pr-3 transition-soft focus-within:border-moss md:p-3">
           <label className="flex h-11 flex-1 items-center gap-3 text-muted">
             <FiSearch size={18} aria-hidden="true" />
             <span className="sr-only">Buscar no site</span>

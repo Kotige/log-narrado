@@ -49,8 +49,8 @@ export default function Header() {
 
           <Link
             to="/"
-            className={`mr-auto font-display text-[23px] leading-none text-moss-dark no-underline transition-colors duration-150 hover:text-moss md:text-[25px] ${
-              back ? "hidden md:block" : ""
+            className={`mr-auto h-11 items-center font-display text-[23px] leading-none text-moss-dark no-underline transition-colors duration-150 hover:text-moss md:text-[25px] ${
+              back ? "hidden md:flex" : "flex"
             }`}
           >
             log narrado

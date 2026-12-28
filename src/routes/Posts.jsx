@@ -36,8 +36,9 @@ function countLabel(count) {
 //   escolher um tema cria (é um link), e o texto digitado continua valendo.
 // - A barra de filtros fica presa embaixo do Header. No celular, quando o
 //   Header some ao rolar, ela sobe junto para o topo da tela.
-// - A lista vem agrupada por ano, com o ano em letras grandes no tom `sand`
-//   (decorativo, como no protótipo), e os termos digitados destacados.
+// - A lista vem agrupada por ano, com o ano em letras grandes em `muted` (no
+//   protótipo era `sand`, mas como título precisa ser legível), e os termos
+//   digitados destacados.
 export default function Posts() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tagParam = searchParams.get("tag") ?? "";
@@ -190,7 +191,7 @@ export default function Posts() {
             <section key={year} aria-labelledby={`ano-${year}`}>
               <h2
                 id={`ano-${year}`}
-                className="pb-1.5 pt-6 font-display text-[44px] leading-none text-sand md:pt-9 md:text-[56px]"
+                className="pb-1.5 pt-6 font-display text-[44px] leading-none text-muted md:pt-9 md:text-[56px]"
               >
                 {year}
               </h2>

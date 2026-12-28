@@ -13,7 +13,7 @@ export default function Breadcrumbs({ items, className = "" }) {
             {to ? (
               <Link
                 to={to}
-                className="no-underline transition-soft hover:text-moss"
+                className="-my-1.5 inline-block py-1.5 no-underline transition-soft hover:text-moss"
               >
                 {label}
               </Link>

@@ -32,7 +32,7 @@ export const READING_THEMES = {
     tokens: {
       bg: "#f4ecd8",
       ink: "#5b4636",
-      muted: "#76614f",
+      muted: "#715c4a",
       sand: "#e9dfc6",
       "sand-line": "#d9cbaa",
       "terracota-dark": "#566b53",

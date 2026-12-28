@@ -8,9 +8,10 @@
   --color-moss-dark: #414a6c;
   --color-terracota: #6f8a6b;
   /* A sálvia acima não chega a 4,5:1 com texto; esta versão escura chega
-     (4,6:1 sobre o fundo e 4,9:1 com texto branco). Use-a em texto e em
-     botões com texto branco; a original fica para filetes, bordas e barras. */
-  --color-terracota-dark: #60775d;
+     (5,1:1 sobre o fundo, 4,7:1 sobre faixas em sand claro e 5,4:1 com texto
+     branco). Use-a em texto e em botões com texto branco; a original fica
+     para filetes, bordas e barras. */
+  --color-terracota-dark: #5a7057;
   --color-sand: #e5e3ec;
   --color-sand-line: #d4d1de;
   --color-muted: #63616b;
@@ -77,6 +78,17 @@
   transition-duration: 300ms;
 }
 
+/* Anel de foco único para o site, visível só na navegação por teclado. Usa o
+   token moss, então acompanha o tema de leitura (no escuro, vira lavanda
+   clara). Fica na camada base para que um ajuste pontual em utilitário (como
+   o campo da busca, que mostra o foco na borda) ainda possa substituí-lo. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 2px;
+  }
+}
+
 /* Quem pede menos movimento no sistema não vê transições nem animações. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -120,6 +132,12 @@
       transparent 60%
     ),
     linear-gradient(160deg, #414a6c 0%, #2a2f47 45%, #1c1b23 100%);
+}
+
+/* Sobre o fundo escuro da faixa, o anel de foco lavanda some: aqui ele fica
+   claro. */
+.fabulario-band :focus-visible {
+  outline-color: #e5e3ec;
 }
 
 .fabulario-band::before {

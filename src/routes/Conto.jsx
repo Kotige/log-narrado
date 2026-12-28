@@ -142,9 +142,14 @@ function ContoContent({ conto }) {
 
   function resumeReading() {
     if (articleRef.current) {
+      // Quem pede menos movimento vai direto ao ponto, sem rolagem animada
+      // (a regra de CSS do index.css não alcança a rolagem feita por script).
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       window.scrollTo({
         top: getScrollTopForProgress(articleRef.current, savedProgress),
-        behavior: "smooth",
+        behavior: reduceMotion ? "auto" : "smooth",
       });
     }
     setResumeState((s) => ({ ...s, showResumeBanner: false }));
