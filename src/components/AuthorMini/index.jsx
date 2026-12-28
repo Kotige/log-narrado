@@ -2,6 +2,20 @@ import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
 import { AUTHOR } from "../../data/site";
 
+// A frase do autor, com o nome em negrito onde ele aparecer (se não
+// aparecer, a frase fica como está).
+function BioText() {
+  const [before, ...rest] = AUTHOR.shortBio.split(AUTHOR.name);
+  if (rest.length === 0) return AUTHOR.shortBio;
+  return (
+    <>
+      {before}
+      <strong className="font-semibold">{AUTHOR.name}</strong>
+      {rest.join(AUTHOR.name)}
+    </>
+  );
+}
+
 // Quem escreve, em uma linha, com uma seta para a página do autor.
 // Celular: entre filetes. md:: card com borda, ao lado do FabularioMini.
 // lg:: volta a ser uma linha, abaixo do card do Fabulário na coluna lateral.
@@ -17,8 +31,7 @@ export default function AuthorMini() {
         className="h-12 w-12 shrink-0 rounded-full border border-sand-line bg-sand object-cover"
       />
       <p className="text-sm leading-[1.45] text-ink">
-        <strong className="font-semibold">{AUTHOR.name}</strong>,{" "}
-        {AUTHOR.shortBio}
+        <BioText />
       </p>
       <Link
         to="/autor"

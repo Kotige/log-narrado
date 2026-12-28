@@ -17,9 +17,10 @@ export const AUTHOR = {
   name: "Vítor",
   avatar: "/profile.jpg",
   avatarAlt: "Foto de Vítor",
-  // Continua o nome, em negrito, no card do autor da Home (AuthorMini).
+  // Frase do card do autor na Home (AuthorMini). O nome, onde aparecer nela,
+  // fica em negrito.
   shortBio:
-    "professor de física, escreve sobre ciência, tecnologia e o que fica pelo caminho.",
+    "Oi, eu sou o Vítor. Aqui guardo o que aprendo, o que lembro e o que invento.",
 };
 
 // O ícone de cada rede é escolhido no componente, pelo `id`.
