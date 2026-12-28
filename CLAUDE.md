@@ -24,7 +24,7 @@ Blog pessoal de ciência, tecnologia, crônicas e contos (Fabulário). Publicado
 - Referência visual do redesign: `docs/redesign/prototipo.html`. Plano: `docs/redesign/PLANO.md`.
 
 ## Conteúdo
-- **Não edite os textos em `src/content/`** (posts, contos, changelog) sem eu pedir. Os modelos `_modelo.md` podem ser atualizados.
+- **Não edite os textos em `src/content/`** (posts, contos, changelog, Estante) sem eu pedir. Os modelos `_modelo.md` podem ser atualizados.
 - Limites do parser de frontmatter (`src/lib/markdown.js`): sem strings de várias linhas, sem listas no estilo `- item`, sem objetos aninhados. Valores com dois-pontos ou colchetes vão entre aspas. Listas só no formato `tags: [a, b, c]`.
 - Dados estruturados que não cabem no frontmatter ficam em `src/data/*.js`.
 - Arquivos em `src/data/` também são lidos no build (`build/staticPages.js`): não importe componentes nem ícones neles.
