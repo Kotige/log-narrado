@@ -18,14 +18,19 @@ export const DEFAULT_IMAGE = "/og-default.png";
 export const ESTANTE_DESCRIPTION =
   "Tudo o que está passando pelas minhas mãos, pelos meus olhos e pelos meus ouvidos.";
 
+// A frase do autor: sozinha na abertura da página Sobre e, depois do "Oi, eu
+// sou o Vítor.", no card da Home.
+const AUTHOR_TAGLINE =
+  "Aqui guardo o que aprendo, o que lembro e o que invento.";
+
 export const AUTHOR = {
   name: "Vítor",
   avatar: "/profile.jpg",
   avatarAlt: "Foto de Vítor",
   // Frase do card do autor na Home (AuthorMini). O nome, onde aparecer nela,
   // fica em negrito.
-  shortBio:
-    "Oi, eu sou o Vítor. Aqui guardo o que aprendo, o que lembro e o que invento.",
+  shortBio: `Oi, eu sou o Vítor. ${AUTHOR_TAGLINE}`,
+  tagline: AUTHOR_TAGLINE,
 };
 
 // O ícone de cada rede é escolhido no componente, pelo `id`.

@@ -128,7 +128,7 @@ function buildPages({ posts, contos, series, changelog }) {
     },
     {
       path: "/autor",
-      title: "Autor",
+      title: "Sobre",
       description:
         "Quem escreve o Log Narrado: professor de física em transição para a ciência de dados, que escreve crônicas e contos.",
     },

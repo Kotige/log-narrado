@@ -1,35 +1,20 @@
 import Layout from "../components/Layout";
+import AuthorHero from "../components/AuthorHero";
 import useDocumentMeta from "../hooks/useDocumentMeta";
-import { AUTHOR } from "../data/site";
 
 export default function Autor() {
   useDocumentMeta({
-    title: "Autor",
+    title: "Sobre",
     description:
       "Quem escreve o Log Narrado: professor de física em transição para a ciência de dados, que escreve crônicas e contos.",
   });
 
   return (
-    <Layout className="mx-auto flex w-full max-w-190 flex-col gap-16 px-8 py-20">
-      {/* Cabeçalho: foto + nome */}
-      <div className="flex flex-col items-center gap-5 text-center">
-        <img
-          src={AUTHOR.avatar}
-          alt={AUTHOR.avatarAlt}
-          width={144}
-          height={144}
-          className="h-36 w-36 rounded-full border border-sand-line object-cover"
-        />
-        <div className="flex flex-col gap-1">
-          <h1 className="font-display text-4xl text-ink">{AUTHOR.name}</h1>
-          <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted">
-            autor do Log Narrado
-          </p>
-        </div>
-      </div>
+    <Layout>
+      <AuthorHero />
 
       {/* Bio longa */}
-      <div className="flex flex-col gap-5 text-base leading-relaxed text-muted">
+      <div className="mx-auto flex max-w-180 flex-col gap-5 px-5 py-7 text-base leading-relaxed text-muted md:px-8 md:py-14">
         <p>
           Dou aulas de física, mas sigo numa trajetória em transição, não um
           ciclo que volta ao ponto de partida, mas sim um deslocamento, uma reta
