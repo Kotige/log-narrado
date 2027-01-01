@@ -2,17 +2,6 @@ import Layout from "../components/Layout";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import { AUTHOR } from "../data/site";
 
-const INTERESTS = [
-  "Ciência",
-  "Tecnologia",
-  "Física",
-  "Web Development",
-  "Data Science",
-  "RPG",
-  "Literatura",
-  "Jogos",
-];
-
 export default function Autor() {
   useDocumentMeta({
     title: "Autor",
@@ -70,23 +59,6 @@ export default function Autor() {
           com ajustes de rota pelo caminho, um caderno de campo que cresce junto
           comigo, enquanto eu ainda estou aprendendo a lê-lo.
         </p>
-      </div>
-
-      {/* Áreas de interesse */}
-      <div className="flex flex-col gap-4 pt-8">
-        <h2 className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted md:text-center">
-          Áreas de interesse
-        </h2>
-        <div className="flex flex-wrap gap-4 md:justify-center md:px-20">
-          {INTERESTS.map((interest) => (
-            <span
-              key={interest}
-              className="rounded-full border border-sand-line px-3 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-moss-dark"
-            >
-              {interest}
-            </span>
-          ))}
-        </div>
       </div>
     </Layout>
   );
