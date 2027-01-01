@@ -147,6 +147,10 @@ hifenização forçada.
 | `FabularioMini` | Card horizontal "Novo no Fabulário" da Home |
 | `FabularioBand` | Faixa escura de ponta a ponta na Home |
 | `AuthorMini` | Foto, frase curta (`AUTHOR.shortBio`) e seta para `/autor` |
+| `AuthorHero` | Abertura da página Sobre: nome grande, foto com bloco sálvia atrás e frase (`AUTHOR.tagline`), sobre o quadriculado `.grid-paper` |
+| `AuthorBio` | A bio em coluna central: abertura em serifa com capitular, citação destacada, fecho em itálico e assinatura |
+| `AuthorNow` / `AuthorStart` | "Neste momento" e "Por onde começar" na página Sobre; os itens são escolhidos em `lib/aboutPicks.js` |
+| `ContactBand` | Faixa escura "Vamos conversar" na página Sobre, com o fundo `.fabulario-band` e as redes |
 | `EstanteItem` / `EstanteList` | Item da Estante (ícone e nome da categoria, título, etiqueta, detalhe, nota) e a grade de itens. Em `/estante`, sem o cabeçalho da categoria |
 | `EstanteTypeIcon` | Ícone da categoria num quadrado `sand`: `FiBookOpen` livros, `FiCode` estudos, `FiFilm` TV/cinema, `LuGamepad2` jogos, `FiHeadphones` álbuns/podcasts |
 | `EstanteStatus` | Etiqueta de andamento, só texto e sem link: concluído (contorno sálvia, texto `terracota-dark`), em andamento (fundo `sand`, texto `moss-dark`), abandonado (contorno `sand-line`, texto `muted`) |
