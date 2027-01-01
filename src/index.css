@@ -114,11 +114,11 @@
     var(--torn-edge) left top / 14px 60px repeat-y;
 }
 
-/* Faixa escura do Fabulário na Home: o azul escuro da paleta (#414a6c)
+/* Faixa escura do Fabulário na Home e do contato na página Sobre: o azul escuro da paleta (#414a6c)
    descendo para a ardósia do tema escuro de leitura (#1c1b23), com um brilho
    lavanda no canto de cima, um toque de sálvia no de baixo e uma textura de
-   pontos que some na metade. As cores fora dos tokens ficam só aqui e no
-   FabularioBand. */
+   pontos que some na metade. As cores fora dos tokens ficam só aqui, no
+   FabularioBand e no ContactBand. */
 .fabulario-band {
   background:
     radial-gradient(

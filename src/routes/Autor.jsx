@@ -3,6 +3,7 @@ import AuthorBio from "../components/AuthorBio";
 import AuthorHero from "../components/AuthorHero";
 import AuthorNow from "../components/AuthorNow";
 import AuthorStart from "../components/AuthorStart";
+import ContactBand from "../components/ContactBand";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import { ESTANTE_DESCRIPTION } from "../data/site";
 import { pickNow, pickStart } from "../lib/aboutPicks";
@@ -65,6 +66,7 @@ export default function Autor() {
         />
         <AuthorStart number="02" items={startItems} />
       </div>
+      <ContactBand />
     </Layout>
   );
 }
