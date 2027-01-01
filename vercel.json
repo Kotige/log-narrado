@@ -9,6 +9,13 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [{ "source": "/", "destination": "/index" }],
+  "redirects": [
+    {
+      "source": "/projetos/fabulario",
+      "destination": "/fabulario",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

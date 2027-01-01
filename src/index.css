@@ -7,6 +7,11 @@
   --color-moss: #58628a;
   --color-moss-dark: #414a6c;
   --color-terracota: #6f8a6b;
+  /* A sálvia acima não chega a 4,5:1 com texto; esta versão escura chega
+     (5,1:1 sobre o fundo, 4,7:1 sobre faixas em sand claro e 5,4:1 com texto
+     branco). Use-a em texto e em botões com texto branco; a original fica
+     para filetes, bordas e barras. */
+  --color-terracota-dark: #5a7057;
   --color-sand: #e5e3ec;
   --color-sand-line: #d4d1de;
   --color-muted: #63616b;
@@ -14,6 +19,41 @@
   --font-display: "Instrument Serif", serif;
   --font-sans: "Manrope Variable", Manrope, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", monospace;
+
+  /* Altura da barra de abas do celular, sem contar a área do indicador de
+     início do iPhone (env(safe-area-inset-bottom)), que é somada à parte. */
+  --spacing-tab-bar: 4rem;
+
+  --animate-sheet-up: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 0.2s ease-out;
+  /* Saídas: um pouco mais rápidas que as entradas, acelerando no fim.
+     `forwards` mantém a folha fora da tela até ela sair da página. */
+  --animate-sheet-down: sheet-down 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-fade-out: fade-out 0.22s ease-in forwards;
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sheet-down {
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
@@ -25,6 +65,27 @@
   h2,
   h3 {
     @apply font-display;
+  }
+}
+
+/* Transição dos botões: cor do texto, fundo e borda mudam devagar, com uma
+   curva que desacelera no fim, para o hover não piscar. Uma classe só, para
+   todos os botões terem o mesmo ritmo. */
+@utility transition-soft {
+  transition-property:
+    color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 300ms;
+}
+
+/* Anel de foco único para o site, visível só na navegação por teclado. Usa o
+   token moss, então acompanha o tema de leitura (no escuro, vira lavanda
+   clara). Fica na camada base para que um ajuste pontual em utilitário (como
+   o campo da busca, que mostra o foco na borda) ainda possa substituí-lo. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 2px;
   }
 }
 
@@ -51,4 +112,61 @@
   mask:
     linear-gradient(#000 0 0) right / calc(100% - 13px) 100% no-repeat,
     var(--torn-edge) left top / 14px 60px repeat-y;
+}
+
+/* Faixa escura do Fabulário na Home e do contato na página Sobre: o azul escuro da paleta (#414a6c)
+   descendo para a ardósia do tema escuro de leitura (#1c1b23), com um brilho
+   lavanda no canto de cima, um toque de sálvia no de baixo e uma textura de
+   pontos que some na metade. As cores fora dos tokens ficam só aqui, no
+   FabularioBand e no ContactBand. */
+.fabulario-band {
+  background:
+    radial-gradient(
+      110% 80% at 100% 0%,
+      rgb(163 171 214 / 0.22),
+      transparent 55%
+    ),
+    radial-gradient(
+      80% 60% at 0% 100%,
+      rgb(111 138 107 / 0.18),
+      transparent 60%
+    ),
+    linear-gradient(160deg, #414a6c 0%, #2a2f47 45%, #1c1b23 100%);
+}
+
+/* Sobre o fundo escuro da faixa, o anel de foco lavanda some: aqui ele fica
+   claro. */
+.fabulario-band :focus-visible {
+  outline-color: #e5e3ec;
+}
+
+.fabulario-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: radial-gradient(
+    rgb(231 229 238 / 0.55) 0.6px,
+    transparent 0.7px
+  );
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+  mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+
+/* Quadriculado bem leve na abertura da página Sobre, como papel de caderno,
+   que some para baixo. */
+.grid-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(var(--color-sand-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-sand-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
 }

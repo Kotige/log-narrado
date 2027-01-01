@@ -41,7 +41,7 @@ function CategoryContent({ category }) {
       </p>
 
       <div className="mt-8 flex max-w-[60ch] flex-col items-center gap-3 border-t border-sand-line pt-8">
-        <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-terracota">
+        <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-terracota-dark">
           Em construção
         </span>
         <p className="text-sm leading-relaxed text-muted">

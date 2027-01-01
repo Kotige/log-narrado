@@ -1,12 +1,16 @@
 import Layout from "../components/Layout";
+import Breadcrumbs from "../components/Breadcrumbs";
 import FabularioCard from "../components/FabularioCard";
-import ProjectIcon from "../components/ProjectIcon";
 import useDocumentMeta from "../hooks/useDocumentMeta";
-import { contosCount, fabularioEntries } from "../lib/contos";
+import { entries, entryMeta } from "../lib/fabularioSummary";
 import { getProjectCategory } from "../data/projects";
 
 const fabulario = getProjectCategory("fabulario");
 
+// Índice do Fabulário: uma estante de capas, com contos avulsos e séries do
+// mais novo ao mais antigo. Usa o resumo sem texto (lib/fabularioSummary):
+// a página não precisa baixar as histórias.
+// Grade: 2 colunas no celular, 3 em md:, 4 em lg:.
 export default function FabularioIndex() {
   useDocumentMeta({
     title: fabulario.label,
@@ -14,47 +18,39 @@ export default function FabularioIndex() {
   });
 
   return (
-    <Layout className="mx-auto flex w-full max-w-300 flex-col gap-10 px-8 py-20">
-      <div className="flex flex-col gap-2 text-center items-center">
-        <ProjectIcon slug="fabulario" size={40} className="text-moss-dark" />
-        <h1 className="font-display text-4xl text-ink">{fabulario.label}</h1>
-        <p className="md:px-60">{fabulario.longDescription}</p>
-      </div>
+    <Layout className="mx-auto w-full max-w-280 px-5 pb-14 pt-8 md:px-8 md:pb-18 md:pt-14 lg:px-6">
+      <Breadcrumbs
+        items={[{ label: "Início", to: "/" }, { label: fabulario.label }]}
+        className="mb-4"
+      />
+      <h1 className="font-display text-[46px] leading-none text-ink md:text-[60px]">
+        {fabulario.label}
+      </h1>
+      <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
+        {fabulario.intro}
+      </p>
 
-      {fabularioEntries.length === 0 ? (
-        <p className="text-sm text-muted">
+      {entries.length === 0 ? (
+        <p className="mt-8 text-sm text-muted">
           O Log Narrado é um projeto vivo — ele não nasce pronto, e sim cresce e
           se aprimora aos poucos, um pedaço de cada vez. Essa categoria ainda
           não está sendo construída; volte em breve para acompanhar o que for
           surgindo por aqui.
         </p>
       ) : (
-        <div className="grid w-full grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-4">
-          {fabularioEntries.map((entry) =>
-            entry.kind === "series" ? (
+        <ul className="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-6 md:mt-8 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+          {entries.map((entry) => (
+            <li key={entry.path}>
               <FabularioCard
-                key={`serie-${entry.slug}`}
                 to={entry.path}
                 title={entry.title}
                 cover={entry.cover}
-                genre={entry.genre}
-                eyebrow="Série"
-                meta={contosCount(entry.contos.length)}
+                meta={entryMeta(entry)}
                 excerpt={entry.excerpt}
               />
-            ) : (
-              <FabularioCard
-                key={entry.slug}
-                to={entry.path}
-                title={entry.title}
-                cover={entry.cover}
-                genre={entry.genre}
-                meta={`~${entry.readingTime} min`}
-                excerpt={entry.excerpt}
-              />
-            ),
-          )}
-        </div>
+            </li>
+          ))}
+        </ul>
       )}
     </Layout>
   );

@@ -2,15 +2,25 @@ import { useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { getPostBySlug, getAdjacentPosts } from "../lib/posts";
+import { getPostBySlug } from "../lib/posts";
+import { getAdjacentPosts, getRelatedPosts } from "../lib/postsSummary";
 import { formatDate } from "../lib/date";
+import { tagPath } from "../lib/postFilters";
+import { readingTokenStyle } from "../lib/readingThemes";
 import useReadingPreferences from "../hooks/useReadingPreferences";
 import useFocusMode from "../hooks/useFocusMode";
+import useReadingProgress from "../hooks/useReadingProgress";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import BottomTabBar from "../components/BottomTabBar";
 import ReadingProgressBar from "../components/ReadingProgressBar";
-import ReadingControls from "../components/ReadingControls";
+import ReadingBar from "../components/ReadingBar";
+import TopicChips from "../components/TopicChips";
+import Breadcrumbs from "../components/Breadcrumbs";
+import CronicaCard from "../components/CronicaCard";
+import SectionHeading from "../components/SectionHeading";
+import InstagramComments from "../components/InstagramComments";
 import NotFound from "./NotFound";
 
 function formatEntryNumber(number) {
@@ -27,7 +37,7 @@ export default function Post() {
         title="Post não encontrado"
         message="Esse post não existe ou mudou de endereço."
         backTo="/posts"
-        backLabel="← Ver todos os posts"
+        backLabel="← Ver todas as crônicas"
       />
     );
   }
@@ -36,8 +46,14 @@ export default function Post() {
 }
 
 function PostContent({ post }) {
-  const articleRef = useRef(null);
+  // O progresso e a barra de leitura seguem só o corpo do texto: os blocos do
+  // fim (temas, anterior/próximo) não contam como leitura.
+  const textRef = useRef(null);
   const [focusMode, setFocusMode] = useFocusMode();
+  const { progress, barVisible } = useReadingProgress({
+    progressRef: textRef,
+    textRef,
+  });
   const { fontSize, setFontSize, theme, setTheme, readingTheme } =
     useReadingPreferences();
 
@@ -48,14 +64,21 @@ function PostContent({ post }) {
   });
 
   const { olderPost, newerPost } = getAdjacentPosts(post.slug);
+  const related = getRelatedPosts(post);
+  const entry = formatEntryNumber(post.entryNumber);
 
   return (
     <div
       className="flex min-h-dvh flex-col transition-colors duration-200"
-      style={{ backgroundColor: readingTheme.bg, color: readingTheme.text }}
+      style={{
+        backgroundColor: readingTheme.bg,
+        color: readingTheme.text,
+        // Header, abas, rodapé e cards seguem as cores do tema escolhido.
+        ...readingTokenStyle(readingTheme),
+      }}
     >
       <ReadingProgressBar
-        articleRef={articleRef}
+        progress={progress}
         accentColor={readingTheme.accent}
       />
 
@@ -63,42 +86,23 @@ function PostContent({ post }) {
 
       <main id="conteudo" className="flex-1">
         <article
-          ref={articleRef}
-          className="max-w-3xl mx-auto px-6 py-14 pb-24"
+          className="mx-auto max-w-3xl px-6 pb-12 pt-10 md:pb-16 md:pt-14"
           style={{ fontSize: `${fontSize}px` }}
         >
-          <Link
-            to="/posts"
-            className="font-mono text-sm opacity-70 transition-opacity hover:opacity-100"
-          >
-            ← todos os posts
-          </Link>
+          <Breadcrumbs
+            items={[
+              { label: "Início", to: "/" },
+              { label: "Crônicas", to: "/posts" },
+              { label: entry },
+            ]}
+          />
 
-          <div className="flex flex-wrap items-center gap-2 mt-10 font-mono text-sm opacity-80">
-            <span
-              style={{ color: readingTheme.accent }}
-              className="font-medium"
-            >
-              {formatEntryNumber(post.entryNumber)}
-            </span>
-            <span className="opacity-50" aria-hidden="true">
-              ·
-            </span>
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            <span className="opacity-50" aria-hidden="true">
-              ·
-            </span>
-            <span className="text-moss font-medium">{post.category}</span>
-            <span
-              className="ml-auto inline-flex items-center rounded-full px-3 py-0.5 text-xs"
-              style={{ border: `1px solid ${readingTheme.text}33` }}
-            >
-              {post.readingTime} min de leitura
-            </span>
-          </div>
+          <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-terracota-dark md:mt-5">
+            {post.category} · entrada {entry}
+          </p>
 
           <h1
-            className="font-display leading-tight mt-4"
+            className="mt-3 font-display leading-tight"
             style={{ fontSize: `${fontSize * 2.2}px` }}
           >
             {post.title}
@@ -113,13 +117,20 @@ function PostContent({ post }) {
             </p>
           )}
 
+          <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span aria-hidden="true"> · </span>~{post.readingTime} min de
+            leitura
+          </p>
+
           <hr
             className="my-9"
             style={{ borderColor: `${readingTheme.text}33` }}
           />
 
           <div
-            className="prose prose-neutral md:prose-lg max-w-none prose-headings:font-display prose-headings:font-normal prose-p:leading-[1.9] prose-p:mb-7 prose-p:text-justify prose-p:hyphens-auto prose-p:indent-8 prose-a:text-(--reading-link) hover:prose-a:opacity-80 prose-blockquote:border-terracota prose-blockquote:not-italic"
+            ref={textRef}
+            className="prose prose-neutral md:prose-lg max-w-none prose-headings:font-display prose-headings:font-normal prose-p:leading-[1.9] prose-p:mb-7 prose-a:text-(--reading-link) hover:prose-a:opacity-80 prose-blockquote:border-terracota prose-blockquote:not-italic"
             style={{
               "--tw-prose-body": readingTheme.text,
               "--tw-prose-headings": readingTheme.text,
@@ -134,86 +145,92 @@ function PostContent({ post }) {
           </div>
 
           {post.tags.length > 0 && (
-            <ul aria-label="Tags" className="mt-12 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.04em] opacity-80"
-                  style={{ border: `1px solid ${readingTheme.text}33` }}
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-12 border-t border-sand-line pt-5">
+              <TopicChips
+                topics={post.tags.map((tag) => ({ tag }))}
+                linkFor={tagPath}
+                label="Temas deste texto"
+                className="flex-wrap"
+              />
+            </div>
           )}
 
+          <InstagramComments postUrl={post.instagram} />
+
+          {/* Celular: empilhados, o próximo primeiro. md:: duas colunas, com o
+              próximo sempre à direita, mesmo sozinho. */}
           {(olderPost || newerPost) && (
             <nav
-              aria-label="Navegação entre posts"
-              className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-16 pt-8"
-              style={{ borderTop: `1px solid ${readingTheme.text}22` }}
+              aria-label="Navegação entre crônicas"
+              className="mt-7 flex flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-4"
             >
-              {olderPost ? (
-                <Link
-                  to={`/posts/${olderPost.slug}`}
-                  className="flex flex-col gap-2 rounded p-5 transition-opacity hover:opacity-80"
-                  style={{ border: `1px solid ${readingTheme.text}33` }}
-                >
-                  <span
-                    style={{ color: readingTheme.accent }}
-                    className="font-mono text-[11px] uppercase tracking-wide"
-                  >
-                    ← post anterior
-                  </span>
-                  <span className="font-display text-xl leading-snug">
-                    {olderPost.title}
-                  </span>
-                  <span className="font-mono text-xs opacity-70">
-                    {olderPost.category}
-                  </span>
-                </Link>
-              ) : (
-                <div />
+              {newerPost && (
+                <AdjacentLink
+                  post={newerPost}
+                  label="próximo →"
+                  className="md:col-start-2 md:row-start-1 md:text-right"
+                />
               )}
-
-              {newerPost ? (
-                <Link
-                  to={`/posts/${newerPost.slug}`}
-                  className="flex flex-col items-end gap-2 rounded p-5 text-right transition-opacity hover:opacity-80"
-                  style={{ border: `1px solid ${readingTheme.text}33` }}
-                >
-                  <span
-                    style={{ color: readingTheme.accent }}
-                    className="font-mono text-[11px] uppercase tracking-wide"
-                  >
-                    próximo post →
-                  </span>
-                  <span className="font-display text-xl leading-snug">
-                    {newerPost.title}
-                  </span>
-                  <span className="font-mono text-xs opacity-70">
-                    {newerPost.category}
-                  </span>
-                </Link>
-              ) : (
-                <div />
+              {olderPost && (
+                <AdjacentLink
+                  post={olderPost}
+                  label="← anterior"
+                  className="md:col-start-1 md:row-start-1"
+                />
               )}
             </nav>
           )}
         </article>
+
+        {related.length > 0 && (
+          <section
+            aria-labelledby="relacionados"
+            className="mt-4 bg-sand/45 pb-2 pt-8 md:mt-10 md:pb-6 md:pt-12"
+          >
+            <div className="mx-auto w-full max-w-280 px-5 md:px-8 lg:px-6">
+              <SectionHeading id="relacionados" title="Se você gostou deste" />
+              <div className="-mx-5 border-b border-sand-line md:mx-0 md:grid md:grid-cols-2 md:gap-7 md:border-b-0 lg:grid-cols-3">
+                {related.map((item) => (
+                  <CronicaCard key={item.slug} post={item} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </main>
 
       {!focusMode && <Footer />}
+      {!focusMode && <BottomTabBar />}
 
-      <ReadingControls
-        focusMode={focusMode}
-        onToggleFocusMode={() => setFocusMode((current) => !current)}
+      <ReadingBar
+        visible={barVisible}
+        progress={progress}
         fontSize={fontSize}
         onFontSizeChange={setFontSize}
         theme={theme}
         onThemeChange={setTheme}
-        accentColor={readingTheme.accent}
+        readingTheme={readingTheme}
+        focusMode={focusMode}
+        onToggleFocusMode={() => setFocusMode((current) => !current)}
+        shareTitle={post.title}
+        shareText={post.excerpt}
       />
     </div>
+  );
+}
+
+function AdjacentLink({ post, label, className = "" }) {
+  return (
+    <Link
+      to={`/posts/${post.slug}`}
+      className={`block rounded-[14px] border border-sand-line px-4 py-3.5 no-underline transition-soft hover:border-moss ${className}`}
+    >
+      <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+        {label}
+      </span>
+      <span className="mt-1 block font-display text-[21px] leading-[1.12] text-ink">
+        {post.title}
+      </span>
+    </Link>
   );
 }

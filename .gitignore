@@ -49,3 +49,9 @@ divulgacao/
 # Vercel CLI
 .vercel
 .env*
+
+# Documentos de trabalho e saídas do Claude: ficam só na máquina do autor.
+# A exceção é o design system, que vai junto com o código.
+/docs/*
+!/docs/design-system.md
+/Claude outputs/

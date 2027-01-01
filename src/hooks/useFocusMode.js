@@ -1,12 +1,5 @@
 import { useEffect, useState } from "react";
-
-function isTypingTarget(target) {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable ||
-      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-  );
-}
+import { isTypingTarget } from "../lib/keyboard";
 
 // Modo leitura com atalhos de teclado: L alterna, Esc sempre sai.
 // Os atalhos são ignorados enquanto o leitor digita em algum campo.

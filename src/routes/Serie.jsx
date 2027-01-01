@@ -1,6 +1,7 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Layout from "../components/Layout";
+import Breadcrumbs from "../components/Breadcrumbs";
 import FabularioCard from "../components/FabularioCard";
 import GenreBadge from "../components/GenreBadge";
 import useDocumentMeta from "../hooks/useDocumentMeta";
@@ -16,7 +17,7 @@ export default function Serie() {
       <NotFound
         title="Série não encontrada"
         message="Essa série não existe ou mudou de endereço."
-        backTo="/projetos/fabulario"
+        backTo="/fabulario"
         backLabel="← Voltar pro Fabulário"
       />
     );
@@ -34,12 +35,13 @@ function SerieContent({ serie }) {
 
   return (
     <Layout className="mx-auto flex w-full max-w-300 flex-col gap-10 px-8 py-20">
-      <Link
-        to="/projetos/fabulario"
-        className="font-mono text-[12px] uppercase tracking-[0.06em] text-moss-dark no-underline hover:text-moss"
-      >
-        ← Fabulário
-      </Link>
+      <Breadcrumbs
+        items={[
+          { label: "Início", to: "/" },
+          { label: "Fabulário", to: "/fabulario" },
+          { label: serie.title },
+        ]}
+      />
 
       <div className="flex max-w-170 flex-col gap-4">
         <div className="flex flex-wrap items-center gap-3">
@@ -79,16 +81,14 @@ function SerieContent({ serie }) {
           Ordem de leitura
         </h2>
 
-        <ol className="grid w-full grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-4">
+        <ol className="grid w-full grid-cols-2 gap-x-3.5 gap-y-6 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {serie.contos.map((conto, index) => (
             <li key={conto.id}>
               <FabularioCard
                 to={conto.path}
                 title={conto.title}
                 cover={conto.cover}
-                genre={conto.genre}
-                eyebrow={`Parte ${conto.part || index + 1}`}
-                meta={`~${conto.readingTime} min`}
+                meta={`Parte ${conto.part || index + 1} · ~${conto.readingTime} min`}
                 excerpt={conto.excerpt}
                 headingLevel={3}
               />

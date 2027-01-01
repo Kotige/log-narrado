@@ -16,3 +16,14 @@ export function getScrollTopForProgress(element, progress) {
 
   return articleTop + articleHeight * progress;
 }
+
+// A barra de leitura aparece quando o corpo do texto já ocupa boa parte da
+// tela (o leitor começou a ler) e some quando o fim do texto sobe acima da
+// área onde ela fica — assim não cobre os blocos que vêm depois do texto.
+// `top` e `bottom` vêm do getBoundingClientRect() do corpo do texto.
+const BAR_START = 0.75; // o texto começou: topo acima de 75% da tela
+const BAR_AREA = 140; // altura da faixa de baixo ocupada pela barra (e abas)
+
+export function isReadingBarVisible({ top, bottom, viewportHeight }) {
+  return top < viewportHeight * BAR_START && bottom > viewportHeight - BAR_AREA;
+}

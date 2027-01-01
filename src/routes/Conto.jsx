@@ -3,17 +3,21 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import BottomTabBar from "../components/BottomTabBar";
+import Breadcrumbs from "../components/Breadcrumbs";
 import GenreBadge from "../components/GenreBadge";
 import ReadingProgressBar from "../components/ReadingProgressBar";
-import ReadingControls from "../components/ReadingControls";
+import ReadingBar from "../components/ReadingBar";
 import { findContoBySlug, getConto, getRelatedContos } from "../lib/contos";
 import { formatDate } from "../lib/date";
+import { readingTokenStyle } from "../lib/readingThemes";
 import {
   getReadingProgress,
   getScrollTopForProgress,
 } from "../lib/readingProgress";
 import useReadingPreferences from "../hooks/useReadingPreferences";
 import useFocusMode from "../hooks/useFocusMode";
+import useReadingProgress from "../hooks/useReadingProgress";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 import NotFound from "./NotFound";
 
@@ -55,7 +59,7 @@ export default function Conto() {
       <NotFound
         title="Conto não encontrado"
         message="Esse conto não existe ou mudou de endereço."
-        backTo="/projetos/fabulario"
+        backTo="/fabulario"
         backLabel="← Voltar pro Fabulário"
       />
     );
@@ -70,8 +74,16 @@ export default function Conto() {
 function ContoContent({ conto }) {
   const related = getRelatedContos(conto);
   const articleRef = useRef(null);
+  // O percentual continua medido sobre o conto inteiro (articleRef), como o
+  // progresso salvo e o aviso de "continuar de onde parei"; a barra de
+  // leitura segue o corpo do texto, para sumir antes do "Mais como esse".
+  const textRef = useRef(null);
 
   const [focusMode, setFocusMode] = useFocusMode();
+  const { progress, barVisible } = useReadingProgress({
+    progressRef: articleRef,
+    textRef,
+  });
   const { fontSize, setFontSize, theme, setTheme, readingTheme } =
     useReadingPreferences();
 
@@ -130,9 +142,14 @@ function ContoContent({ conto }) {
 
   function resumeReading() {
     if (articleRef.current) {
+      // Quem pede menos movimento vai direto ao ponto, sem rolagem animada
+      // (a regra de CSS do index.css não alcança a rolagem feita por script).
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       window.scrollTo({
         top: getScrollTopForProgress(articleRef.current, savedProgress),
-        behavior: "smooth",
+        behavior: reduceMotion ? "auto" : "smooth",
       });
     }
     setResumeState((s) => ({ ...s, showResumeBanner: false }));
@@ -141,10 +158,15 @@ function ContoContent({ conto }) {
   return (
     <div
       className="flex min-h-dvh flex-col transition-colors duration-200"
-      style={{ backgroundColor: readingTheme.bg, color: readingTheme.text }}
+      style={{
+        backgroundColor: readingTheme.bg,
+        color: readingTheme.text,
+        // Header, abas, rodapé e cards seguem as cores do tema escolhido.
+        ...readingTokenStyle(readingTheme),
+      }}
     >
       <ReadingProgressBar
-        articleRef={articleRef}
+        progress={progress}
         accentColor={readingTheme.accent}
       />
 
@@ -158,6 +180,22 @@ function ContoContent({ conto }) {
       >
         {/* Cabeçalho do conto */}
         <div className="flex flex-col gap-5">
+          <Breadcrumbs
+            items={[
+              { label: "Início", to: "/" },
+              { label: "Fabulário", to: "/fabulario" },
+              ...(conto.seriesSlug
+                ? [
+                    {
+                      label: conto.series,
+                      to: `/fabulario/${conto.seriesSlug}`,
+                    },
+                    { label: conto.part ? `Parte ${conto.part}` : conto.title },
+                  ]
+                : [{ label: conto.title }]),
+            ]}
+          />
+
           {conto.cover && (
             <img
               src={conto.cover}
@@ -243,15 +281,14 @@ function ContoContent({ conto }) {
         )}
 
         {/* Corpo do conto */}
-        <div className="flex flex-col gap-5" style={{ lineHeight: 1.8 }}>
+        <div
+          ref={textRef}
+          className="flex flex-col gap-5"
+          style={{ lineHeight: 1.8 }}
+        >
           <ReactMarkdown
             components={{
-              p: (props) => (
-                <p
-                  className="leading-relaxed text-justify hyphens-auto"
-                  {...props}
-                />
-              ),
+              p: (props) => <p className="leading-relaxed" {...props} />,
               h2: (props) => (
                 <h2
                   className="font-display pt-4"
@@ -270,6 +307,23 @@ function ContoContent({ conto }) {
                 <blockquote
                   className="torn-paper flex flex-col gap-5 py-5 pr-5 pl-7 sm:pr-7 sm:pl-9"
                   style={{ backgroundColor: readingTheme.paper }}
+                  {...props}
+                />
+              ),
+              // Bloco de código (entre três crases) vira uma folha
+              // datilografada: papel como o das folhas citadas, mas sem a
+              // margem rasgada, e letra de máquina um pouco menor que a da
+              // leitura. As quebras e os espaços do texto são mantidos, mas uma
+              // linha que não cabe na tela quebra, em vez de empurrar a página
+              // para o lado no celular.
+              pre: (props) => (
+                <pre
+                  className="whitespace-pre-wrap px-5 py-5 font-mono wrap-anywhere sm:px-7"
+                  style={{
+                    backgroundColor: readingTheme.paper,
+                    fontSize: `${Math.max(13, Math.round(fontSize * 0.8))}px`,
+                    lineHeight: 1.6,
+                  }}
                   {...props}
                 />
               ),
@@ -306,15 +360,20 @@ function ContoContent({ conto }) {
       </main>
 
       {!focusMode && <Footer />}
+      {!focusMode && <BottomTabBar />}
 
-      <ReadingControls
-        focusMode={focusMode}
-        onToggleFocusMode={() => setFocusMode((current) => !current)}
+      <ReadingBar
+        visible={barVisible}
+        progress={progress}
         fontSize={fontSize}
         onFontSizeChange={setFontSize}
         theme={theme}
         onThemeChange={setTheme}
-        accentColor={readingTheme.accent}
+        readingTheme={readingTheme}
+        focusMode={focusMode}
+        onToggleFocusMode={() => setFocusMode((current) => !current)}
+        shareTitle={conto.title}
+        shareText={conto.excerpt}
       />
     </div>
   );

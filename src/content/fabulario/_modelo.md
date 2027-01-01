@@ -15,7 +15,10 @@ endereço: `meu-conto.md` → `/fabulario/meu-conto`; se o conto fizer parte de
 uma série, `/fabulario/nome-da-serie/meu-conto`).
 
 - `genre`: `fantasia`, `terror` ou `ficcao-cientifica`.
-- `cover`: caminho de uma imagem em `public/` (ex.: `/capas/meu-conto.jpg`). Pode ficar vazio.
+- `cover`: capa em WebP (ex.: `/capas/meu-conto.webp`). Pode ficar vazio. Salve a
+  arte original em `divulgacao/capas-originais/meu-conto.png` e rode
+  `npm run capas`: o comando gera `public/capas/meu-conto.webp`, com 600 px de
+  largura.
 - `contentWarning`: aviso exibido antes do texto. Pode ficar vazio.
 - `series` e `part`: nome da série e número da parte, se houver (veja abaixo).
 

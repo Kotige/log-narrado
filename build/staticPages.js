@@ -5,28 +5,30 @@
 //   continua sendo montado pelo React no navegador, mas buscadores e prévias
 //   de links (WhatsApp, LinkedIn etc.), que não executam JavaScript, passam a
 //   ver as informações certas de cada página;
-// - gera sitemap.xml, robots.txt e o feed rss.xml.
+// - gera sitemap.xml e robots.txt.
 //
 // Na Vercel, `cleanUrls` (vercel.json) serve dist/posts/meu-post.html em
 // /posts/meu-post. Como toda página válida tem seu HTML, endereços
 // desconhecidos recebem o 404.html com status 404 — que carrega o app
 // normalmente, e o React mostra a página "não encontrada".
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
   buildChangelog,
   buildFabulario,
   buildPosts,
 } from "../src/lib/content.js";
-import { PROJECT_CATEGORIES } from "../src/data/projects.js";
+import { PROJECT_CATEGORIES, projectPath } from "../src/data/projects.js";
 import {
   AUTHOR,
   DEFAULT_IMAGE,
+  ESTANTE_DESCRIPTION,
   SITE_DESCRIPTION,
   SITE_LOCALE,
   SITE_NAME,
   SITE_URL,
 } from "../src/data/site.js";
+import { readCollection } from "./readCollection.js";
 
 const SEO_BLOCK = /<!-- seo:start[\s\S]*?<!-- seo:end -->/;
 
@@ -40,28 +42,6 @@ function escapeHtml(value) {
 
 function absoluteUrl(urlPath) {
   return /^https?:\/\//.test(urlPath) ? urlPath : `${SITE_URL}${urlPath}`;
-}
-
-// Com `recursive`, inclui as subpastas (as séries do Fabulário) e devolve
-// caminhos relativos, como "minha-serie/conto.md".
-async function readCollection(dir, { recursive = false } = {}) {
-  let files;
-  try {
-    files = (await readdir(dir, { recursive })).filter((file) =>
-      file.endsWith(".md"),
-    );
-  } catch (error) {
-    // Pasta ainda não criada.
-    if (error.code === "ENOENT") return [];
-    throw error;
-  }
-
-  return Promise.all(
-    files.map(async (file) => [
-      file,
-      await readFile(path.join(dir, file), "utf8"),
-    ]),
-  );
 }
 
 function renderHead(page) {
@@ -124,7 +104,7 @@ function buildPages({ posts, contos, series, changelog }) {
     { path: "/" },
     {
       path: "/posts",
-      title: "Posts",
+      title: "Crônicas",
       description:
         "Todos os textos publicados no Log Narrado, do mais recente pro mais antigo.",
     },
@@ -142,16 +122,23 @@ function buildPages({ posts, contos, series, changelog }) {
       date: changelog[0]?.date,
     },
     {
+      path: "/estante",
+      title: "Estante",
+      description: ESTANTE_DESCRIPTION,
+    },
+    {
       path: "/autor",
-      title: "Autor",
+      title: "Sobre",
       description:
         "Quem escreve o Log Narrado: professor de física em transição para a ciência de dados, que escreve crônicas e contos.",
     },
   ];
 
+  // O Fabulário entra pelo endereço próprio (/fabulario); o antigo,
+  // /projetos/fabulario, é só um redirecionamento no vercel.json.
   for (const category of PROJECT_CATEGORIES) {
     pages.push({
-      path: `/projetos/${category.slug}`,
+      path: projectPath(category.slug),
       title: category.label,
       description: category.description,
     });
@@ -205,40 +192,6 @@ function renderSitemap(pages) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
 </urlset>
-`;
-}
-
-function renderRss({ posts, contos }) {
-  const items = [
-    ...posts.map((post) => ({ ...post, path: `/posts/${post.slug}` })),
-    ...contos,
-  ]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .map((item) => {
-      // Meio-dia UTC: a data cai no mesmo dia em qualquer fuso do Brasil.
-      const pubDate = new Date(`${item.date}T12:00:00Z`).toUTCString();
-      const url = escapeHtml(absoluteUrl(item.path));
-      return `    <item>
-      <title>${escapeHtml(item.title)}</title>
-      <link>${url}</link>
-      <guid isPermaLink="true">${url}</guid>
-      <pubDate>${pubDate}</pubDate>
-      <description>${escapeHtml(item.excerpt)}</description>
-    </item>`;
-    })
-    .join("\n");
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>${escapeHtml(SITE_NAME)}</title>
-    <link>${SITE_URL}/</link>
-    <description>${escapeHtml(SITE_DESCRIPTION)}</description>
-    <language>pt-BR</language>
-    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-${items}
-  </channel>
-</rss>
 `;
 }
 
@@ -314,7 +267,6 @@ export default function staticPages() {
       );
 
       await writeFile(path.join(outDir, "sitemap.xml"), renderSitemap(pages));
-      await writeFile(path.join(outDir, "rss.xml"), renderRss(content));
       await writeFile(path.join(outDir, "robots.txt"), renderRobots());
     },
   };

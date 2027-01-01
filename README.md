@@ -3,8 +3,10 @@
 Blog pessoal sobre ciência, tecnologia e experiências pessoais, com crônicas,
 posts e os contos do **Fabulário**.
 
-Feito com React 19, Vite, Tailwind CSS 4 e React Router. O conteúdo é escrito
-em Markdown, dentro do próprio repositório.
+Feito com React 19, Vite, Tailwind CSS 4 e React Router. Os textos são escritos
+em Markdown, em `src/content/`, e ficam só no computador do autor (veja
+abaixo). As regras visuais estão em
+[`docs/design-system.md`](docs/design-system.md).
 
 ## Rodando localmente
 
@@ -25,6 +27,8 @@ npm run dev       # servidor de desenvolvimento em http://localhost:5173
 | `npm test`             | Testes (Vitest)                                        |
 | `npm run check`        | Lint, formatação, testes e build — o mesmo que o CI    |
 | `npm run deploy`       | Publica na Vercel a partir do seu computador           |
+| `npm run capas`        | Converte as capas de `divulgacao/capas-originais/` em WebP para `public/capas/` (precisa do `cwebp`) |
+| `npm run series`       | Organiza os contos de série em pastas (roda sozinho antes do `dev` e do `build`) |
 
 ## Publicando um texto
 
@@ -58,8 +62,8 @@ Texto do post em Markdown…
 | `date`     | sim         | Data de publicação, no formato `AAAA-MM-DD`                       |
 | `category` | sim         | Categoria, em minúsculas (`crônicas`, `ciência`…)                 |
 | `tags`     | não         | Lista em uma linha: `[tag1, tag2]`                                |
-| `excerpt`  | sim         | Resumo curto — aparece nas listagens, no RSS e nas prévias de link |
-| `quote`    | não         | Trecho do texto exibido em destaque na Home quando o post é o mais recente |
+| `excerpt`  | sim         | Resumo curto — aparece nas listagens e nas prévias de link        |
+| `instagram`| não         | Link da publicação sobre o texto no Instagram, **entre aspas**; vira o botão "Comentar no Instagram" no fim do post. Sem ele, o bloco leva ao perfil do blog |
 | `draft`    | não         | `true` esconde o texto do site publicado (continua visível no dev) |
 
 ### Contos do Fabulário — `src/content/fabulario/`
@@ -69,14 +73,55 @@ Mesmos campos `title`, `date`, `excerpt` e `draft`, mais:
 | Campo            | Descrição                                                     |
 | ---------------- | ------------------------------------------------------------- |
 | `genre`          | `fantasia`, `terror` ou `ficcao-cientifica`                   |
-| `cover`          | Caminho da capa (de preferência uma imagem em `public/`)      |
+| `cover`          | Capa em WebP gerada pelo `npm run capas` (ex.: `/capas/meu-conto.webp`) |
 | `contentWarning` | Aviso de conteúdo exibido antes do texto                      |
-| `series`, `part` | Nome da série e número da parte, se o conto fizer parte de uma |
+| `series`, `part` | Nome da série e número da parte, se o conto fizer parte de uma. O `_modelo.md` explica como as séries viram pastas |
 
 ### Changelog — `src/content/changelog/`
 
 Campos `title`, `date`, `description` e `type` (`novo`, `corrigido` ou
-`alterado`).
+`alterado`). Como nos posts, `draft: true` deixa a entrada só no `npm run dev`.
+
+### Estante — `src/content/estante/`
+
+O que está passando pelas suas mãos, olhos e ouvidos: livros, estudos,
+TV/cinema, jogos e álbuns/podcasts. Cada mês é um arquivo,
+`src/content/estante/AAAA/MM.md` (ex.: `estante/2027/01.md`), e o mês vem do
+caminho. A Estante é atualizada aos poucos: acrescente um item quando começar
+algo e troque a etiqueta quando terminar. Para começar um mês, copie o
+`_modelo.md`, que explica cada campo.
+
+```md
+---
+intro:
+resumo:
+---
+
+## O mundo assombrado pelos demônios
+tipo: livros
+etiqueta: em-andamento
+data: 2027-01-05
+detalhe: Carl Sagan
+
+A nota, em texto simples. Pode ter mais de um parágrafo.
+```
+
+- `tipo` aceita `livros`, `estudos`, `tv-cinema`, `jogos` e
+  `albuns-podcasts`. Um item com outro tipo ou sem título não aparece (e não
+  quebra a página). Cada categoria pode ter vários itens no mês.
+- `etiqueta` é opcional: `concluido`, `em-andamento` ou `abandonado`.
+- `data` só ordena os itens (o mais novo primeiro) e não aparece na página.
+- `disponivel` é opcional: onde encontrar o conteúdo, como link do Markdown
+  (`disponivel: [Spotify](https://open.spotify.com/…)`) ou só o endereço. Na
+  página vira "Disponível em Spotify ↗", que abre em nova aba; endereços que
+  não começam com `http://` ou `https://` são ignorados.
+- `intro` é opcional; sem ela, aparece a frase padrão da Estante.
+- `resumo` está reservado para o resumo do fim do mês: deixe vazio por ora.
+- A Home mostra o item mais recente de cada categoria no mês atual;
+  [/estante](https://lognarrado.vercel.app/estante) mostra o mês separado por
+  categoria e os anteriores recolhidos.
+- O arquivo do mês vai inteiro para o JavaScript do site, inclusive os
+  comentários `<!-- -->`: não escreva nada privado neles.
 
 > O frontmatter aceita apenas pares `chave: valor` de uma linha, listas em
 > uma linha (`[a, b]`) e `true`/`false`. Valores com `:` podem ficar entre aspas.
@@ -85,14 +130,24 @@ Campos `title`, `date`, `description` e `type` (`novo`, `corrigido` ou
 
 ```
 src/
-  components/   componentes reutilizáveis (Header, Footer, Layout, cards…)
+  components/   componentes (Header, abas, busca, cards, barra de leitura…)
   routes/       páginas
-  hooks/        preferências de leitura, modo leitura, meta tags
-  lib/          leitura do conteúdo, datas, parser de frontmatter
-  data/         dados do site, do autor e das categorias de projetos
-  content/      textos em Markdown
+  hooks/        preferências e progresso de leitura, modo leitura, janelas,
+                Header que some ao rolar, meta tags
+  lib/          funções puras com testes: conteúdo, busca, filtros, Estante,
+                temas de leitura, navegação
+  data/         dados do site, do autor, dos projetos, da navegação e dos
+                gêneros (também lidos no build)
+  content/      posts, contos, changelog e Estante em Markdown (fora do Git)
 build/
-  staticPages.js  gera HTML por página, sitemap.xml, rss.xml e robots.txt
+  staticPages.js     gera HTML por página, sitemap.xml e robots.txt
+  contentSummary.js  resumos dos posts e contos sem o texto, para as listas
+                     não baixarem os textos inteiros
+  syncSeries.js      organiza os contos de série em pastas
+  syncCovers.js      converte as capas em WebP (npm run capas)
+  checkContent.js    impede publicar o site sem posts
+docs/
+  design-system.md   cores, tipografia, movimento e componentes
 ```
 
 ## Publicação

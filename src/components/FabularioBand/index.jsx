@@ -1,0 +1,86 @@
+import { Link } from "react-router-dom";
+import ButtonLink from "../ButtonLink";
+import FabularioCover from "../FabularioCover";
+import { entryMeta, getLatestEntries } from "../../lib/fabularioSummary";
+
+// Duas capas: o layout (duas colunas, a segunda desencontrada no lg:) foi
+// pensado para elas. São as entradas mais recentes do índice do Fabulário.
+const COVERS = 2;
+
+// Cada capa leva à página da entrada; a segunda desce um pouco no lg:.
+function Cover({ entry, staggered }) {
+  return (
+    <li
+      className={`w-[62%] shrink-0 snap-start md:w-auto ${
+        staggered ? "lg:translate-y-7" : ""
+      }`}
+    >
+      <Link
+        to={entry.path}
+        className="block rounded-[14px] no-underline shadow-[0_14px_30px_rgb(10_10_20/0.45)] transition-transform duration-200 hover:-translate-y-1"
+      >
+        <FabularioCover
+          cover={entry.cover}
+          title={entry.title}
+          meta={entryMeta(entry)}
+        />
+      </Link>
+    </li>
+  );
+}
+
+// Faixa escura do Fabulário, de ponta a ponta da tela (fica fora do
+// contêiner da Home). O fundo está em .fabulario-band, no index.css.
+// Celular: texto em cima e capas numa linha com rolagem lateral.
+// md:: texto e capas lado a lado. lg:: a segunda capa desce um pouco.
+export default function FabularioBand({ number }) {
+  const covers = getLatestEntries(COVERS);
+
+  return (
+    <section
+      aria-labelledby="fabulario-faixa"
+      className="fabulario-band relative mt-12 overflow-hidden pb-10 pt-9 text-[#e7e5ee] md:mt-16 md:py-14"
+    >
+      <div className="relative mx-auto max-w-280 px-5 md:grid md:grid-cols-[1fr_1.3fr] md:items-center md:gap-10 md:px-8 lg:grid-cols-[1fr_1.2fr] lg:gap-18 lg:px-6">
+        <div>
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#c5cbec]">
+            {number && (
+              <span aria-hidden="true" className="mr-2 text-[#9fbd9a]">
+                {number}
+              </span>
+            )}
+            Ficção · contos
+          </span>
+          <h2
+            id="fabulario-faixa"
+            className="my-2.5 font-display text-[44px] leading-none text-[#f8f7fa] md:text-[56px]"
+          >
+            Fabulário
+          </h2>
+          <p className="mb-5 max-w-[46ch] text-[15px] leading-[1.55] text-[#a3abd6]">
+            Contos de fantasia, terror e ficção científica que nascem da mesma
+            curiosidade do resto do blog, contados como narrativa.
+          </p>
+          <ButtonLink
+            to="/fabulario"
+            variant="none"
+            className="bg-terracota-dark text-bg hover:bg-[#e7e5ee] hover:text-[#1c1b23]"
+          >
+            Abrir o Fabulário
+          </ButtonLink>
+        </div>
+
+        {covers.length > 0 && (
+          <ul
+            aria-label="Contos recentes"
+            className="-mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:mt-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:pb-7 [&::-webkit-scrollbar]:hidden"
+          >
+            {covers.map((entry, index) => (
+              <Cover key={entry.path} entry={entry} staggered={index === 1} />
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}

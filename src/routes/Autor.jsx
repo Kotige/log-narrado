@@ -1,93 +1,72 @@
 import Layout from "../components/Layout";
+import AuthorBio from "../components/AuthorBio";
+import AuthorHero from "../components/AuthorHero";
+import AuthorNow from "../components/AuthorNow";
+import AuthorStart from "../components/AuthorStart";
+import ContactBand from "../components/ContactBand";
 import useDocumentMeta from "../hooks/useDocumentMeta";
-import { AUTHOR } from "../data/site";
+import { ESTANTE_DESCRIPTION } from "../data/site";
+import { pickNow, pickStart } from "../lib/aboutPicks";
+import { estante } from "../lib/estante";
+import { entries, entryMeta } from "../lib/fabularioSummary";
+import { posts } from "../lib/postsSummary";
 
-const INTERESTS = [
-  "Ciência",
-  "Tecnologia",
-  "Física",
-  "Web Development",
-  "Data Science",
-  "RPG",
-  "Literatura",
-  "Jogos",
-];
-
+// Página Sobre: quem escreve, o que está fazendo agora e por onde começar a
+// ler. Os cards vêm dos posts, do Fabulário e da Estante, então acompanham o
+// blog sem edição manual.
 export default function Autor() {
   useDocumentMeta({
-    title: "Autor",
+    title: "Sobre",
     description:
       "Quem escreve o Log Narrado: professor de física em transição para a ciência de dados, que escreve crônicas e contos.",
   });
 
+  const month = estante[0];
+  const { writing, studying, reading } = pickNow({ entries, month });
+  const { post, entry } = pickStart({ posts, entries });
+
+  const startItems = [
+    post && {
+      to: `/posts/${post.slug}`,
+      label: "Uma crônica",
+      title: post.title,
+      text: post.excerpt,
+    },
+    entry && {
+      to: entry.path,
+      label: entry.kind === "series" ? "Uma série" : "Um conto",
+      title: entry.title,
+      text: entry.excerpt,
+    },
+    month && {
+      to: "/estante",
+      label: "Um mês",
+      title: "Estante",
+      text: ESTANTE_DESCRIPTION,
+    },
+  ].filter(Boolean);
+
   return (
-    <Layout className="mx-auto flex w-full max-w-190 flex-col gap-16 px-8 py-20">
-      {/* Cabeçalho: foto + nome */}
-      <div className="flex flex-col items-center gap-5 text-center">
-        <img
-          src={AUTHOR.avatar}
-          alt={AUTHOR.avatarAlt}
-          width={144}
-          height={144}
-          className="h-36 w-36 rounded-full border border-sand-line object-cover"
+    <Layout>
+      <AuthorHero />
+      <AuthorBio />
+      <div className="mx-auto max-w-280 px-5 pb-14 md:px-8 md:pb-18 lg:px-6">
+        <AuthorNow
+          number="01"
+          writing={
+            writing && {
+              to: writing.path,
+              title: writing.title,
+              detail: entryMeta(writing),
+            }
+          }
+          studying={studying}
+          reading={reading}
+          hasEstante={Boolean(month)}
         />
-        <div className="flex flex-col gap-1">
-          <h1 className="font-display text-4xl text-ink">{AUTHOR.name}</h1>
-          <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted">
-            autor do Log Narrado
-          </p>
-        </div>
+        <AuthorStart number="02" items={startItems} />
       </div>
-
-      {/* Bio longa */}
-      <div className="flex flex-col gap-5 text-base leading-relaxed text-muted">
-        <p>
-          Dou aulas de física, mas sigo numa trajetória em transição, não um
-          ciclo que volta ao ponto de partida, mas sim um deslocamento, uma reta
-          que muda de direção sem previsão de retorno. Levo comigo o que já
-          sabia de física, estatística, matemática e vou testando esse
-          conhecimento em terreno desconhecido, aprendendo a ser um cientista de
-          dados.
-        </p>
-        <p>
-          Escrevo há anos: crio mundos de fantasia, futuros possíveis e
-          impossíveis, contos que nascem de perguntas sem resposta fácil. Mais
-          recentemente, tenho escrito crônicas onde a física, a tecnologia e a
-          programação escapam da abstração e se misturam ao cotidiano, um jeito
-          de encontrar poesia onde normalmente só se procura por lógica. O Log
-          Narrado nasceu para abrigar essas histórias, mas também para ser um
-          diário aberto, um lugar onde registro essa travessia entre duas
-          carreiras e o que vou construindo fica visível, ainda que em obras.
-        </p>
-
-        <p>
-          Fora das telas, desacelero com RPG e cozy games. Às vezes troco tudo
-          isso pela quadra: o vôlei é onde consigo desligar de vez, sem cálculo,
-          sem terminal, sem preocupações.
-        </p>
-        <p>
-          Como toda travessia, este blog é um processo. Ele se escreve devagar,
-          com ajustes de rota pelo caminho, um caderno de campo que cresce junto
-          comigo, enquanto eu ainda estou aprendendo a lê-lo.
-        </p>
-      </div>
-
-      {/* Áreas de interesse */}
-      <div className="flex flex-col gap-4 pt-8">
-        <h2 className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted md:text-center">
-          Áreas de interesse
-        </h2>
-        <div className="flex flex-wrap gap-4 md:justify-center md:px-20">
-          {INTERESTS.map((interest) => (
-            <span
-              key={interest}
-              className="rounded-full border border-sand-line px-3 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-moss-dark"
-            >
-              {interest}
-            </span>
-          ))}
-        </div>
-      </div>
+      <ContactBand />
     </Layout>
   );
 }

@@ -54,7 +54,29 @@ describe("buildPosts", () => {
 
   it("preenche valores padrão", () => {
     const [post] = buildPosts([file("x", "date: 2026-01-01")]);
-    expect(post).toMatchObject({ title: "Sem título", tags: [], excerpt: "" });
+    expect(post).toMatchObject({
+      title: "Sem título",
+      tags: [],
+      excerpt: "",
+      instagram: "",
+    });
+  });
+
+  it("lê o link do Instagram entre aspas", () => {
+    const [post] = buildPosts([
+      file(
+        "x",
+        'date: 2026-01-01\ninstagram: "https://instagram.com/p/abc123/"',
+      ),
+    ]);
+    expect(post.instagram).toBe("https://instagram.com/p/abc123/");
+  });
+
+  it("ignora um instagram que não é endereço http(s)", () => {
+    const [post] = buildPosts([
+      file("x", 'date: 2026-01-01\ninstagram: "javascript:alert(1)"'),
+    ]);
+    expect(post.instagram).toBe("");
   });
 });
 
@@ -161,6 +183,20 @@ describe("buildFabulario", () => {
       series: "Cidadelas",
       seriesSlug: "cidadelas",
     });
+  });
+
+  // getLatestConto (lib/fabularioSummary.js) pega o primeiro desta lista: o conto mais
+  // novo, seja avulso ou parte de uma série.
+  it("lista contos avulsos e de série juntos, do mais novo ao mais antigo", () => {
+    const { contos } = buildFabulario([
+      ...files,
+      conto(
+        "cidadelas/p4",
+        "title: P4\ndate: 2026-07-01\nseries: Cidadelas\npart: 4",
+      ),
+    ]);
+    // P3 é rascunho e fica de fora; P4, de série, é mais novo que o avulso.
+    expect(contos.map((c) => c.slug)).toEqual(["p4", "avulso", "p2", "p1"]);
   });
 
   it("monta os endereços de séries, contos de série e contos avulsos", () => {
